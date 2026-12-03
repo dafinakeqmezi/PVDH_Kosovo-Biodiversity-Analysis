@@ -1,0 +1,135 @@
+lloji,kolona,kategoria,n,perqindja,moda
+frekuence,taxon_group,Zogj,28532,61.4173,True
+frekuence,taxon_group,Insekte,11447,24.6405,False
+frekuence,taxon_group,Bimë,3723,8.014,False
+frekuence,taxon_group,Tjera,1396,3.005,False
+frekuence,taxon_group,Kërpudha,970,2.088,False
+frekuence,taxon_group,E panjohur,388,0.8352,False
+frekuence,class,Aves,28532,61.4173,True
+frekuence,class,Insecta,11447,24.6405,False
+frekuence,class,Magnoliopsida,2687,5.784,False
+frekuence,class,Liliopsida,940,2.0234,False
+frekuence,class,Lecanoromycetes,612,1.3174,False
+frekuence,class,(mungon),388,0.8352,False
+frekuence,class,Arachnida,353,0.7599,False
+frekuence,class,Gastropoda,278,0.5984,False
+frekuence,class,Mammalia,272,0.5855,False
+frekuence,class,Squamata,189,0.4068,False
+frekuence,class,Agaricomycetes,186,0.4004,False
+frekuence,class,Amphibia,109,0.2346,False
+frekuence,class,Polypodiopsida,49,0.1055,False
+frekuence,class,Eurotiomycetes,49,0.1055,False
+frekuence,class,Clitellata,43,0.0926,False
+frekuence,class,Bivalvia,40,0.0861,False
+frekuence,class,Pinopsida,34,0.0732,False
+frekuence,class,Testudines,21,0.0452,False
+frekuence,class,Malacostraca,21,0.0452,False
+frekuence,class,Pezizomycetes,20,0.0431,False
+frekuence,class,Dothideomycetes,20,0.0431,False
+frekuence,class,Leotiomycetes,13,0.028,False
+frekuence,class,Diplopoda,12,0.0258,False
+frekuence,class,Sordariomycetes,11,0.0237,False
+frekuence,class,Rhizophydiomycetes,10,0.0215,False
+frekuence,class,Chytridiomycetes,9,0.0194,False
+frekuence,class,Arthoniomycetes,8,0.0172,False
+frekuence,class,Candelariomycetes,8,0.0172,False
+frekuence,class,Oligohymenophorea,7,0.0151,False
+frekuence,class,Chrysophyceae,6,0.0129,False
+frekuence,class,Chilopoda,6,0.0129,False
+frekuence,class,Petromyzonti,6,0.0129,False
+frekuence,class,Saccharomycetes,5,0.0108,False
+frekuence,class,Lobulomycetes,5,0.0108,False
+frekuence,class,Bryopsida,5,0.0108,False
+frekuence,class,Dacrymycetes,3,0.0065,False
+frekuence,class,Bacillariophyceae,3,0.0065,False
+frekuence,class,Peronosporea,3,0.0065,False
+frekuence,class,Branchiopoda,3,0.0065,False
+frekuence,class,Prymnesiophyceae,3,0.0065,False
+frekuence,class,Pucciniomycetes,2,0.0043,False
+frekuence,class,Orbiliomycetes,2,0.0043,False
+frekuence,class,Cystobasidiomycetes,2,0.0043,False
+frekuence,class,Chlorophyceae,2,0.0043,False
+frekuence,class,Eurotatoria,2,0.0043,False
+frekuence,class,Cyrtophoria,2,0.0043,False
+frekuence,class,Copepoda,2,0.0043,False
+frekuence,class,Trebouxiophyceae,2,0.0043,False
+frekuence,class,Phytomyxea,2,0.0043,False
+frekuence,class,Gymnostomatea,2,0.0043,False
+frekuence,class,Chromadorea,2,0.0043,False
+frekuence,class,Dictyochophyceae,1,0.0022,False
+frekuence,class,Mesochytriomycetes,1,0.0022,False
+frekuence,class,Glaucophyceae,1,0.0022,False
+frekuence,class,Sareomycetes,1,0.0022,False
+frekuence,class,Litostomatea,1,0.0022,False
+frekuence,class,Perkinsea,1,0.0022,False
+frekuence,class,Euglenoidea,1,0.0022,False
+frekuence,class,Taphrinomycetes,1,0.0022,False
+frekuence,class,Tremellomycetes,1,0.0022,False
+frekuence,class,Laboulbeniomycetes,1,0.0022,False
+frekuence,class,Dinophyceae,1,0.0022,False
+frekuence,class,Lycopodiopsida,1,0.0022,False
+frekuence,class,Alphaproteobacteria,1,0.0022,False
+frekuence,class,Polychaeta,1,0.0022,False
+frekuence,class,Charophyceae,1,0.0022,False
+frekuence,class,Cephalopoda,1,0.0022,False
+frekuence,class,Tubothalamea,1,0.0022,False
+frekuence,class,Marchantiopsida,1,0.0022,False
+frekuence,district,Prishtinë / Priština,25581,55.065,True
+frekuence,district,Prizren,5227,11.2515,False
+frekuence,district,Gjilan / Gnjilane,4037,8.6899,False
+frekuence,district,Mitrovicë / Kosovska Mitrovica,3195,6.8775,False
+frekuence,district,Pejë / Peć,3179,6.843,False
+frekuence,district,Gjakovë / Đakovica,2688,5.7861,False
+frekuence,district,Ferizaj / Uroševac,2549,5.4869,False
+frekuence,basisOfRecord,HUMAN_OBSERVATION,42185,90.8064,True
+frekuence,basisOfRecord,PRESERVED_SPECIMEN,1747,3.7605,False
+frekuence,basisOfRecord,OCCURRENCE,1208,2.6003,False
+frekuence,basisOfRecord,MATERIAL_SAMPLE,622,1.3389,False
+frekuence,basisOfRecord,MACHINE_OBSERVATION,376,0.8094,False
+frekuence,basisOfRecord,MATERIAL_CITATION,317,0.6824,False
+frekuence,basisOfRecord,OBSERVATION,1,0.0022,False
+frekuence,iucnRedListCategory,LC,28224,60.7543,True
+frekuence,iucnRedListCategory,NE,15595,33.5694,False
+frekuence,iucnRedListCategory,(mungon),1213,2.6111,False
+frekuence,iucnRedListCategory,NT,757,1.6295,False
+frekuence,iucnRedListCategory,VU,628,1.3518,False
+frekuence,iucnRedListCategory,EN,18,0.0387,False
+frekuence,iucnRedListCategory,DD,17,0.0366,False
+frekuence,iucnRedListCategory,CR,3,0.0065,False
+frekuence,iucnRedListCategory,EX,1,0.0022,False
+frekuence,season,verë,15854,34.1269,True
+frekuence,season,pranverë,14394,30.9842,False
+frekuence,season,vjeshtë,9660,20.7939,False
+frekuence,season,dimër,3681,7.9236,False
+frekuence,season,(mungon),2867,6.1714,False
+frekuence,period,2020–2026,28168,60.6337,True
+frekuence,period,2010–2019,10187,21.9283,False
+frekuence,period,1950–1999,4111,8.8492,False
+frekuence,period,(mungon),2268,4.882,False
+frekuence,period,2000–2009,1402,3.0179,False
+frekuence,period,1900–1949,304,0.6544,False
+frekuence,period,1826–1899,16,0.0344,False
+frekuence,elevation_zone,E panjohur,40297,86.7423,True
+frekuence,elevation_zone,Fushë,3711,7.9882,False
+frekuence,elevation_zone,Kodrinore,1314,2.8285,False
+frekuence,elevation_zone,Malore,1134,2.441,False
+top10,species,Pica pica,946,2.0363,False
+top10,species,Columba livia,931,2.004,False
+top10,species,Anas platyrhynchos,712,1.5326,False
+top10,species,Corvus cornix,674,1.4508,False
+top10,species,Passer montanus,665,1.4315,False
+top10,species,Ardea cinerea,662,1.425,False
+top10,species,Sturnus vulgaris,644,1.3863,False
+top10,species,Corvus corax,641,1.3798,False
+top10,species,Buteo buteo,621,1.3367,False
+top10,species,Coloeus monedula,616,1.326,False
+top10,family,Corvidae,3590,7.7277,False
+top10,family,Ardeidae,2146,4.6194,False
+top10,family,Anatidae,2081,4.4795,False
+top10,family,Nymphalidae,2068,4.4515,False
+top10,family,Accipitridae,1920,4.1329,False
+top10,family,Columbidae,1904,4.0985,False
+top10,family,Lycaenidae,1238,2.6649,False
+top10,family,Fringillidae,1212,2.6089,False
+top10,family,Paridae,1106,2.3807,False
+top10,family,Passeridae,1088,2.342,False

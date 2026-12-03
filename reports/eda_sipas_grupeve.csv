@@ -1,0 +1,21 @@
+grupimi,grupi,regjistrime,specie_unike,mediana_individualCount,pct_specie_te_kercenuara,pct_ne_zone_te_mbrojtura
+taxon_group,Bimë,3723,935,1.0,0.107,39.6454
+taxon_group,E panjohur,388,63,1.0,6.3492,35.0515
+taxon_group,Insekte,11447,2226,1.0,0.7188,20.9312
+taxon_group,Kërpudha,970,360,15.5,0.0,93.1959
+taxon_group,Tjera,1396,256,1.0,3.9062,40.1146
+taxon_group,Zogj,28532,255,2.0,2.3529,53.9885
+district,Ferizaj / Uroševac,2549,937,1.0,1.2807,48.0973
+district,Gjakovë / Đakovica,2688,1090,1.0,0.8257,64.7693
+district,Gjilan / Gnjilane,4037,974,1.0,0.616,0.2725
+district,Mitrovicë / Kosovska Mitrovica,3195,1034,1.0,0.677,0.0313
+district,Pejë / Peć,3179,1226,1.0,0.9788,55.3948
+district,Prishtinë / Priština,25581,1491,3.0,1.006,56.4442
+district,Prizren,5227,1582,2.0,0.885,32.466
+period,(mungon),2268,804,1.0,1.6169,26.3668
+period,1826–1899,16,14,,0.0,68.75
+period,1900–1949,304,135,1.0,0.0,84.5395
+period,1950–1999,4111,1113,1.0,1.4376,25.7845
+period,2000–2009,1402,498,1.0,1.4056,32.0257
+period,2010–2019,10187,1862,2.0,0.6445,36.8214
+period,2020–2026,28168,1787,2.0,0.6715,52.3644

@@ -35,5 +35,5 @@ Input: `processed/biodiversity_features.csv` (46,456 rreshta × 128 kolona). Pye
 - **Rreshta para / pas:** 46,456 / 46,456. Tabela e vetive nuk u ndryshua.
 - **Pse u bë:** Që eksplorimi deri më 29 nëntor të përgjigjet në pyetjet e projektit, jo në një grafik për çdo kolonë.
 - **Output:** `reports/eksplorimi_plani.md` dhe `notebooks/06_eksplorimi.ipynb`.
-- **Commit:** `Jeta: plani i eksplorimit`.
+- **Commit:** `: plani i eksplorimit`.
 - **Decision + Rationale:** shih seksionin "Vendimi dhe arsyetimi".
