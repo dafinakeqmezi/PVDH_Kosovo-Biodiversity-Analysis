@@ -1,0 +1,19 @@
+cifti,skenari,n,Pearson,Spearman
+individualCount × elevation,Të gjitha,2163,-0.06165028261378786,0.005198109106277956
+individualCount × elevation,Pa IQR,2163,-0.06165028261378786,0.005198109106277956
+individualCount × elevation,Pa asnjë flamur,1336,-0.06804719137350532,-0.1497358531001102
+individualCount × coordinateUncertaintyInMeters,Të gjitha,3374,-0.012618056332632183,0.1248032297352825
+individualCount × coordinateUncertaintyInMeters,Pa IQR,3372,0.05615310287535926,0.12573890071361202
+individualCount × coordinateUncertaintyInMeters,Pa asnjë flamur,2254,-0.037537770549921065,0.0656040140384603
+individualCount × year,Të gjitha,28705,0.0005522235811797432,-0.11766296309373074
+individualCount × year,Pa IQR,28525,0.0037224353324254926,-0.11800561430951131
+individualCount × year,Pa asnjë flamur,24221,-0.07896978900101607,-0.13307917538033195
+elevation × coordinateUncertaintyInMeters,Të gjitha,4979,-0.029297860124226652,0.017999715780627208
+elevation × coordinateUncertaintyInMeters,Pa IQR,4975,-0.017209796081535077,0.022045654508952198
+elevation × coordinateUncertaintyInMeters,Pa asnjë flamur,4032,0.006356145730746879,0.03094418548216838
+elevation × year,Të gjitha,5892,-0.16853148686488428,-0.060786201375003436
+elevation × year,Pa IQR,5888,-0.1564127322579994,-0.0588572501040884
+elevation × year,Pa asnjë flamur,4185,-0.24417369781633286,0.0641982345766953
+coordinateUncertaintyInMeters × year,Të gjitha,13795,-0.03268902151769082,-0.5830570256506369
+coordinateUncertaintyInMeters × year,Pa IQR,13741,-0.46373103881473493,-0.5929133318637803
+coordinateUncertaintyInMeters × year,Pa asnjë flamur,12381,-0.512244219633857,-0.6241238416017304
