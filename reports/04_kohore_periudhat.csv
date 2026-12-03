@@ -1,0 +1,12 @@
+Periudha,Niveli,Regjistrime,Mediana lëvizëse,Kufijtë,high,burimi,now_s,med_s,share30,Shkaku
+1987,vit,1348.0,28.000000000000004,6–121,True,HabiProt,1338,16.0,0.9799703264094956,Artefakt i datës: 98% e regjistrimeve janë të HabiProt me datë 30 nëntor (data e vendosur kur dihet vetëm viti)
+1999,vit,13.0,51.00000000000001,15–170,False,HabiProt,0,50.0,0.0,"Ka gjasë lufta e 1998–1999: mbledhja pothuajse ndalet (13 regjistrime, 100% nga CLO; HabiProt ka 0 kundrejt medianës 50)"
+2010,vit,47.0,279.9999999999999,146–535,False,HabiProt,6,215.0,0.06382978723404255,Përpjekja e mbledhjes: HabiProt ka 6 regjistrime kundrejt medianës 215 në periudhat përreth (më pak)
+maj 2012,muaj,118.0,204.00000000000006,158–263,False,NABU|naturgucker,0,105.0,0.0,Përpjekja e mbledhjes: NABU|naturgucker ka 0 regjistrime kundrejt medianës 105 në periudhat përreth (më pak)
+maj 2020,muaj,1493.0,366.0000000000001,244–550,True,CLO,1348,271.5,0.0,"Përpjekja e mbledhjes: CLO ka 1,348 regjistrime kundrejt medianës 272 në periudhat përreth (më shumë)"
+tetor 2020,muaj,505.0,29.000000000000004,1–490,True,CLO,437,7.5,0.0,Përpjekja e mbledhjes: CLO ka 437 regjistrime kundrejt medianës 8 në periudhat përreth (më shumë)
+qershor 2023,muaj,135.0,844.9999999999998,"470–1,518",False,CLO,78,381.0,0.0,Përpjekja e mbledhjes: CLO ka 78 regjistrime kundrejt medianës 381 në periudhat përreth (më pak)
+korrik 2023,muaj,91.0,572.0000000000002,"94–3,468",False,CLO,15,322.5,0.0,Përpjekja e mbledhjes: CLO ka 15 regjistrime kundrejt medianës 322 në periudhat përreth (më pak)
+dhjetor 2023,muaj,208.0,12.999999999999996,1–99,True,CLO,191,1.0,0.0,Përpjekja e mbledhjes: CLO ka 191 regjistrime kundrejt medianës 1 në periudhat përreth (më shumë)
+qershor 2024,muaj,964.0,148.0,98–223,True,HabiProt,473,4.0,0.0,Përpjekja e mbledhjes: HabiProt ka 473 regjistrime kundrejt medianës 4 në periudhat përreth (më shumë)
+prill 2025,muaj,47.0,303.54884665682124,151–608,False,CLO,0,244.0,0.0,Përpjekja e mbledhjes: CLO ka 0 regjistrime kundrejt medianës 244 në periudhat përreth (më pak)
