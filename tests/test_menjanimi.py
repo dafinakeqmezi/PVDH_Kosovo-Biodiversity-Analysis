@@ -1,0 +1,119 @@
+"""Verify Part II cleaning outputs in an isolated working directory."""
+
+from hashlib import file_digest
+import json
+from pathlib import Path
+import shutil
+from unittest.mock import patch
+
+import nbformat
+import numpy as np
+import pandas as pd
+import pytest
+
+
+ROOT = Path(__file__).resolve().parents[1]
+NOTEBOOK = ROOT / "notebooks/05_menjanimi.ipynb"
+FEATURES_SHA256 = "3007f0830a84408d6ac8b77dc6ec8760f059f622291daef842fc3d6bc86595a7"
+INPUTS = (
+    "processed/biodiversity_features.csv",
+    "processed/biodiversity_clean.csv",
+    "processed/municipalities.csv",
+    "processed/gbif_datasets_cache.csv",
+    "processed/outlier_flags_v1.csv",
+    "reports/05_shqyrtimi_v1.csv",
+)
+
+
+def sha256(path):
+    with path.open("rb") as stream:
+        return file_digest(stream, "sha256").hexdigest()
+
+
+@pytest.fixture(scope="module")
+def cleaning_run(tmp_path_factory):
+    workspace = tmp_path_factory.mktemp("menjanimi")
+    for relative_path in INPUTS:
+        destination = workspace / relative_path
+        destination.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copyfile(ROOT / relative_path, destination)
+
+    notebook = nbformat.read(NOTEBOOK, as_version=4)
+    namespace = {}
+    with pytest.MonkeyPatch.context() as monkeypatch, patch("IPython.display.display"):
+        monkeypatch.chdir(workspace)
+        for cell in notebook.cells:
+            if cell.cell_type == "code":
+                exec(compile(cell.source, f"{NOTEBOOK}:{cell.id}", "exec"), namespace)
+            if "univariate_review" in namespace:
+                break
+
+    log = pd.read_csv(workspace / "processed/menjanimi_log.csv")
+    return workspace, namespace, log
+
+
+def test_no_impossible_values_after_cleaning(cleaning_run):
+    _, results, _ = cleaning_run
+    cleaned = results["univariate_review"]
+    count = cleaned["individualCount"].dropna()
+    uncertainty = cleaned["coordinateUncertaintyInMeters"].dropna()
+    elevation = cleaned["elevation"].dropna()
+    start = pd.to_datetime(cleaned["event_start"])
+    end = pd.to_datetime(cleaned["event_end"])
+
+    assert cleaned["decimalLatitude"].dropna().between(-90, 90).all()
+    assert cleaned["decimalLongitude"].dropna().between(-180, 180).all()
+    assert (np.isfinite(count) & count.ge(0) & count.mod(1).eq(0)).all()
+    assert (np.isfinite(uncertainty) & uncertainty.gt(0)).all()
+    assert (np.isfinite(elevation) & elevation.ne(0)).all()
+    assert end.ge(start).loc[start.notna() & end.notna()].all()
+
+    confirmed = results["v1_review"].query("vendimi == 'gabim_i_konfirmuar'")
+    assert len(confirmed) > 0
+    for column, cases in confirmed.groupby("kolona"):
+        assert cleaned.set_index("gbifID").loc[cases["gbifID"], column].isna().all()
+
+
+def test_removed_record_ids_match_audit_log(cleaning_run):
+    _, results, log = cleaning_run
+    before = pd.Index(results["features"]["gbifID"])
+    after = pd.Index(results["univariate_review"]["gbifID"])
+    logged_removals = log.loc[log["veprimi"].eq("largim_rreshti"), "gbifID"].astype("Int64")
+
+    assert before.is_unique and after.is_unique
+    assert after.difference(before).empty
+    assert logged_removals.notna().all() and logged_removals.is_unique
+    assert set(before.difference(after)) == set(logged_removals)
+
+
+def test_every_masked_value_is_logged(cleaning_run):
+    _, results, log = cleaning_run
+    before = results["features"].set_index("gbifID")
+    cleaned = results["univariate_review"].set_index("gbifID")
+    before = before.loc[cleaned.index]
+    corrected_columns = [
+        column for columns, _, _ in results["ERROR_RULES"].values() for column in columns
+    ]
+    expected = {
+        (gbif_id, column)
+        for column in corrected_columns
+        for gbif_id in cleaned.index[before[column].notna() & cleaned[column].isna()]
+    }
+    corrections = log.loc[log["veprimi"].eq("vendos_mungese")]
+    keys = list(zip(corrections["gbifID"].astype("int64"), corrections["kolona"], strict=True))
+    assert set(keys) == expected and len(keys) == len(expected)
+    for row, (gbif_id, column) in zip(corrections.itertuples(index=False), keys, strict=True):
+        assert str(row.vlera_para) == str(before.at[gbif_id, column])
+        assert pd.isna(cleaned.at[gbif_id, column])
+
+
+def test_part_one_csvs_match_frozen_checksums(cleaning_run):
+    workspace, _, _ = cleaning_run
+    manifest = json.loads((ROOT / "processed/biodiversity_clean_manifest.json").read_text())
+    original_hashes = {
+        manifest["dataset"]: manifest["dataset_sha256"],
+        "processed/biodiversity_features.csv": FEATURES_SHA256,
+    }
+    for relative_path, expected in original_hashes.items():
+        assert sha256(ROOT / relative_path) == expected
+        assert sha256(workspace / relative_path) == expected
