@@ -16,11 +16,14 @@ ROOT = Path(__file__).resolve().parents[1]
 NOTEBOOK = ROOT / "notebooks/05_menjanimi.ipynb"
 FEATURES_SHA256 = "3007f0830a84408d6ac8b77dc6ec8760f059f622291daef842fc3d6bc86595a7"
 INPUTS = (
+    "notebooks/03_vetite.ipynb",
     "processed/biodiversity_features.csv",
     "processed/biodiversity_clean.csv",
     "processed/municipalities.csv",
     "processed/gbif_datasets_cache.csv",
     "processed/outlier_flags_v1.csv",
+    "processed/outlier_flags_v2.csv",
+    "reports/04_kontekstual_grupet.csv",
     "reports/05_shqyrtimi_v1.csv",
 )
 
@@ -45,16 +48,19 @@ def cleaning_run(tmp_path_factory):
         for cell in notebook.cells:
             if cell.cell_type == "code":
                 exec(compile(cell.source, f"{NOTEBOOK}:{cell.id}", "exec"), namespace)
-            if "univariate_review" in namespace:
+            if "final_dataset" in namespace:
                 break
 
+    namespace["exported_final"] = pd.read_csv(
+        workspace / "processed/biodiversity_final.csv", low_memory=False, float_precision="round_trip"
+    )
     log = pd.read_csv(workspace / "processed/menjanimi_log.csv")
     return workspace, namespace, log
 
 
 def test_no_impossible_values_after_cleaning(cleaning_run):
     _, results, _ = cleaning_run
-    cleaned = results["univariate_review"]
+    cleaned = results["exported_final"]
     count = cleaned["individualCount"].dropna()
     uncertainty = cleaned["coordinateUncertaintyInMeters"].dropna()
     elevation = cleaned["elevation"].dropna()
@@ -77,19 +83,23 @@ def test_no_impossible_values_after_cleaning(cleaning_run):
 def test_removed_record_ids_match_audit_log(cleaning_run):
     _, results, log = cleaning_run
     before = pd.Index(results["features"]["gbifID"])
-    after = pd.Index(results["univariate_review"]["gbifID"])
+    after = pd.Index(results["exported_final"]["gbifID"])
     logged_removals = log.loc[log["veprimi"].eq("largim_rreshti"), "gbifID"].astype("Int64")
 
     assert before.is_unique and after.is_unique
     assert after.difference(before).empty
     assert logged_removals.notna().all() and logged_removals.is_unique
     assert set(before.difference(after)) == set(logged_removals)
+    freeze_steps = log.loc[log["hapi"].eq("05:freeze")]
+    assert len(freeze_steps) == 1
+    assert freeze_steps.iloc[0]["rreshta_pas"] == len(after)
+    assert freeze_steps.iloc[0]["kolona_pas"] == results["exported_final"].shape[1]
 
 
 def test_every_masked_value_is_logged(cleaning_run):
     _, results, log = cleaning_run
     before = results["features"].set_index("gbifID")
-    cleaned = results["univariate_review"].set_index("gbifID")
+    cleaned = results["exported_final"].set_index("gbifID")
     before = before.loc[cleaned.index]
     corrected_columns = [
         column for columns, _, _ in results["ERROR_RULES"].values() for column in columns
