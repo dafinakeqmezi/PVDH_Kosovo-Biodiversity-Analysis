@@ -1,0 +1,4 @@
+cifti,n,chi2,p,V,forca,pritje_nen_5,qeliza,interpretimi
+taxon_group × district,46456,23424.88,0.0,0.318,e fortë,0,42,E fortë. Grupi biologjik dhe rajoni nuk janë të pavarur.
+is_threatened × in_protected_area,29630,36.49,1.5378341234476388e-09,0.035,e papërfillshme,0,4,"E papërfillshme. p është i vogël sepse n është i madh, por V mbetet nën 0.10."
+basisOfRecord × period,44188,4007.71,0.0,0.301,e mesme,0,10,"E mesme, mbi tabelën e bashkuar. Tabela e plotë ka pritje nën 5 dhe nuk përdoret për vendim."
