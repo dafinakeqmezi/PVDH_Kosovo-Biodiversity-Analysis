@@ -1,0 +1,177 @@
+grupimi,grupi,emertimi,regjistrime_para,specie_unike_para,me_lartesi_para,regjistrime_pas,specie_unike_pas,me_lartesi_pas,ndryshimi_regjistrime,ndryshimi_specie_unike,ndryshimi_me_lartesi,mbulimi_lartesi_para_pct,mbulimi_lartesi_pas_pct,ndryshimi_mbulimi_lartesi_pp
+Komuna,Deçan,Deçan,1399,729,350,1399,729,350,0,0,0,25.018,25.018,0.0
+Komuna,Dragash,Dragash,924,475,335,924,475,335,0,0,0,36.255,36.255,0.0
+Komuna,Ferizaj,Ferizaj,337,158,24,337,158,24,0,0,0,7.122,7.122,0.0
+Komuna,Fushë Kosovë,Fushë Kosovë,3562,180,5,3562,180,5,0,0,0,0.14,0.14,0.0
+Komuna,Gjakovë,Gjakovë,525,265,22,525,265,22,0,0,0,4.19,4.19,0.0
+Komuna,Gjilan,Gjilan,263,164,50,263,164,50,0,0,0,19.011,19.011,0.0
+Komuna,Gllogoc,Gllogoc,138,95,23,138,95,23,0,0,0,16.667,16.667,0.0
+Komuna,Graçanicë,Graçanicë,14563,334,28,14563,334,28,0,0,0,0.192,0.192,0.0
+Komuna,Hani i Elezit,Hani i Elezit,347,191,64,347,191,64,0,0,0,18.444,18.444,0.0
+Komuna,Istog,Istog,339,152,30,339,152,30,0,0,0,8.85,8.85,0.0
+Komuna,Junik,Junik,548,262,162,548,262,162,0,0,0,29.562,29.562,0.0
+Komuna,Kamenicë,Kamenicë,2616,792,1935,2616,792,1935,0,0,0,73.968,73.968,0.0
+Komuna,Kaçanik,Kaçanik,655,367,40,655,367,35,0,0,-5,6.107,5.344,-0.763
+Komuna,Klinë,Klinë,397,240,26,397,240,26,0,0,0,6.549,6.549,0.0
+Komuna,Kllokot,Kllokot,13,13,0,13,13,0,0,0,0,0.0,0.0,0.0
+Komuna,Leposaviq,Leposaviq,1625,647,943,1625,647,943,0,0,0,58.031,58.031,0.0
+Komuna,Lipjan,Lipjan,464,237,17,464,237,17,0,0,0,3.664,3.664,0.0
+Komuna,Malishevë,Malishevë,163,111,19,163,111,19,0,0,0,11.656,11.656,0.0
+Komuna,Mamushë,Mamushë,1,1,0,1,1,0,0,0,0,0.0,0.0,0.0
+Komuna,Mitrovicë e Jugut,Mitrovicë e Jugut,478,253,23,478,253,23,0,0,0,4.812,4.812,0.0
+Komuna,Mitrovicë e Veriut,Mitrovicë e Veriut,24,22,4,24,22,4,0,0,0,16.667,16.667,0.0
+Komuna,Novobërdë,Novobërdë,347,206,27,347,206,27,0,0,0,7.781,7.781,0.0
+Komuna,Obiliq,Obiliq,299,114,17,299,114,17,0,0,0,5.686,5.686,0.0
+Komuna,Partesh,Partesh,24,23,2,24,23,2,0,0,0,8.333,8.333,0.0
+Komuna,Pejë,Pejë,2443,1049,197,2443,1049,197,0,0,0,8.064,8.064,0.0
+Komuna,Podujevë,Podujevë,315,187,27,315,187,27,0,0,0,8.571,8.571,0.0
+Komuna,Prishtinë,Prishtinë,5893,1149,314,5893,1149,314,0,0,0,5.328,5.328,0.0
+Komuna,Prizren,Prizren,3969,1243,562,3969,1243,562,0,0,0,14.16,14.16,0.0
+Komuna,Rahovec,Rahovec,216,132,36,216,132,36,0,0,0,16.667,16.667,0.0
+Komuna,Ranillug,Ranillug,973,247,260,973,247,260,0,0,0,26.721,26.721,0.0
+Komuna,Shtime,Shtime,55,45,6,55,45,6,0,0,0,10.909,10.909,0.0
+Komuna,Shtërpcë,Shtërpcë,1155,582,288,1155,582,288,0,0,0,24.935,24.935,0.0
+Komuna,Skenderaj,Skenderaj,164,114,10,164,114,10,0,0,0,6.098,6.098,0.0
+Komuna,Suharekë,Suharekë,170,94,44,170,94,44,0,0,0,25.882,25.882,0.0
+Komuna,Viti,Viti,148,41,29,148,41,29,0,0,0,19.595,19.595,0.0
+Komuna,Vushtrri,Vushtrri,301,172,24,301,172,24,0,0,0,7.973,7.973,0.0
+Komuna,Zubin Potok,Zubin Potok,270,117,78,270,117,78,0,0,0,28.889,28.889,0.0
+Komuna,Zveçan,Zveçan,333,197,147,333,197,147,0,0,0,44.144,44.144,0.0
+Grupi taksonomik,Bimë,Bimë,3723,935,894,3723,935,889,0,0,-5,24.013,23.879,-0.134
+Grupi taksonomik,E panjohur,E panjohur,388,63,3,388,63,3,0,0,0,0.773,0.773,0.0
+Grupi taksonomik,Insekte,Insekte,11447,2226,4597,11447,2226,4597,0,0,0,40.159,40.159,0.0
+Grupi taksonomik,Kërpudha,Kërpudha,970,360,657,970,360,657,0,0,0,67.732,67.732,0.0
+Grupi taksonomik,Tjera,Tjera,1396,256,17,1396,256,17,0,0,0,1.218,1.218,0.0
+Grupi taksonomik,Zogj,Zogj,28532,255,0,28532,255,0,0,0,0,0.0,0.0,0.0
+Periudha,1826–1899,1826–1899,16,14,11,16,14,6,0,0,-5,68.75,37.5,-31.25
+Periudha,1900–1949,1900–1949,304,135,79,304,135,79,0,0,0,25.987,25.987,0.0
+Periudha,1950–1999,1950–1999,4111,1113,1117,4111,1113,1117,0,0,0,27.171,27.171,0.0
+Periudha,2000–2009,2000–2009,1402,498,313,1402,498,313,0,0,0,22.325,22.325,0.0
+Periudha,2010–2019,2010–2019,10187,1862,2323,10187,1862,2323,0,0,0,22.804,22.804,0.0
+Periudha,2020–2026,2020–2026,28168,1787,2049,28168,1787,2049,0,0,0,7.274,7.274,0.0
+Periudha,,E panjohur,2268,804,276,2268,804,276,0,0,0,12.169,12.169,0.0
+Burimi,03269e13-84ae-430f-990e-f11069413e36,AIMSurv Aedes Invasive Mosquito species harmonized surveillance in Europe. AIM-COST Action,52,1,52,52,1,52,0,0,0,100.0,100.0,0.0
+Burimi,040c5662-da76-4782-a48e-cdea1892d14c,International Barcode of Life project (iBOL),322,53,19,322,53,19,0,0,0,5.901,5.901,0.0
+Burimi,064508e2-255e-4d82-9f13-05d73476cc03,United Herbaria of the University and ETH Zurich,42,8,42,42,8,42,0,0,0,100.0,100.0,0.0
+Burimi,07044577-bd82-4089-9f3a-f4a9d2170b2e,A global database for the distributions of crop wild relatives,386,32,0,386,32,0,0,0,0,0.0,0.0,0.0
+Burimi,0a0d9258-39aa-46c3-89b6-7595ea9813a8,"One new genus Najas (Hydrocharitaceae) and four new vascular plant records for Kosovo: Lycopodium, Najas and two Cyperus species",4,4,0,4,4,0,0,0,0,0.0,0.0,0.0
+Burimi,0afba960-be3b-4202-a7de-736ae05aec9e,"University of Vienna, Institute for Botany - Herbarium WU",28,21,27,28,21,22,0,0,-5,96.429,78.571,-17.858
+Burimi,0b0735e0-624d-4abb-abba-91a2733adea4,Charles University Prague - Herbarium PRC,3,0,3,3,0,3,0,0,0,100.0,100.0,0.0
+Burimi,0d1f9cee-7cb7-4d3a-a8c4-d2ca6edcd23b,NHMD Vascular Plants Collection,1,1,0,1,1,0,0,0,0,0.0,0.0,0.0
+Burimi,0f83123f-0c04-4556-8f4d-5a4e2a9bac66,Aphyllophorales externi,3,3,0,3,3,0,0,0,0,0.0,0.0,0.0
+Burimi,137dab23-0589-4dc6-8e3d-5eb2849d88c0,Orchid observations derived from HabiProt Orhideje database in Serbia,15,13,15,15,13,15,0,0,0,100.0,100.0,0.0
+Burimi,13b5b867-b66b-4dc0-b9aa-824aaaf58048,Notes on the genus Pulsatilla (Ranunculaceae) in Kosovo – Southeast Europe,20,4,20,20,4,20,0,0,0,100.0,100.0,0.0
+Burimi,14d5676a-2c54-4f94-9023-1e8dcd822aa0,Pl@ntNet automatically identified occurrences,582,243,441,582,243,441,0,0,0,75.773,75.773,0.0
+Burimi,15cda1e2-65c9-4893-9777-de2d86a4c4f2,Checklist of the earthworms of Albania (Oligochaeta: Lumbricidae),1,1,1,1,1,1,0,0,0,100.0,100.0,0.0
+Burimi,15f819bd-6612-4447-854b-14d12ee1022d,Naturalis Biodiversity Center (NL) - Botany,1,1,0,1,1,0,0,0,0,0.0,0.0,0.0
+Burimi,1af83152-24f7-4df7-afbc-b213b62175bb,Estonian University of Life Sciences Institute of Agricultural and Environmental Sciences Entomological Collection,1,0,0,1,0,0,0,0,0,0.0,0.0,0.0
+Burimi,1fef1ead-3d02-495e-8ff1-6aeb01123408,Mosquito Alert Dataset,59,1,0,59,1,0,0,0,0,0.0,0.0,0.0
+Burimi,2282809d-f37b-4568-9164-72ca2d17227b,izeltlabuak.hu observations validated to species level,3,2,0,3,2,0,0,0,0,0.0,0.0,0.0
+Burimi,263bbfe7-f643-43bb-b448-f0705d1c0e18,ZFMK Herpetology collection,2,2,1,2,2,1,0,0,0,50.0,50.0,0.0
+Burimi,28138e27-d62e-4a52-b3c3-c614498dc125,Anchusella cretica (Boraginaceae): a new genus and species record for the flora of Kosovo (Southeast Europe),14,1,0,14,1,0,0,0,0,0.0,0.0,0.0
+Burimi,292a71df-588b-48fa-9ab5-29ae868ba88c,Bird ringing and recovery database (TIPU),2,1,0,2,1,0,0,0,0,0.0,0.0,0.0
+Burimi,2a1034af-7400-4e8c-b21b-3837926a9682,Coleoptera Palaearctic (Luomus) (PC),2,2,0,2,2,0,0,0,0,0.0,0.0,0.0
+Burimi,2f7c33b3-ea7a-40ac-a3b7-bace96f978f7,Type locality distributions from the World Register of Marine Species,5,5,0,5,5,0,0,0,0,0.0,0.0,0.0
+Burimi,355ffa2e-36ce-44aa-9772-2f433169100c,ZFMK Mammalia collection,4,2,2,4,2,2,0,0,0,50.0,50.0,0.0
+Burimi,35629239-0512-4efe-b342-fb7d613460ec,"Potamophylax coronavirus sp. n. (Trichoptera: Limnephilidae), a new species from Bjeshkët e Nemuna National Park in the Republic of Kosovo, with molecular and ecological notes",5,0,0,5,0,0,0,0,0,0.0,0.0,0.0
+Burimi,374edb5d-8b71-4dfb-96f3-4ac464965d1d,Contribution to the knowledge of Limoniidae (Diptera: Tipuloidea): first records of 244 species from various European countries,1,1,1,1,1,1,0,0,0,100.0,100.0,0.0
+Burimi,393b8c26-e4e0-4dd0-a218-93fc074ebf4e,INSDC Host Organism Sequences,1,1,0,1,1,0,0,0,0,0.0,0.0,0.0
+Burimi,3ccfe992-043a-4fff-951d-1e6e158854da,Mammal records for Europe via the iMammalia app,20,10,0,20,10,0,0,0,0,0.0,0.0,0.0
+Burimi,402a90d1-8180-43c4-bd7d-5799d2da6e7f,"Diptera Holarctic (MZH/Luomus, Helsinki, Finland)",1,1,0,1,1,0,0,0,0,0.0,0.0,0.0
+Burimi,43411a7a-1503-4391-9791-e33801752053,VectorDistributionStatus_2026,190,35,0,190,35,0,0,0,0,0.0,0.0,0.0
+Burimi,4929bf85-a058-4f58-a133-4250ef0b5e1c,"Description of a new Eratigena Bolzern, Burckhardt & Hänggi, 2013 (Arachnida: Araneae: Agelenidae) from the Balkans based on an integrative approach",5,0,4,5,0,4,0,0,0,80.0,80.0,0.0
+Burimi,4a2e5415-dc09-47a2-8073-8503fb42eabd,Field data of VectorNet priority mosquito species occurrence in Balkan countries and southern Italy,10,6,0,10,6,0,0,0,0,0.0,0.0,0.0
+Burimi,4abd984b-122c-44a0-8c92-b37e2f5299b1,VectorNet observations,250,24,0,250,24,0,0,0,0,0.0,0.0,0.0
+Burimi,4bfac3ea-8763-4f4b-a71a-76a6f5f243d3,"Museum of Comparative Zoology, Harvard University",6,2,5,6,2,5,0,0,0,83.333,83.333,0.0
+Burimi,4ce8e3f9-2546-4af1-b28d-e2eadf05dfd4,National Herbarium of Victoria (MEL) AVH data,2,1,1,2,1,1,0,0,0,50.0,50.0,0.0
+Burimi,4eb20c92-816d-4a89-bf2a-484791f2966d,"Cochlostoma Jan, 1830 revised: an overview of the subgenus Turritus Westerlund, 1883 and its species (Caenogastropoda, Cochlostomatidae)",3,0,0,3,0,0,0,0,0,0.0,0.0,0.0
+Burimi,4edd9396-59df-4b01-9e29-dc21a59f9963,University of British Columbia Herbarium (UBC) - Bryophytes Collection,1,1,0,1,1,0,0,0,0,0.0,0.0,0.0
+Burimi,4fa7b334-ce0d-4e88-aaae-2e0c138d049e,EOD – eBird Observation Dataset,25866,219,0,25866,219,0,0,0,0,0.0,0.0,0.0
+Burimi,50c9509d-22c7-4a22-a47d-8c48425ef4a7,iNaturalist Research-grade Observations,4264,1481,0,4264,1481,0,0,0,0,0.0,0.0,0.0
+Burimi,53d694e3-2e85-4996-ab1b-e4a54bd4d66d,Systematic literature review on the distribution of priority sandflies species within the VectorNet geographical area,150,8,0,150,8,0,0,0,0,0.0,0.0,0.0
+Burimi,54f946aa-2ca9-4a51-9ee5-011219e0381e,Masaryk University - Herbarium BRNU,8,8,4,8,8,4,0,0,0,50.0,50.0,0.0
+Burimi,569cd2a4-3d2b-48fa-b017-394b3a642098,"Potamophylax humoinsapiens sp. n. (Trichoptera, Limnephilidae), a new species from the Sharr Mountains, Republic of Kosovo",4,0,0,4,0,0,0,0,0,0.0,0.0,0.0
+Burimi,5830fa3c-497c-4d37-b771-bd6c84997f2c,Steiermärkisches Landesmuseum Joanneum - Herbarium GJO,2,2,2,2,2,2,0,0,0,100.0,100.0,0.0
+Burimi,5a0e04be-8c60-4c92-8ae1-d19ef71d45ca,An open occurrence dataset for European subterranean spiders,40,8,0,40,8,0,0,0,0,0.0,0.0,0.0
+Burimi,61bde304-eb7f-4fb7-ad8d-615545a066c4,"First DNA barcoding of Dysderidae (Araneae) from Kosovo, with new records and the description of a new species of Harpactea Bristowe, 1939",22,11,0,22,11,0,0,0,0,0.0,0.0,0.0
+Burimi,6286d149-28b8-43eb-ae1c-b4bc4ca4789b,Published_records_of_Northwestern_Balkans_Leptodirini,7,3,0,7,3,0,0,0,0,0.0,0.0,0.0
+Burimi,69bbc9fb-a432-4945-bb4f-654bff3bc2de,Classic localities of endemic beetles (Coleoptera) from the Western Balkans,46,42,0,46,42,0,0,0,0,0.0,0.0,0.0
+Burimi,6ac3f774-d9fb-4796-b3e9-92bf6c81c084,NABU|naturgucker,721,398,0,721,398,0,0,0,0,0.0,0.0,0.0
+Burimi,6b5003f4-5ede-4dae-becb-c3c9094cd57d,Distributional data on high altitude endemic taxa of vascular plants from western Balkans,96,24,0,96,24,0,0,0,0,0.0,0.0,0.0
+Burimi,6ff8b3b0-ef0f-4f79-a310-5a5615c6aa0b,Birda - Global Observation Dataset,3,3,0,3,3,0,0,0,0,0.0,0.0,0.0
+Burimi,712dba38-74cc-4704-87c0-63d1bf8484bc,"BirdMap Data - GPS tracking of Storks, Cranes and birds of prey, breeding in Northern and Eastern Europe",11,2,0,11,2,0,0,0,0,0.0,0.0,0.0
+Burimi,72309d40-0c1f-47d6-8008-33e687b7df7a,ZFMK DORSA,1,1,1,1,1,1,0,0,0,100.0,100.0,0.0
+Burimi,733158b0-1495-11de-bab0-b8a03c50a862,KTU Herbarium - Pinophyta collection,2,2,0,2,2,0,0,0,0,0.0,0.0,0.0
+Burimi,77678b97-f9c0-4037-8920-bd99a728c385,Distributional data on high altitude endemic taxa of beetles (Coleoptera) from neighbouring border areas of western Balkans,255,65,0,255,65,0,0,0,0,0.0,0.0,0.0
+Burimi,7a3679ef-5582-4aaa-81f0-8c2545cafc81,Pl@ntNet observations,78,71,78,78,71,78,0,0,0,100.0,100.0,0.0
+Burimi,7b84c0a2-f762-11e1-a439-00145eb45e9a,Collection Crustacea - ZMB,1,1,0,1,1,0,0,0,0,0.0,0.0,0.0
+Burimi,7d8ed137-1d30-42f1-8b78-12a4957e4690,SysTax -  Zoological Collections,5,5,0,5,5,0,0,0,0,0.0,0.0,0.0
+Burimi,7e380070-f762-11e1-a439-00145eb45e9a,Natural History Museum (London) Collection Specimens,3,3,2,3,3,2,0,0,0,66.667,66.667,0.0
+Burimi,7f5260c2-f762-11e1-a439-00145eb45e9a,"Natural History Museum, Vienna - Herbarium W",8,8,8,8,8,8,0,0,0,100.0,100.0,0.0
+Burimi,82a65706-f762-11e1-a439-00145eb45e9a,"Amphibian, Reptile Collection (MHNG-HERP) of Muséum d'histoire naturelle de Genève",7,2,0,7,2,0,0,0,0,0.0,0.0,0.0
+Burimi,834a4794-f762-11e1-a439-00145eb45e9a,Colección de plantas vasculares del herbario de la Universitat de València (VAL),11,4,1,11,4,1,0,0,0,9.091,9.091,0.0
+Burimi,84ab7b76-f762-11e1-a439-00145eb45e9a,"Triplehorn Insect Collection, The Ohio State University",7,1,0,7,1,0,0,0,0,0.0,0.0,0.0
+Burimi,84b18cce-083a-4464-bee8-25b2083a17cd,Natural History Collections of the Faculty of Biology AMU,120,14,0,120,14,0,0,0,0,0.0,0.0,0.0
+Burimi,84c91672-f762-11e1-a439-00145eb45e9a,Bryotropha (Lepidoptera: Gelechiidae) in Western Palaearctic,1,1,0,1,1,0,0,0,0,0.0,0.0,0.0
+Burimi,85714c48-f762-11e1-a439-00145eb45e9a,"Herbarium Berolinense, Berlin (B)",6,3,6,6,3,6,0,0,0,100.0,100.0,0.0
+Burimi,857bce66-f762-11e1-a439-00145eb45e9a,ZOBODAT (Zoological Botanical Database),50,28,3,50,28,3,0,0,0,6.0,6.0,0.0
+Burimi,857cea12-f762-11e1-a439-00145eb45e9a,Herbarium Senckenbergianum (GLM) - Plantae,6,4,0,6,4,0,0,0,0,0.0,0.0,0.0
+Burimi,85802736-f762-11e1-a439-00145eb45e9a,United States National Plant Germplasm System Collection,76,17,48,76,17,48,0,0,0,63.158,63.158,0.0
+Burimi,85818aea-f762-11e1-a439-00145eb45e9a,The System-wide Information Network for Genetic Resources (SINGER),1,1,0,1,1,0,0,0,0,0.0,0.0,0.0
+Burimi,865df020-f762-11e1-a439-00145eb45e9a,"EURISCO, The European Genetic Resources Search Catalogue",152,1,152,152,1,152,0,0,0,100.0,100.0,0.0
+Burimi,882161ab-5a7a-4206-b757-3f3383f4f363,Griffon Vulture movement on the Balkans,356,1,0,356,1,0,0,0,0,0.0,0.0,0.0
+Burimi,88e57c5d-3a21-4a48-a178-0fb4bb439978,"Corythucha arcuata (Say, 1832) (Hemiptera, Tingidae) an invasive pest, with a review of the recent invasion of alien species to Kosovo",1,1,0,1,1,0,0,0,0,0.0,0.0,0.0
+Burimi,8a863029-f435-446a-821e-275f4f641165,"Observation.org, Nature data from around the World",1319,395,0,1319,395,0,0,0,0,0.0,0.0,0.0
+Burimi,905daf20-04fd-11df-8c28-b8a03c50a862,Herbarium of Umeå University (UME),1,1,0,1,1,0,0,0,0,0.0,0.0,0.0
+Burimi,9060319d-ceb2-44ac-9423-efaa4a88214f,Prime Hoverfly (Insecta: Diptera: Syrphidae) Areas (PHA) as a conservation tool in Serbia,91,16,0,91,16,0,0,0,0,0.0,0.0,0.0
+Burimi,932e5fce-3e7d-4b29-9275-d0ea5a84e4b9,"Distribution of two rare taxa of caddisflies (Trichoptera: Rhyacophilidae, Polycentropodidae) from the Republic of Kosovo",4,2,0,4,2,0,0,0,0,0.0,0.0,0.0
+Burimi,962f59bc-f762-11e1-a439-00145eb45e9a,Collections and observation data National Museum of Natural History Luxembourg,5,1,0,5,1,0,0,0,0,0.0,0.0,0.0
+Burimi,96596036-f762-11e1-a439-00145eb45e9a,Collection Arachnology SMF,6,2,0,6,2,0,0,0,0,0.0,0.0,0.0
+Burimi,965bbbd8-f762-11e1-a439-00145eb45e9a,Collection Mollusca SMF,1,0,0,1,0,0,0,0,0,0.0,0.0,0.0
+Burimi,966426ce-f762-11e1-a439-00145eb45e9a,Herbarium Senckenbergianum (FR),24,24,0,24,24,0,0,0,0,0.0,0.0,0.0
+Burimi,96867b98-f762-11e1-a439-00145eb45e9a,SINGER Coordinator,1,1,0,1,1,0,0,0,0,0.0,0.0,0.0
+Burimi,96b54e8c-f762-11e1-a439-00145eb45e9a,"Ohio State Acarology Laboratory (OSAL), Ohio State University",4,1,0,4,1,0,0,0,0,0.0,0.0,0.0
+Burimi,9c4e36c1-d3f9-49ce-8ec1-8c434fa9e6eb,Freshwater fishes of Serbia and Montenegro,64,38,0,64,38,0,0,0,0,0.0,0.0,0.0
+Burimi,9d44512b-1bc3-47e9-b186-73b2aff9f38e,Small mammals of Yugoslavia 1992 atlas,102,25,0,102,25,0,0,0,0,0.0,0.0,0.0
+Burimi,a004778c-d113-479e-a77f-990041283a51,Santa Barbara Museum of Natural History - Invertebrate Zoology,7,3,0,7,3,0,0,0,0,0.0,0.0,0.0
+Burimi,a1d9fbbf-6c9b-4af4-bd6a-86337c789bb2,Phengaris,2,2,0,2,2,0,0,0,0,0.0,0.0,0.0
+Burimi,a1e3d691-c4d9-4fdd-a52c-d6f377f57769,Classic localities of aquatic Arthropoda from the Western Balkans,5,5,0,5,5,0,0,0,0,0.0,0.0,0.0
+Burimi,a307e4d7-1de2-4adc-95d5-a0a8d5f57236,Natural History Museum Rotterdam - Specimens,14,12,1,14,12,1,0,0,0,7.143,7.143,0.0
+Burimi,aab0cf80-0c64-11dd-84d1-b8a03c50a862,Lund University Biological Museum - Botanical collection (LD),28,20,0,28,20,0,0,0,0,0.0,0.0,0.0
+Burimi,ae329700-43ce-4bbe-9e60-dd8140ca8ca7,Herbarium PR,33,6,24,33,6,24,0,0,0,72.727,72.727,0.0
+Burimi,b1047888-ae52-4179-9dd5-5448ea342a24,Xeno-canto - Bird sounds from around the world,1,1,0,1,1,0,0,0,0,0.0,0.0,0.0
+Burimi,b2390da7-9704-4215-b038-3727df6e7fee,VectorDistributionStatus_2025,147,35,0,147,35,0,0,0,0,0.0,0.0,0.0
+Burimi,b5cdf794-8fa4-4a85-8b26-755d087bf531,The vascular plants collection (P) at the Herbarium of the Muséum national d'Histoire Naturelle (MNHN - Paris),10,9,9,10,9,9,0,0,0,90.0,90.0,0.0
+Burimi,b70fb651-6d0c-4856-90a7-89a08fa458f8,Lichen Collections (H): Type specimens of lichen-forming fungi,1,1,0,1,1,0,0,0,0,0.0,0.0,0.0
+Burimi,b740eaa0-0679-41dc-acb7-990d562dfa37,Meise Botanic Garden Herbarium (BR),2,1,0,2,1,0,0,0,0,0.0,0.0,0.0
+Burimi,bb5b30b4-827e-4d5e-a86a-825d65cb6583,Paleobiology Database,58,12,0,58,12,0,0,0,0,0.0,0.0,0.0
+Burimi,bc3b0bf0-e245-11dd-ab80-b8a03c50a862,World flea collection of Slovenian Museum of Natural History (excluding Slovenia),50,14,40,50,14,40,0,0,0,80.0,80.0,0.0
+Burimi,bd14614c-4d72-4763-8710-1cea514311cc,EUKARYOME: the rRNA gene reference database for identification of eukaryotes,182,10,0,182,10,0,0,0,0,0.0,0.0,0.0
+Burimi,c01ca253-97ad-4cdf-85f2-d0c00c34bc8e,"Tinodes lumbardhi sp. nov. (Trichoptera, Psychomyiidae), a new species from the Lumbardhi i Deçanit River in Kosovo",2,0,0,2,0,0,0,0,0,0.0,0.0,0.0
+Burimi,c1492854-5d15-40e9-9ee7-24a18ac05112,Biodiversitätsdatenbank Salzburg,2,1,1,2,1,1,0,0,0,50.0,50.0,0.0
+Burimi,c5af1e42-d20b-4b76-8454-616b81c8c891,Systematic literature review on the distribution of priority tick species within the VectorNet geographical area,14,1,0,14,1,0,0,0,0,0.0,0.0,0.0
+Burimi,c711c16e-8db5-4f66-aa06-03d9e472fbbc,"The Fungal, Lichen and Plant Collections at the Herbarium Marburgense",14,2,0,14,2,0,0,0,0,0.0,0.0,0.0
+Burimi,c779b049-28f3-4daf-bbf4-0a40830819b6,EBCC Atlas of European Breeding Birds,348,131,0,348,131,0,0,0,0,0.0,0.0,0.0
+Burimi,c7873abd-0b32-46c4-be78-52abd1d82b54,"Description of Mesophylax isly sp. nov. (Trichoptera, Limnephilidae) from Morocco, and new genus records from the Balkans",1,1,0,1,1,0,0,0,0,0.0,0.0,0.0
+Burimi,cd6e21c8-9e8a-493a-8a76-fbf7862069e5,"Royal Botanic Gardens, Kew - Herbarium Specimens",6,6,6,6,6,6,0,0,0,100.0,100.0,0.0
+Burimi,d446193a-7bbd-4c76-b90a-2546fcafa85c,Herbarium Dresdense,3,3,1,3,3,1,0,0,0,33.333,33.333,0.0
+Burimi,d714382d-5890-4234-ae81-696eeb53658a,Mushroom Observer,16,5,3,16,5,3,0,0,0,18.75,18.75,0.0
+Burimi,d740f242-6c26-4229-9a8f-b63bfab63dc6,"GalliForm: Galliformes occurrence records from the Indo-Malay and Palaearctic, 1800-2008",9,5,0,9,5,0,0,0,0,0.0,0.0,0.0
+Burimi,d74890a5-0979-4413-8914-a587e4ece7e7,University of Tartu Natural History Museum and Botanical Garden  DNA and Environmental Sample Collections,11,0,0,11,0,0,0,0,0,0.0,0.0,0.0
+Burimi,d8a37dba-3d99-4634-ab4f-7b8d010c1a6a,Mammals of Montenegro,7,7,0,7,7,0,0,0,0,0.0,0.0,0.0
+Burimi,d8cd16ba-bb74-4420-821e-083f2bac17c2,INSDC Sequences,281,54,0,281,54,0,0,0,0,0.0,0.0,0.0
+Burimi,d92e92e0-8d20-4756-a60b-3746f408c14c,Arthropod observations derived from HabiProt Alciphron database in Serbia,8107,1852,4483,8107,1852,4483,0,0,0,55.298,55.298,0.0
+Burimi,de4ddd94-937b-4acc-9009-3d9e348c9ea1,"Three new country records from the genus Limnephilus Leach, 1815 (Trichoptera: Limnephilidae) from the Republic of Kosovo",5,3,0,5,3,0,0,0,0,0.0,0.0,0.0
+Burimi,e0459621-92c2-40ac-9934-72b3b1384dc3,NHMD Entomology Collection,1,0,0,1,0,0,0,0,0,0.0,0.0,0.0
+Burimi,e1539f14-f749-4f73-8c18-3355277f94f4,World distribution of the aquatic Oligochaeta,34,18,0,34,18,0,0,0,0,0.0,0.0,0.0
+Burimi,e7731ade-2877-467e-a9d7-ac19cb1dafb4,Classic localities of terrestrial Mollusca from the Western Balkans,18,14,0,18,14,0,0,0,0,0.0,0.0,0.0
+Burimi,e8e1610d-ca60-413c-8a2b-6e46b9e12057,ZFMK Orthoptera collection,2,2,1,2,2,1,0,0,0,50.0,50.0,0.0
+Burimi,e96fe4cb-0770-4514-abc2-f0dde2ed52b4,Palacký University Olomouc - Herbarium OL,1,1,1,1,1,1,0,0,0,100.0,100.0,0.0
+Burimi,ecce3417-d4fd-4fab-9009-09ad3f3f62b3,Xeno-canto - Orthoptera sounds from around the world,9,4,0,9,4,0,0,0,0,0.0,0.0,0.0
+Burimi,eddd4649-f6e6-4c26-82d9-10367bb26dc9,Classic localities of cave dwelling Arthropoda (excl. Coleoptera) from the Western Balkans,2,2,0,2,2,0,0,0,0,0.0,0.0,0.0
+Burimi,f5150949-32df-475a-8365-2b34584b474b,Podujeva WWTP Project Biodiversity Survey Results,111,91,0,111,91,0,0,0,0,0.0,0.0,0.0
+Burimi,f5783452-6ff5-4bef-8f30-9adfeba81bd7,Paleontological Research Institution Collections,1,0,0,1,0,0,0,0,0,0.0,0.0,0.0
+Burimi,f778a6eb-aac6-430e-889c-9d9b4e328747,"Potamophylax kosovaensis sp. nov. (Trichoptera, Limnephilidae), a new species of the Potamophylax winneguthi species cluster from the Ibër River Basin in Kosovo",2,0,0,2,0,0,0,0,0,0.0,0.0,0.0
+Burimi,fb8ae15d-e30c-44b4-8f61-0bb0c1d90ff9,Herbarium GZU,659,258,659,659,258,659,0,0,0,100.0,100.0,0.0
+Burimi,fb9863f4-68cf-4e90-bc4d-2b15bdebf889,Entomologische Sammlung (ETHZ-ENT) of Eidgenössische Technische Hochschule Zürich,7,3,0,7,3,0,0,0,0,0.0,0.0,0.0
+Burimi,fc77b814-5596-4959-a779-30027a6507de,Freshwater fishes of the Western Balkans,187,43,0,187,43,0,0,0,0,0.0,0.0,0.0
