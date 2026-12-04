@@ -1,1 +1,2 @@
 hapi,input,rreshta_para,kolona_para,rreshta_pas,kolona_pas,arsyeja,output,commit,gbifID,kolona,veprimi,vlera_para,vlera_pas
+05:flag:coord_reliable,processed/biodiversity_features.csv; processed/municipalities.csv,46456,128,46456,129,28874 rreshta morën coord_reliable=0. Të gjitha vlerat e koordinatave u ruajtën.,coord_reliable,Deliza: shëno koordinatat e dyshimta,,,,,
