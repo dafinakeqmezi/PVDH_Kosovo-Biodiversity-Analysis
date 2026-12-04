@@ -1,0 +1,55 @@
+=== taxon_group x district n=46456 dropped=0 shape=(6, 7) chi2=23424.8756 p=0 dof=30 V=0.3176 exp<5=0/42 min_exp=21.289
+rows: Bimë | E panjohur | Insekte | Kërpudha | Tjera | Zogj
+cols: Ferizaj / Uroševac | Gjakovë / Đakovica | Gjilan / Gnjilane | Mitrovicë / Kosovska Mitrovica | Pejë / Peć | Prishtinë / Priština | Prizren
+district     Ferizaj / Uroševac  Gjakovë / Đakovica  Gjilan / Gnjilane  Mitrovicë / Kosovska Mitrovica  Pejë / Peć  Prishtinë / Priština  Prizren
+taxon_group                                                                                                                                      
+Bimë                        357                 393                163                             311         565                  1182      752
+E panjohur                    4                  58                  8                             154          85                     9       70
+Insekte                    1232                 873               2518                            1945        1048                  1533     2298
+Kërpudha                     17                 490                  3                               5         106                    55      294
+Tjera                       168                 133                 50                             135         313                   327      270
+Zogj                        771                 741               1295                             645        1062                 22475     1543
+EXPECTED
+district     Ferizaj / Uroševac  Gjakovë / Đakovica  Gjilan / Gnjilane  Mitrovicë / Kosovska Mitrovica  Pejë / Peć  Prishtinë / Priština  Prizren
+taxon_group                                                                                                                                      
+Bimë                     204.28              215.42             323.53                          256.05      254.77               2050.07   418.89
+E panjohur                21.29               22.45              33.72                           26.68       26.55                213.65    43.66
+Insekte                  628.09              662.34             994.74                          787.26      783.32               6303.29  1287.96
+Kërpudha                  53.22               56.13              84.29                           66.71       66.38                534.13   109.14
+Tjera                     76.60               80.77             121.31                           96.01       95.53                768.71   157.07
+Zogj                    1565.53             1650.90            2479.41                         1962.28     1952.45              15711.15  3210.28
+=== is_threatened x in_protected_area n=29630 dropped=16826 shape=(2, 2) chi2=36.4858 p=1.53783e-09 dof=1 V=0.0351 exp<5=0/4 min_exp=312.037
+rows: 0.0 | 1.0
+cols: 0 | 1
+in_protected_area      0      1
+is_threatened                  
+0.0                14010  14971
+1.0                  236    413
+EXPECTED
+in_protected_area         0         1
+is_threatened                        
+0.0                13933.96  15047.04
+1.0                  312.04    336.96
+fisher p=1.33603e-09 odds=1.6377
+=== basisOfRecord x period n=44188 dropped=2268 shape=(7, 6) chi2=9239.4046 p=0 dof=30 V=0.2045 exp<5=15/42 min_exp=0.000
+rows: HUMAN_OBSERVATION | MACHINE_OBSERVATION | MATERIAL_CITATION | MATERIAL_SAMPLE | OBSERVATION | OCCURRENCE | PRESERVED_SPECIMEN
+cols: 1826–1899 | 1900–1949 | 1950–1999 | 2000–2009 | 2010–2019 | 2020–2026
+period               1826–1899  1900–1949  1950–1999  2000–2009  2010–2019  2020–2026
+basisOfRecord                                                                        
+HUMAN_OBSERVATION            0         55       3497       1376       9234      27102
+MACHINE_OBSERVATION          0          0          0          0          6        370
+MATERIAL_CITATION            0          0          1          3         10        202
+MATERIAL_SAMPLE              0          3          4          9         63        276
+OBSERVATION                  0          0          1          0          0          0
+OCCURRENCE                   1         88        393         10         33         23
+PRESERVED_SPECIMEN          15        158        215          4        841        195
+EXPECTED
+period               1826–1899  1900–1949  1950–1999  2000–2009  2010–2019  2020–2026
+basisOfRecord                                                                        
+HUMAN_OBSERVATION        14.94     283.88    3838.97    1309.23    9512.91   26304.07
+MACHINE_OBSERVATION       0.14       2.59      34.98      11.93      86.68     239.68
+MATERIAL_CITATION         0.08       1.49      20.10       6.85      49.80     137.69
+MATERIAL_SAMPLE           0.13       2.44      33.03      11.26      81.84     226.30
+OBSERVATION               0.00       0.01       0.09       0.03       0.23       0.64
+OCCURRENCE                0.20       3.77      50.98      17.39     126.33     349.33
+PRESERVED_SPECIMEN        0.52       9.82     132.85      45.31     329.21     910.29

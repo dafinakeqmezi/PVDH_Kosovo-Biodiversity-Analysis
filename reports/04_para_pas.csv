@@ -1,0 +1,18 @@
+Flamuri,Metoda,Para,Pas,Ndryshimi,U hoqën,U shtuan
+`iqr_individualCount`,"IQR, log1p, k = 3",180,180,0,0,0
+`z_individualCount`,"Z-score, log1p, |Z| > 3",419,419,0,0,0
+`mz_individualCount`,"Z-score i modifikuar, log1p, |Mz| > 3.5",2111,2111,0,0,0
+`ctx_individualCount`,"IQR brenda `species`, k = 3",49,49,0,0,0
+`iqr_elevation`,"IQR, lineare, k = 3",4,0,-4,4,0
+`z_elevation`,"Z-score, lineare, |Z| > 3",25,20,-5,5,0
+`mz_elevation`,"Z-score i modifikuar, lineare, |Mz| > 3.5",948,943,-5,5,0
+`ctx_elevation`,"IQR brenda `class`, k = 3",46,46,0,0,0
+`iqr_coordinateUncertaintyInMeters`,"IQR, lineare, k = 3",54,54,0,0,0
+`z_coordinateUncertaintyInMeters`,"Z-score, lineare, |Z| > 3",5,5,0,0,0
+`mz_coordinateUncertaintyInMeters`,"Z-score i modifikuar, lineare, |Mz| > 3.5",60,60,0,0,0
+`spatial_outlier`,Hapësinor (24 Nov),42,42,0,0,0
+`knn_outlier`,KNN (23 Nov),1436,1436,0,0,0
+`kmeans_outlier`,K-Means (25 Nov),1398,1398,0,0,0
+`if_outlier`,Isolation Forest (26 Nov),1336,1336,0,0,0
+`lof_outlier`,LOF (26 Nov),498,498,0,0,0
+**Së paku një flamur**,16 flamujt,5463,5458,-5,5,0

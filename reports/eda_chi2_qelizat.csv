@@ -1,0 +1,99 @@
+cifti,tabela,rreshti,kolona,vene,pritja
+taxon_group × district,vendim,Bimë,Ferizaj / Uroševac,357,204.28
+taxon_group × district,vendim,Bimë,Gjakovë / Đakovica,393,215.42
+taxon_group × district,vendim,Bimë,Gjilan / Gnjilane,163,323.53
+taxon_group × district,vendim,Bimë,Mitrovicë / Kosovska Mitrovica,311,256.05
+taxon_group × district,vendim,Bimë,Pejë / Peć,565,254.77
+taxon_group × district,vendim,Bimë,Prishtinë / Priština,1182,2050.07
+taxon_group × district,vendim,Bimë,Prizren,752,418.89
+taxon_group × district,vendim,E panjohur,Ferizaj / Uroševac,4,21.29
+taxon_group × district,vendim,E panjohur,Gjakovë / Đakovica,58,22.45
+taxon_group × district,vendim,E panjohur,Gjilan / Gnjilane,8,33.72
+taxon_group × district,vendim,E panjohur,Mitrovicë / Kosovska Mitrovica,154,26.68
+taxon_group × district,vendim,E panjohur,Pejë / Peć,85,26.55
+taxon_group × district,vendim,E panjohur,Prishtinë / Priština,9,213.65
+taxon_group × district,vendim,E panjohur,Prizren,70,43.66
+taxon_group × district,vendim,Insekte,Ferizaj / Uroševac,1232,628.09
+taxon_group × district,vendim,Insekte,Gjakovë / Đakovica,873,662.34
+taxon_group × district,vendim,Insekte,Gjilan / Gnjilane,2518,994.74
+taxon_group × district,vendim,Insekte,Mitrovicë / Kosovska Mitrovica,1945,787.26
+taxon_group × district,vendim,Insekte,Pejë / Peć,1048,783.32
+taxon_group × district,vendim,Insekte,Prishtinë / Priština,1533,6303.29
+taxon_group × district,vendim,Insekte,Prizren,2298,1287.96
+taxon_group × district,vendim,Kërpudha,Ferizaj / Uroševac,17,53.22
+taxon_group × district,vendim,Kërpudha,Gjakovë / Đakovica,490,56.13
+taxon_group × district,vendim,Kërpudha,Gjilan / Gnjilane,3,84.29
+taxon_group × district,vendim,Kërpudha,Mitrovicë / Kosovska Mitrovica,5,66.71
+taxon_group × district,vendim,Kërpudha,Pejë / Peć,106,66.38
+taxon_group × district,vendim,Kërpudha,Prishtinë / Priština,55,534.13
+taxon_group × district,vendim,Kërpudha,Prizren,294,109.14
+taxon_group × district,vendim,Tjera,Ferizaj / Uroševac,168,76.6
+taxon_group × district,vendim,Tjera,Gjakovë / Đakovica,133,80.77
+taxon_group × district,vendim,Tjera,Gjilan / Gnjilane,50,121.31
+taxon_group × district,vendim,Tjera,Mitrovicë / Kosovska Mitrovica,135,96.01
+taxon_group × district,vendim,Tjera,Pejë / Peć,313,95.53
+taxon_group × district,vendim,Tjera,Prishtinë / Priština,327,768.71
+taxon_group × district,vendim,Tjera,Prizren,270,157.07
+taxon_group × district,vendim,Zogj,Ferizaj / Uroševac,771,1565.53
+taxon_group × district,vendim,Zogj,Gjakovë / Đakovica,741,1650.9
+taxon_group × district,vendim,Zogj,Gjilan / Gnjilane,1295,2479.41
+taxon_group × district,vendim,Zogj,Mitrovicë / Kosovska Mitrovica,645,1962.28
+taxon_group × district,vendim,Zogj,Pejë / Peć,1062,1952.45
+taxon_group × district,vendim,Zogj,Prishtinë / Priština,22475,15711.15
+taxon_group × district,vendim,Zogj,Prizren,1543,3210.28
+is_threatened × in_protected_area,vendim,jo,jashtë,14010,13933.96
+is_threatened × in_protected_area,vendim,jo,brenda,14971,15047.04
+is_threatened × in_protected_area,vendim,"po (VU, EN, CR)",jashtë,236,312.04
+is_threatened × in_protected_area,vendim,"po (VU, EN, CR)",brenda,413,336.96
+basisOfRecord × period,kontroll,HUMAN_OBSERVATION,1826–1899,0,14.94
+basisOfRecord × period,kontroll,HUMAN_OBSERVATION,1900–1949,55,283.88
+basisOfRecord × period,kontroll,HUMAN_OBSERVATION,1950–1999,3497,3838.97
+basisOfRecord × period,kontroll,HUMAN_OBSERVATION,2000–2009,1376,1309.23
+basisOfRecord × period,kontroll,HUMAN_OBSERVATION,2010–2019,9234,9512.91
+basisOfRecord × period,kontroll,HUMAN_OBSERVATION,2020–2026,27102,26304.07
+basisOfRecord × period,kontroll,MACHINE_OBSERVATION,1826–1899,0,0.14
+basisOfRecord × period,kontroll,MACHINE_OBSERVATION,1900–1949,0,2.59
+basisOfRecord × period,kontroll,MACHINE_OBSERVATION,1950–1999,0,34.98
+basisOfRecord × period,kontroll,MACHINE_OBSERVATION,2000–2009,0,11.93
+basisOfRecord × period,kontroll,MACHINE_OBSERVATION,2010–2019,6,86.68
+basisOfRecord × period,kontroll,MACHINE_OBSERVATION,2020–2026,370,239.68
+basisOfRecord × period,kontroll,MATERIAL_CITATION,1826–1899,0,0.08
+basisOfRecord × period,kontroll,MATERIAL_CITATION,1900–1949,0,1.49
+basisOfRecord × period,kontroll,MATERIAL_CITATION,1950–1999,1,20.1
+basisOfRecord × period,kontroll,MATERIAL_CITATION,2000–2009,3,6.85
+basisOfRecord × period,kontroll,MATERIAL_CITATION,2010–2019,10,49.8
+basisOfRecord × period,kontroll,MATERIAL_CITATION,2020–2026,202,137.69
+basisOfRecord × period,kontroll,MATERIAL_SAMPLE,1826–1899,0,0.13
+basisOfRecord × period,kontroll,MATERIAL_SAMPLE,1900–1949,3,2.44
+basisOfRecord × period,kontroll,MATERIAL_SAMPLE,1950–1999,4,33.03
+basisOfRecord × period,kontroll,MATERIAL_SAMPLE,2000–2009,9,11.26
+basisOfRecord × period,kontroll,MATERIAL_SAMPLE,2010–2019,63,81.84
+basisOfRecord × period,kontroll,MATERIAL_SAMPLE,2020–2026,276,226.3
+basisOfRecord × period,kontroll,OBSERVATION,1826–1899,0,0.0
+basisOfRecord × period,kontroll,OBSERVATION,1900–1949,0,0.01
+basisOfRecord × period,kontroll,OBSERVATION,1950–1999,1,0.09
+basisOfRecord × period,kontroll,OBSERVATION,2000–2009,0,0.03
+basisOfRecord × period,kontroll,OBSERVATION,2010–2019,0,0.23
+basisOfRecord × period,kontroll,OBSERVATION,2020–2026,0,0.64
+basisOfRecord × period,kontroll,OCCURRENCE,1826–1899,1,0.2
+basisOfRecord × period,kontroll,OCCURRENCE,1900–1949,88,3.77
+basisOfRecord × period,kontroll,OCCURRENCE,1950–1999,393,50.98
+basisOfRecord × period,kontroll,OCCURRENCE,2000–2009,10,17.39
+basisOfRecord × period,kontroll,OCCURRENCE,2010–2019,33,126.33
+basisOfRecord × period,kontroll,OCCURRENCE,2020–2026,23,349.33
+basisOfRecord × period,kontroll,PRESERVED_SPECIMEN,1826–1899,15,0.52
+basisOfRecord × period,kontroll,PRESERVED_SPECIMEN,1900–1949,158,9.82
+basisOfRecord × period,kontroll,PRESERVED_SPECIMEN,1950–1999,215,132.85
+basisOfRecord × period,kontroll,PRESERVED_SPECIMEN,2000–2009,4,45.31
+basisOfRecord × period,kontroll,PRESERVED_SPECIMEN,2010–2019,841,329.21
+basisOfRecord × period,kontroll,PRESERVED_SPECIMEN,2020–2026,195,910.29
+basisOfRecord × period,vendim,HUMAN_OBSERVATION,para 1950,55,298.83
+basisOfRecord × period,vendim,HUMAN_OBSERVATION,1950–1999,3497,3838.97
+basisOfRecord × period,vendim,HUMAN_OBSERVATION,2000–2009,1376,1309.23
+basisOfRecord × period,vendim,HUMAN_OBSERVATION,2010–2019,9234,9512.91
+basisOfRecord × period,vendim,HUMAN_OBSERVATION,2020–2026,27102,26304.07
+basisOfRecord × period,vendim,tjetër,para 1950,265,21.17
+basisOfRecord × period,vendim,tjetër,1950–1999,614,272.03
+basisOfRecord × period,vendim,tjetër,2000–2009,26,92.77
+basisOfRecord × period,vendim,tjetër,2010–2019,953,674.09
+basisOfRecord × period,vendim,tjetër,2020–2026,1066,1863.93
