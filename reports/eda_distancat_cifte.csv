@@ -1,0 +1,4 @@
+metrika,cift_afert,distanca_afert,cift_larget,distanca_larget,diferenca_max_numpy_scipy
+Manhattan (L1),Rahovec – Gllogoc,2.436658079040257,Graçanicë – Mamushë,26.383207980094117,7.105427357601002e-15
+Euklidiane (L2),Rahovec – Gllogoc,0.8188765925453437,Graçanicë – Mamushë,10.417652777533984,1.7763568394002505e-15
+Chebyshev (L∞),Rahovec – Gllogoc,0.3850048305680772,Graçanicë – Mamushë,5.288312477865784,0.0
