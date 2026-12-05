@@ -1,7 +1,8 @@
 # Detektimi mbi të dhënat finale
 
-**Versioni:** 1.0
+**Versioni:** 1.1
 **Data:** 30.11.2026
+**Përditësimi (4.12.2026):** u shtua vendimi i Delizës për rastet pa etiketë. Numrat nuk ndryshuan.
 **Statusi:** Metodat e seksioneve 3–15 u ri-ekzekutuan mbi `processed/biodiversity_final.csv`. Asnjë skedar i Delizës nuk u ndryshua.
 
 ## Çka ndryshoi në skedarin final
@@ -87,15 +88,15 @@
 - **Metodat japin të njëjtët flamuj, përveç 3 flamujve të lartësisë** (`iqr_elevation`, `z_elevation`, `mz_elevation`): humbin flamurin 5 rreshta, të gjithë te vlerat e maskuara; nuk shtohet asnjë flamur i ri. Rreshtat me së paku një flamur bëhen 5,458 (ishin 5,463).
 - **Metodat hapësinore dhe multivariante nuk ndryshojnë**, sepse koordinatat, numri dhe viti janë të njëjtë dhe lartësia nuk është në matricë (pragu hapësinor 3.14 km). Edhe Mahalanobis (4 komuna) dhe filtri Hampel (3 vite, 8 muaj) japin të njëjtin rezultat, sepse agregatet janë identike.
 - **Etiketat e Delizës përputhen me rillogaritjen:** `is_outlier` = flamujt univariatë mbi skedarin final (3,143 rreshta), `multivariate_consensus` = ≥ 3 metoda (414), `multivariate_context_false_positive` = kontrolli i kontekstit (889). Asnjë rresht me gabim të konfirmuar nuk ka më flamur.
-- **1,425 nga 5,458 rreshtat me flamur (26.1%) nuk kanë asnjë etiketë:** 669 me 2 metoda multivariante (më shpesh K-Means + Isolation Forest, 406: dy metoda globale, pra sinjal më i dobët se pajtimi i një metode lokale me një globale, seksioni 14), 718 me një metodë që nuk e kalon kontrollin e kontekstit (te 614 prej tyre arsyeja e vetme është që specia ka më pak se 30 vlera ose Q1 = Q3, pra nuk ka kufij konteksti), 6 me një metodë dhe flamur hapësinor, 32 vetëm hapësinorë. Ata janë në të dhëna, por skedari final nuk thotë që janë vlera reale.
+- **1,425 nga 5,458 rreshtat me flamur (26.1%) nuk kanë asnjë etiketë:** 669 me 2 metoda multivariante (më shpesh K-Means + Isolation Forest, 406: dy metoda globale, pra sinjal më i dobët se pajtimi i një metode lokale me një globale, seksioni 14), 718 me një metodë që nuk e kalon kontrollin e kontekstit (te 614 prej tyre arsyeja e vetme është që specia ka më pak se 30 vlera ose Q1 = Q3, pra nuk ka kufij konteksti), 6 me një metodë dhe flamur hapësinor, 32 vetëm hapësinorë. Skedari final nuk ka etiketë për ta.
 - **Rastet e kontrolluara manualisht:** gabimet e konfirmuara janë NaN dhe pa flamur; të gjitha rastet e tjera të shqyrtimeve v1 dhe v2 kanë etiketë. 5 raste të v2 mbahen për verifikim në burim.
 
-**Konfirmimi është i pjesshëm.** Asnjë përjashtues i mbetur nuk është gabim i konfirmuar, dhe 4,033 rreshta (73.9%) kanë etiketën e Delizës si vlerë që mbahet. 1,425 rreshta me flamur mbeten pa etiketë, sepse rregullat e 28 nëntorit nuk i mbulojnë rastet me 2 metoda, me flamur hapësinor dhe speciet pa kufij konteksti. Propozim për Delizën: ose t'i shënojë këto rreshta me një etiketë (p.sh. `multivariate_review`), ose të shkruajë në dokumentim që çdo rresht me flamur pa etiketë mbahet si vlerë reale sipas rregullës "një vlerë nuk fshihet vetëm sepse një metodë e shënon". Lista është te `reports/04_final_pa_etikete.csv`, me arsyen për çdo rresht.
+**Konfirmimi.** Asnjë përjashtues i mbetur nuk është gabim i konfirmuar. 4,033 rreshta (73.9%) kanë njërën nga tri etiketat e Delizës si vlerë që mbahet. Për 1,425 rreshtat e tjerë, që rregullat e 28 nëntorit nuk i mbulojnë, Deliza e dokumentoi vendimin pas këtij kontrolli te `05_menjanimi.ipynb` ("Vendimi pas riekzekutimit të detektimit në dataset-in final"): mbahen si vlera të raportuara, me status verifikimi të hapur, dhe korrigjohen vetëm kur ka provë konkrete të gabimit. `biodiversity_final.csv` nuk ndryshoi pas checkpoint-it të 29 nëntorit. Kështu çdo përjashtues i mbetur ka një status të dokumentuar: etiketë në skedarin final ose këtë vendim. Lista e 1,425 rasteve, me arsyen për secilin, është te `reports/04_final_pa_etikete.csv`.
 
 ## Dokumentimi i detyrës
 
 - **Input:** `processed/biodiversity_final.csv` (46,456 rreshta, 138 kolona); për krahasim `processed/biodiversity_features.csv` dhe `processed/outlier_flags_v2.csv`; `reports/05_shqyrtimi_v1.csv`, `reports/05_shqyrtimi_v2.csv`, `reports/04_kontekstual_grupet.csv`.
-- **Çka u bë:** 16 flamujt (IQR, Z, Mz, kontekstual, hapësinor, KNN, K-Means, Isolation Forest, LOF) u rillogaritën mbi të dy skedarët me të njëjtat parametra; agregatet e Mahalanobis-it dhe të filtrit Hampel u krahasuan; çdo rresht me flamur u krahasua me etiketat e Delizës.
+- **Çka u bë:** 16 flamujt (IQR, Z, Mz, kontekstual, hapësinor, KNN, K-Means, Isolation Forest, LOF) u rillogaritën mbi të dy skedarët me të njëjtat parametra; agregatet e Mahalanobis-it dhe të filtrit Hampel u krahasuan; çdo rresht me flamur u krahasua me etiketat e Delizës. Lista e rasteve pa etiketë iu dërgua Delizës, që e dokumentoi vendimin për to te `notebooks/05_menjanimi.ipynb`.
 - **Rreshta para / pas:** 46,456 / 46,456. Rreshta me së paku një flamur: 5,463 / 5,458. Asnjë vlerë nuk u fshi ose u ndryshua në këtë notebook.
 - **Pse u bë:** Për të konfirmuar që pas mënjanimit nuk mbetet asnjë gabim i konfirmuar dhe që përjashtuesit që mbeten janë të shënuar si vlera reale.
 - **Output:** tabela e përjashtuesve para/pas te `reports/perjashtuesit_final.md` dhe `reports/04_para_pas.csv`; lista e rreshtave pa etiketë te `reports/04_final_pa_etikete.csv`; seksioni 18 i `notebooks/04_perjashtuesit.ipynb`.
