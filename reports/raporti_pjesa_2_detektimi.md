@@ -1,0 +1,111 @@
+## 1. Detektimi i përjashtuesve
+
+Kjo pjesë përshkruan si u gjetën vlerat ekstreme dhe kombinimet e rralla në `biodiversity_features.csv` (46,456 rreshta). Detektimi vetëm shënon: çdo metodë jep një flamur 0/1, kurse vendimin gabim apo vlerë reale e merr mënjanimi. Asnjë vlerë nuk u fshi gjatë detektimit. Në fund metodat u ri-ekzekutuan mbi `biodiversity_final.csv`.
+
+### 1.1 Qasja
+
+- **Flamuri nuk është vendim.** Një vlerë e rrallë shpesh është reale: tufë zogjsh, vend malor ose ekzemplar historik.
+- **Të dhënat:** `individualCount`, `elevation`, `coordinateUncertaintyInMeters`, `year` dhe koordinatat në nivel rreshti; agregatet e 38 komunave; numri i regjistrimeve sipas vitit dhe muajit.
+- **Shkalla:** te kolonat shumë të anuara pragjet llogariten mbi `log1p`. Te `individualCount` skewness bie nga 26.63 në 2.07.
+- **Matrica multivariante:** `log1p(individualCount)`, gjerësia, gjatësia dhe viti, për 28,705 rreshta (61.8%) që i kanë të katra. Lartësia nuk hyn: me të do të mbeteshin 2,163 rreshta, pa asnjë zog. Vetitë standardizohen me `StandardScaler`, sepse pa të viti do të kishte 96% të peshës në distancë.
+- **Pragu P95** te KNN, K-Means dhe Isolation Forest shënon gjithmonë rreth 5% të rreshtave, edhe kur nuk ka gabime. Prandaj lexohet si renditje e rasteve më të veçuara, jo si numër gabimesh.
+
+### 1.2 Metodat dhe parametrat
+
+Te kolonat univariate numrat janë për `individualCount` / `elevation` / `coordinateUncertaintyInMeters`.
+
+| Metoda | Të dhënat | Parametrat dhe pragu | Të shënuara |
+|---|---|---|---|
+| IQR | `individualCount` (log1p), `elevation`, `coordinateUncertaintyInMeters` | k = 3; jashtë [Q1 − 3·IQR, Q3 + 3·IQR] | 180 / 4 / 54 |
+| Z-score | të njëjtat | \|Z\| > 3, vetëm për krahasim | 419 / 25 / 5 |
+| Z-score i modifikuar (MAD) | të njëjtat | \|Mz\| > 3.5; te `coordinateUncertaintyInMeters` me MeanAD, sepse MAD = 0 | 2,111 / 948 / 60 |
+| Kontekstuale | `individualCount` brenda species, `elevation` brenda klasës | IQR, k = 3 në shkallën e kolonës, vetëm grupet me ≥ 30 vlera dhe Q1 ≠ Q3 | 49 / 46 |
+| Hapësinore | koordinatat e 46,456 rreshtave | haversine deri te 5 fqinjët; IQR k = 3 mbi log1p të distancave > 0: 3.14 km | 42 rreshta (39 pika) |
+| Mahalanobis | 38 komuna, 5 veti (log1p, standardizim) | χ²(5), p = 0.975: D² > 12.83 | 4 komuna |
+| KNN | matrica 28,705 × 4 | 5 fqinjë, euklidiane; P95 = 0.243 (Manhattan 0.310) | 1,436 (1,435) |
+| K-Means | matrica | K = 5, distanca nga centroidi; P95 = 2.261 | 1,398 |
+| Isolation Forest | matrica | 200 pemë, contamination = 0.05 | 1,336 |
+| LOF | 6,105 kombinimet unike të matricës | n_neighbors = 35, LOF > 1.5 | 498 |
+| Hampel (kohore) | regjistrimet sipas vitit dhe muajit | mediana ± 3·1.4826·MAD mbi log1p; vitet nga 1970, dritare 7 vjet; muajt nga 2012, krahasuar me të njëjtin muaj ±2 vjet | 3 vite, 8 muaj |
+
+- **k = 3 te kolonat në nivel rreshti.** Te `individualCount` mbi `log1p`, k = 1.5 shënon 1,093 vlera mbi 44.8 individë, që është tufë e zakonshme. Me k = 3 kufiri është 299.1 individë.
+- **`coordinateUncertaintyInMeters` mbetet lineare.** Mbi `log1p` kutia është shumë e gjerë: kufiri del 1,057,656 m që me k = 1.5, më i madh se vetë Kosova. Linearisht, me k = 3, kufiri është 27,534 m.
+- **Z-score klasik përdoret vetëm për krahasim.** Te `individualCount` mesatarja është 23.14, mediana 2.00 dhe devijimi standard 323.95. Devijimin standard e fryjnë vetë vlerat ekstreme, prandaj kufiri i Z-së lëviz bashkë me vlerat që kërkon. Mz mbështetet te mediana dhe MAD, që nuk lëvizin, por shënon shumë: 7.31% te numri dhe 15.37% te lartësia, sepse qendra e shpërndarjes është e ngjeshur.
+- **Konteksti i numrit është specia,** jo grupi taksonomik, që përzien speciet që shihen në tufa me ato që shihen një nga një. 173 nga 178 vlerat që i shënon kufiri global dalin normale për specien e tyre, p.sh. 103 tufa *Sturnus vulgaris* me 300–10,200 individë. Normale brenda grupit nuk do të thotë e saktë: 5 lartësitë mbi Gjeravicën dalin normale brenda klasës Magnoliopsida.
+- **LOF llogaritet mbi kombinimet unike.** Mbi rreshtat, kombinimet e përsëritura (deri në 1,588 rreshta identikë) e çojnë LOF-in deri në 9.7 × 10⁹. n = 35 është vlera më e vogël ku asnjë kombinim nuk ka k-distancë < 0.01; nga aty rezultati stabilizohet.
+- **Isolation Forest me contamination = 0.05**, që të krahasohet me pragjet P95; 'auto' do të shënonte 17.9% të rreshtave.
+
+Burimi: seksionet 3–15 të `notebooks/04_perjashtuesit.ipynb`; `reports/perjashtuesit_iqr.md`, `perjashtuesit_zscore.md`, `perjashtuesit_kontekstual.md`, `perjashtuesit_knn.md`, `perjashtuesit_hapesinor.md`, `perjashtuesit_mahalanobis.md`, `perjashtuesit_kmeans.md`, `perjashtuesit_lof.md`, `perjashtuesit_if_lof.md`, `perjashtuesit_kohore.md`.
+
+### 1.3 Krahasimi i metodave
+
+- **IQR, Z dhe Mz janë të ndërthurura.** Te secila kolonë, vlerat që shënon metoda më e kujdesshme janë brenda atyre të metodës më të gjerë, prandaj numri i këtyre flamujve te një kolonë tregon sa ekstreme është vlera. 3,148 rreshta kanë së paku një flamur univariat.
+- **KNN dhe LOF janë lokale, K-Means dhe Isolation Forest globale.** Jaccard: Isolation Forest–K-Means 0.49, Isolation Forest–KNN 0.22, LOF–KNN 0.15, LOF–K-Means 0.07. K-Means dhe Isolation Forest shënojnë të 152 regjistrimet e matricës para vitit 1990, LOF 28. Vetëm 84 rreshta i shënojnë të katra.
+- **Metodat multivariante nuk e zëvendësojnë IQR-në.** Nga 2,129 rreshtat e matricës me flamur univariat te `individualCount`, K-Means shënon 396, Isolation Forest 333, KNN 274 dhe LOF 157. Ato gjejnë kryesisht kombinime të rralla vendi dhe kohe, jo numra ekstremë.
+- **Euklidiane apo Manhattan:** 1,335 nga 1,436 anomali janë të përbashkëta, dhe korrelacioni Spearman i distancave është 0.995. Rezultati është pothuajse i njëjtë, prandaj u mbajt metrika euklidiane.
+- **Pikat e izoluara hapësinore** janë të gjitha brenda Kosovës. 15 nga 42 janë *Gyps fulvus* me transmetues GPS (FWFF); të tjerat janë kryesisht vëzhgime të vetme në zona pak të vizituara. Flamuri do të thotë „i izoluar”, jo „gabim”.
+- **Komunat mbi pragun e Mahalanobis-it:** Graçanica (D² 19.44) dhe Fushë Kosova (13.22) kanë shumë regjistrime për numrin e specieve, të dyja me 97% të regjistrimeve nga eBird (CLO): anshmëri e mbledhjes, jo gabim. Mamusha (1 regjistrim) dhe Kllokoti (13) kanë raporte të paqëndrueshme. Zubin Potok (D² 12.28) është rast kufitar.
+- **Periudhat kohore:** të 11 periudhat e shënuara shpjegohen me burimin, jo me ndryshim në biodiversitet: 1987 është artefakt i datës (HabiProt vendos 30 nëntor kur dihet vetëm viti), 1999 ka gjasë lidhet me luftën, dhe 9 të tjerat me rritje ose rënie të regjistrimeve të një burimi (6 prej tyre eBird).
+- **Flamujt v2:** 5,463 rreshta (11.76%) kanë së paku një nga 16 flamujt, dhe `n_metoda` arrin deri në 8. Të 20 rastet me `n_metoda` më të lartë kanë 50–10,000 individë (mediana 559), dhe 17 prej tyre janë zogj. `n_metoda` i lartë do të thotë që shumë metoda pajtohen se rasti është i veçuar, jo që gabimi është më i sigurt.
+
+Burimi: seksionet 6–15; `reports/perjashtuesit_flamujt_v1.md`, `perjashtuesit_knn_metrika.md`, `perjashtuesit_flamujt_v2.md`; figurat `04_hapesinor.png`, `04_mahalanobis.png`, `04_if_lof.png`, `04_kohore.png`.
+
+### 1.4 Vlerësimi me Precision, Recall dhe F1
+
+Të dhënat nuk kanë etiketa të vërteta, prandaj u përdorën dy referenca. **(a)** Në një kopje të matricës u futën 200 gabime të njohura: 67 koordinata të zhvendosura 65–130 km, 67 vlera `individualCount` × 100 dhe 66 vite 100–200 vjet më herët. Këtu Precision, Recall dhe F1 masin saktësinë e vërtetë. **(b)** Flamuri IQR i `individualCount`: këtu masin vetëm pajtimin me metodën univariate. AP (Average Precision) mat renditjen pa varësi nga pragu.
+
+| Metoda | Precision | Recall | F1 | AP | Recall: koordinata / numri / viti | Recall kundrejt IQR (b) |
+|---|---|---|---|---|---|---|
+| KNN (Euklidiane) | 0.109 | 0.785 | 0.192 | 0.562 | 1.00 / 0.36 / 1.00 | 0.14 |
+| KNN (Manhattan) | 0.109 | 0.780 | 0.191 | 0.573 | 1.00 / 0.34 / 1.00 | 0.14 |
+| LOF | 0.128 | 0.410 | 0.195 | 0.141 | 0.91 / 0.31 / 0.00 | 0.18 |
+| K-Means | 0.114 | 0.790 | 0.199 | 0.309 | 0.97 / 0.60 / 0.80 | 1.00 |
+| Isolation Forest | 0.107 | 0.765 | 0.187 | 0.296 | 0.87 / 0.43 / 1.00 | 0.47 |
+
+- **Precision e ulët vjen nga pragu.** Me P95 shënohen 1,384–1,436 rreshta për 200 gabime, prandaj Precision nuk mund të kalojë 0.139–0.145, edhe për një metodë të përsosur. Te LOF, që shënon më pak rreshta, kufiri është 0.311.
+- **KNN i rendit më mirë gabimet:** AP 0.562 (Manhattan 0.573), K-Means 0.309, Isolation Forest 0.296, LOF 0.141. KNN i gjen të gjitha gabimet e koordinatave dhe të vitit; te numri Recall i metodave është 0.31–0.60.
+- **23 gabime nuk i gjen asnjë metodë,** të gjitha te numri: vlera origjinale 1–2 pas × 100 mbetet brenda vlerave reale.
+- **LOF nuk gjen asnjë gabim të vitit.** 66 rreshtat me vit të zhvendosur janë më shumë se n = 35, dhe 84% e fqinjëve të tyre janë gabime të tjera të vitit. Grupi e maskon vetveten: LOF maksimal është 1.20, nën pragun 1.5.
+- **Kundrejt IQR (b),** K-Means i kap 100% e flamujve, sepse distanca nga centroidi rritet me numrin. KNN dhe LOF kapin vetëm 14%–18%, sepse numrat e mëdhenj kanë fqinjë të ngjashëm.
+- **Përfundimi:** asnjë metodë nuk mjafton vetëm. KNN e rendit më mirë, IQR mbetet e nevojshme për numrin, dhe rregulla e konsensusit në mënjanim i kombinon.
+
+Burimi: seksioni 16; `reports/perjashtuesit_vleresimi.md`; figura `04_anomalite_scatter.png`.
+
+### 1.5 Ndjeshmëria e statistikave
+
+Statistikat u llogaritën me të gjitha vlerat dhe pa vlerat që i shënon IQR te secila kolonë (180 te `individualCount`, 54 te `coordinateUncertaintyInMeters`).
+
+| Statistika | Të gjitha | Pa vlerat IQR | Ndryshimi |
+|---|---|---|---|
+| Mesatarja e `individualCount` | 23.14 | 7.59 | -67.2% |
+| Devijimi standard i `individualCount` | 323.95 | 18.95 | -94.1% |
+| Mediana e `individualCount` | 2.00 | 2.00 | +0.0% |
+| MAD (× 1.4826) e `individualCount` | 1.48 | 1.48 | +0.0% |
+| Devijimi standard i `coordinateUncertaintyInMeters` (m) | 37,305 | 3,368 | -91.0% |
+| IQR e `coordinateUncertaintyInMeters` (m) | 6,821 | 6,821 | +0.0% |
+| Pearson `coordinateUncertaintyInMeters` × `year` | -0.033 | -0.464 | -0.431 |
+| Spearman `coordinateUncertaintyInMeters` × `year` | -0.583 | -0.593 | -0.010 |
+
+- **Lëvizin vetëm statistikat klasike.** Në këtë skenar ndryshimi maksimal është 94.1% te statistikat klasike dhe 0.8% te ato robuste.
+- **Pearson e fsheh lidhjen që Spearman e tregon:** regjistrimet e reja kanë pasiguri më të vogël (Spearman -0.583). Pearson del -0.033 derisa të hiqen vlerat ekstreme të pasigurisë.
+- **MAD e `coordinateUncertaintyInMeters` është 0,** sepse 56% e vlerave janë 7,071 m. Për këtë kolonë përdoret IQR.
+- **Heqja e të gjithë rreshtave me flamur nuk është zgjidhje.** Te `elevation` do të hiqeshin edhe 948 vlerat që shënon Mz, mbi 1,626 m (15% e lartësive), një nëngrup real i vendeve malore. Mediana e lartësisë do të ndryshonte -11.6% dhe IQR -47.9%.
+- **Rekomandimi:** në raport dhe në eksplorim jepen mediana me IQR dhe Spearman. Mesatarja dhe devijimi standard, kur jepen, shoqërohen me shënimin që varen nga skajet.
+
+Burimi: seksioni 17; `reports/perjashtuesit_ndjeshmeria.md`.
+
+### 1.6 Kontrolli mbi të dhënat finale
+
+- `biodiversity_final.csv` ka të njëjtat 46,456 rreshta; asnjë rresht nuk u largua. Ndryshojnë vetëm 5 vlera të `elevation` (2,750–3,050 m, mbi Gjeravicën), të maskuara si gabime të konfirmuara.
+- Me të njëjtat parametra ndryshojnë vetëm 3 flamujt e lartësisë: 5 rreshta humbin flamurin dhe nuk shtohet asnjë i ri. Rreshtat me flamur bien nga 5,463 në 5,458. Metodat hapësinore e multivariante, Mahalanobis dhe filtri Hampel japin të njëjtin rezultat.
+- 4,033 rreshta me flamur (73.9%) kanë një nga tri etiketat e mënjanimit. 1,425 të tjerët (669 me 2 metoda multivariante, 718 me një metodë që nuk e kalon kontrollin e kontekstit, 38 me flamur hapësinor) mbahen si vlera të raportuara, me status verifikimi të hapur, sipas vendimit të dokumentuar te `notebooks/05_menjanimi.ipynb`.
+
+Burimi: seksioni 18; `reports/perjashtuesit_final.md`, `reports/04_para_pas.csv`, `reports/04_final_pa_etikete.csv`.
+
+### 1.7 Kufizimet
+
+- Gabimet e futura janë sintetike dhe vetëm të tre llojeve. Precision dhe Recall vlejnë për to, jo për gabimet reale që nuk njihen.
+- Metodat multivariante mbulojnë 61.8% të rreshtave; lartësia dhe pasiguria nuk janë në matricë.
+- Pragjet P95 dhe contamination = 0.05 shënojnë rreth 5% me ndërtim.
+- Pika e Ligatinave të Henc-it ka 27.9% të rreshtave dhe 71.9% e rreshtave të matricës kanë së paku 5 regjistrime identike. Kjo e bën LOF-in të paqëndrueshëm mbi rreshta, prandaj ai llogaritet mbi kombinimet unike.
+- Numri i regjistrimeve sipas kohës dhe komunës mat përpjekjen e mbledhjes, jo biodiversitetin.
