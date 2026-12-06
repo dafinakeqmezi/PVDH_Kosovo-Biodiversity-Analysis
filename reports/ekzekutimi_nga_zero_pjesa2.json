@@ -1,0 +1,107 @@
+{
+  "status": "PASS",
+  "source_commit": "b867a4b1b5e174db7677a98ed2869392b85b4dd5",
+  "uncommitted_overlay": [
+    "scripts/verify_processed.py",
+    "reports/lista_e_dorezimit.md"
+  ],
+  "environment": {
+    "python": "3.13.5",
+    "lockfile": "requirements-lock.txt",
+    "packages": {
+      "pandas": "3.0.6",
+      "numpy": "2.5.4",
+      "scipy": "1.18.1",
+      "scikit-learn": "1.9.1",
+      "matplotlib": "3.11.2",
+      "nbclient": "0.11.0",
+      "pytest": "9.0.2"
+    }
+  },
+  "pipeline_stages": [
+    {
+      "stage": "01b_analiza_burimeve.ipynb",
+      "status": "PASS",
+      "seconds": 1.22
+    },
+    {
+      "stage": "01_mbledhja_kualiteti.ipynb (bootstrap.ipynb)",
+      "status": "PASS",
+      "seconds": 6.22
+    },
+    {
+      "stage": "02_pastrimi.ipynb",
+      "status": "PASS",
+      "seconds": 14.03
+    },
+    {
+      "stage": "01_mbledhja_kualiteti.ipynb",
+      "status": "PASS",
+      "seconds": 6.89
+    },
+    {
+      "stage": "03_vetite.ipynb",
+      "status": "PASS",
+      "seconds": 16.6
+    },
+    {
+      "stage": "frozen feature checkpoint",
+      "status": "PASS",
+      "seconds": 1.06
+    },
+    {
+      "stage": "04_perjashtuesit.ipynb (04_bootstrap.ipynb)",
+      "status": "PASS",
+      "seconds": 31.37
+    },
+    {
+      "stage": "05_menjanimi.ipynb",
+      "status": "PASS",
+      "seconds": 14.38
+    },
+    {
+      "stage": "04_perjashtuesit.ipynb",
+      "status": "PASS",
+      "seconds": 27.71
+    },
+    {
+      "stage": "06_eksplorimi.ipynb",
+      "status": "PASS",
+      "seconds": 6.2
+    },
+    {
+      "stage": "saved-output audit",
+      "status": "PASS",
+      "seconds": 6.91
+    },
+    {
+      "stage": "pytest",
+      "status": "PASS",
+      "seconds": 6.85
+    }
+  ],
+  "verification": {
+    "passed": 31,
+    "failed": 0
+  },
+  "part_two_notebook_validation": {
+    "passed": 10,
+    "failed": 0
+  },
+  "pytest": {
+    "passed": 18,
+    "failed": 0
+  },
+  "saved_notebook": {
+    "path": "notebooks/05_menjanimi.ipynb",
+    "executed_code_cells": 20,
+    "code_cells_with_visible_output": 19,
+    "errors": 0
+  },
+  "verified_sha256": {
+    "processed/biodiversity_features.csv": "3007f0830a84408d6ac8b77dc6ec8760f059f622291daef842fc3d6bc86595a7",
+    "processed/biodiversity_final.csv": "4694902dcfe4fea5b326c81515ba1d92fd2df92ced292751518c1f711539a177",
+    "processed/menjanimi_log.csv": "ebe42ff4ad24fcd5d081df947f5dd38efe0b11266721dc6fe47aa93f7c6a7dd6",
+    "reports/05_anomalite_kolektive.csv": "38e436b56114b7c552825ee1f21ec5bfbf76f00a58d212e0edf4a173d32a9233"
+  }
+}

@@ -36,15 +36,15 @@ Log-u ka 14 hyrje për 10 hapa, përfshirë pesë korrigjimet individuale. Çdo 
 
 Me pandas 3.0.6, memoria e matur me `memory_usage(deep=True)` për `biodiversity_features.csv` ra nga 155,90 MB në 74,52 MB pas konvertimit të 27 kolonave me më pak se 50 vlera të ndryshme. Downcast-i numerik e uli në 61,01 MB, rreth 61% nën matjen fillestare. `gbifID` mbeti `int64`. Prova me `float32` bashkoi dhjetë çifte të dallueshme koordinatash, kështu që koordinatat mbetën `float64`. Harta e tipeve u verifikua duke rilexuar CSV-në me `pd.read_csv(dtype=...)`. [Harta e tipeve të optimizuara](../processed/dtypes_optimized.json)
 
-Benchmark-u mbi CSV-në finale përdori shtatë madhësi nga 1 000 deri në 1 000 000 rreshta dhe medianën e pesë provave për secilin kombinim. Në vëllimet mbi 46 456 rreshta u përsërit e njëjta përbërje e dataset-it. Leximi i CSV-së dhe ndërtimi i mostrave u kryen para matjes së operacioneve. Në një milion rreshta, renditja dhe filtrimi fituan rreth 39% dhe 46% në kohë. Mesatarja mbeti nën 1 ms me të dyja tipet. [Tabela e kohëve](05_koha_ekzekutimit.csv)
+Benchmark-u mbi CSV-në finale përdori shtatë madhësi nga 1 000 deri në 1 000 000 rreshta dhe medianën e pesë provave për secilin kombinim. Në vëllimet mbi 46 456 rreshta u përsërit e njëjta përbërje e dataset-it. Leximi i CSV-së dhe ndërtimi i mostrave u kryen para matjes së operacioneve. Në një milion rreshta, renditja mori 400,94 dhe 235,76 ms me tipet origjinale dhe të optimizuara. Filtrimi mori 106,76 dhe 57,49 ms në të njëjtin rend. [Tabela e kohëve](05_koha_ekzekutimit.csv)
 
 | Operacioni në 1 000 000 rreshta | Tipet origjinale (ms) | Tipet e optimizuara (ms) |
 | --- | ---: | ---: |
-| Mesatarja e `individualCount` | 0,89 | 0,96 |
-| Renditja sipas `year` | 405,09 | 248,19 |
-| Filtrimi i grupit `Insekte` | 109,67 | 59,43 |
+| Mesatarja e `individualCount` | 0,98 | 0,90 |
+| Renditja sipas `year` | 400,94 | 235,76 |
+| Filtrimi i grupit `Insekte` | 106,76 | 57,49 |
 
-Në grafikun log-log, renditja dhe filtrimi shfaqën rritje afërsisht lineare në vëllimet e matura. Pjerrtësitë e renditjes ishin 1,01 për të dy tipet, kurse të filtrimit 1,00 dhe 0,95. Mesatarja kishte pjerrtësi 0,78 dhe 0,73 për këtë provë. [Grafiku linear](figures/05_koha_lineare.png) · [Grafiku log-log](figures/05_koha_loglog.png)
+Në grafikun log-log, pjerrtësitë para dhe pas optimizimit ishin 0,99 dhe 0,98 për renditjen, 0,96 dhe 0,92 për filtrimin, dhe 0,77 dhe 0,72 për mesataren. Këto vlera përmbledhin rritjen e kohës në vëllimet e provuara. [Grafiku linear](figures/05_koha_lineare.png) · [Grafiku log-log](figures/05_koha_loglog.png)
 
 ### 2.6 Anomalitë kolektive
 
