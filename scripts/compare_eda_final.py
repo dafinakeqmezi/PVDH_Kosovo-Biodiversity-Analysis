@@ -1,4 +1,4 @@
-﻿"""Compare the EDA of notebook 06 before and after outlier handling.
+"""Compare the EDA of notebook 06 before and after outlier handling.
 
 Before: reports/*.csv from biodiversity_features.csv.
 After: reports/eda_final/*.csv, written by notebook 06 with EDA_SOURCE=final on biodiversity_final.csv.
@@ -274,7 +274,7 @@ Tekstet që ndryshojnë janë {len(markdown_pairs)} nga {len(sorted(FINAL_DIR.gl
 
 ## Kufizimet
 
-- `eda_numerike.csv` nuk e shkruan asnjë qelizë e notebook-ut 06. Përmbledhja për skedarin final u llogarit nga `scripts/compare_eda_final.py` dhe u ruajt te `reports/eda_final/eda_numerike.csv`.
+- `eda_numerike.csv` e shkruan seksioni 1A i notebook-ut 06, edhe me `EDA_SOURCE=final`. `scripts/compare_eda_final.py` e rillogarit për të dyja skedarët dhe kontrollon që përputhet me `reports/eda_numerike.csv`.
 - Agregatet v2 dhe matricat e PCA-së së Pjesës I nuk u rillogaritën. Ato numërojnë rreshta sipas komunës, grupit dhe specieve, dhe këta numra janë të njëjtë.
 - Figurat u ri-vizatuan mbi të dhënat finale dhe u krahasuan byte për byte me ato të para mënjanimit. {len(figures_same)} nga {len(figures_same) + len(figures_changed)} janë identike. Ndryshojnë {len(figures_changed)}, të gjitha të lidhura me lartësinë: {", ".join(f"`{name}`" for name in figures_changed)}.
 - Te `reports/eda_final/` mbeten vetëm skedarët që ndryshojnë: {len(different)} CSV, {len(markdown_pairs)} tekste dhe {len(figures_changed)} figura. Skedarët identikë u hoqën, sepse janë të njëjtë me ato te `reports/`.

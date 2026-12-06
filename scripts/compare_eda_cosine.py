@@ -79,25 +79,40 @@ def pair_scores(pairs, first, second):
     return pairs.loc[direct | reverse].iloc[0]
 
 
+BLUE, NAVY, INK, MUTED, GRID, SURFACE = "#2a78d6", "#0d366b", "#0b0b0b", "#52514e", "#e4e3df", "#fcfcfb"
+FIGURE_STYLE = {
+    "figure.facecolor": SURFACE, "axes.facecolor": SURFACE, "savefig.facecolor": SURFACE,
+    "axes.edgecolor": GRID, "axes.labelcolor": MUTED, "text.color": INK,
+    "xtick.color": MUTED, "ytick.color": MUTED, "axes.spines.top": False, "axes.spines.right": False,
+    "axes.grid": True, "grid.color": GRID, "grid.linewidth": 0.6, "axes.axisbelow": True,
+    "font.size": 9, "axes.titlesize": 9.5, "axes.titlelocation": "left",
+}
+
+
 def plot_comparisons(pairs, correlations):
-    fig, axes = plt.subplots(1, 3, figsize=(12.8, 4.3), sharex=True, sharey=True, layout="constrained")
-    fig.suptitle("Ngjashmëria cosine kundrejt Jaccard-it për 703 çifte komunash")
-    for ax, (name, label) in zip(axes, VARIANTS.items(), strict=True):
-        ax.scatter(pairs["jaccard"], pairs[name], s=15, alpha=0.62, color="#356078", edgecolors="none")
-        ax.set(title=f"{label}  |  ρ = {correlations[name]:.3f}", xlabel="Ngjashmëria Jaccard",
-               ylim=(-0.025, 1.0))
-        ax.grid(alpha=0.22)
-    axes[0].set_ylabel("Ngjashmëria cosine")
-    for (first, second), offset in zip(EXAMPLE_PAIRS, [(-8, -20), (9, -20)], strict=True):
-        row = pair_scores(pairs, first, second)
-        axes[-1].scatter(row["jaccard"], row["cosine_numra"], s=30, color="#A04429", zorder=3)
-        axes[-1].annotate(
-            f"{first}–{second}", (row["jaccard"], row["cosine_numra"]),
-            xytext=offset, textcoords="offset points", fontsize=8,
-            ha="right" if offset[0] < 0 else "left", color="#702F1C",
-        )
-    fig.savefig(REPORTS / "figures/06_cosine.png", dpi=160)
-    plt.close(fig)
+    with plt.rc_context(FIGURE_STYLE):
+        fig, axes = plt.subplots(1, 3, figsize=(12.8, 4.3), sharex=True, sharey=True, layout="constrained")
+        fig.suptitle("Ngjashmëria cosine kundrejt Jaccard-it për 703 çifte komunash",
+                     x=0.01, ha="left", fontsize=11, fontweight="bold")
+        for ax, (name, label) in zip(axes, VARIANTS.items(), strict=True):
+            ax.scatter(pairs["jaccard"], pairs[name], s=15, alpha=0.7, color=BLUE, edgecolors="none")
+            ax.set(title=f"{label}  |  ρ = {correlations[name]:.3f}", xlabel="Ngjashmëria Jaccard (0 deri 1)",
+                   ylim=(-0.025, 1.0))
+        axes[0].set_ylabel("Ngjashmëria cosine (0 deri 1)")
+        for position, ((first, second), offset) in enumerate(
+            zip(EXAMPLE_PAIRS, [(-8, -20), (9, -20)], strict=True)
+        ):
+            row = pair_scores(pairs, first, second)
+            axes[-1].scatter(row["jaccard"], row["cosine_numra"], s=30, color=NAVY, zorder=3,
+                             label="Çiftet e shembullit" if position == 0 else None)
+            axes[-1].annotate(
+                f"{first}–{second}", (row["jaccard"], row["cosine_numra"]),
+                xytext=offset, textcoords="offset points", fontsize=8,
+                ha="right" if offset[0] < 0 else "left", color=NAVY,
+            )
+        axes[-1].legend(frameon=False, loc="lower right")
+        fig.savefig(REPORTS / "figures/06_cosine.png", dpi=160)
+        plt.close(fig)
 
 
 def write_report(counts, pairs, correlations):

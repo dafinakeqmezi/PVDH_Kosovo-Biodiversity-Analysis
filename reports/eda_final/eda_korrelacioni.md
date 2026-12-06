@@ -9,6 +9,8 @@ Koeficienti që përdoret për vendim është Spearman. Seksioni 4 e refuzon nor
 
 `perqindja_e_regjistrimeve` është e njëjta madhësi me `regjistrime`, e shkallëzuar me totalin. Pearson mes tyre është 1.000. Spearman dhe Kendall mbeten pak nën 1 sepse dy çifte komunash kanë të njëjtin numër regjistrimesh.
 
+Heatmap-et janë [`06_korrelacioni_regjistrime.png`](figures/06_korrelacioni_regjistrime.png), për 13 kolonat e matjes të nivelit të regjistrimeve, dhe [`06_korrelacioni_komuna.png`](figures/06_korrelacioni_komuna.png), për 9 madhësitë e 38 komunave. Secila ka tri panele, Pearson, Spearman dhe Kendall, me të njëjtën shkallë nga −1 deri në 1.
+
 ## Pearson kundrejt Spearman
 
 Tabela vjen nga `reports/eda_korrelacioni.csv`. Për secilin nivel u mor trekëndëshi i sipërm i matricës (`np.triu`, k = 1). U lënë jashtë 4 çifte që janë e njëjta madhësi në dy forma: `individualCount` me `individualCount_log1p`, `coordinateUncertaintyInMeters` me `coordinateUncertaintyInMeters_log1p`, `regjistrime` me `perqindja_e_regjistrimeve` dhe `year` me `decade`. Mbeten 110 çifte: 75 te regjistrimet dhe 35 te komunat. Spearman mbetet koeficienti i vendimit.

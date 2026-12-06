@@ -69,7 +69,7 @@ Tekstet që ndryshojnë janë 6 nga 17: `eda_boxcox.md`, `eda_chi2.md`, `eda_dif
 
 ## Kufizimet
 
-- `eda_numerike.csv` nuk e shkruan asnjë qelizë e notebook-ut 06. Përmbledhja për skedarin final u llogarit nga `scripts/compare_eda_final.py` dhe u ruajt te `reports/eda_final/eda_numerike.csv`.
+- `eda_numerike.csv` e shkruan seksioni 1A i notebook-ut 06, edhe me `EDA_SOURCE=final`. `scripts/compare_eda_final.py` e rillogarit për të dyja skedarët dhe kontrollon që përputhet me `reports/eda_numerike.csv`.
 - Agregatet v2 dhe matricat e PCA-së së Pjesës I nuk u rillogaritën. Ato numërojnë rreshta sipas komunës, grupit dhe specieve, dhe këta numra janë të njëjtë.
 - Figurat u ri-vizatuan mbi të dhënat finale dhe u krahasuan byte për byte me ato të para mënjanimit. 25 nga 29 janë identike. Ndryshojnë 4, të gjitha të lidhura me lartësinë: `06_boxcox_qq.png`, `06_diferencat.png`, `06_korrelacioni_regjistrime.png`, `06_normaliteti_elevation.png`.
 - Te `reports/eda_final/` mbeten vetëm skedarët që ndryshojnë: 8 CSV, 6 tekste dhe 4 figura. Skedarët identikë u hoqën, sepse janë të njëjtë me ato te `reports/`.
