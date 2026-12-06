@@ -43,16 +43,32 @@ Burimi: seksionet 3–15 të `notebooks/04_perjashtuesit.ipynb`; `reports/perjas
 ### 1.3 Krahasimi i metodave
 
 - **IQR, Z dhe Mz janë të ndërthurura.** Te secila kolonë, vlerat që shënon metoda më e kujdesshme janë brenda atyre të metodës më të gjerë, prandaj numri i këtyre flamujve te një kolonë tregon sa ekstreme është vlera. 3,148 rreshta kanë së paku një flamur univariat.
-- **KNN dhe LOF janë lokale, K-Means dhe Isolation Forest globale.** Jaccard: Isolation Forest–K-Means 0.49, Isolation Forest–KNN 0.22, LOF–KNN 0.15, LOF–K-Means 0.07. K-Means dhe Isolation Forest shënojnë të 152 regjistrimet e matricës para vitit 1990, LOF 28. Vetëm 84 rreshta i shënojnë të katra.
+- **KNN dhe LOF janë lokale, K-Means dhe Isolation Forest globale (Figurat 1.1 dhe 1.2).** Jaccard: Isolation Forest–K-Means 0.49, Isolation Forest–KNN 0.22, LOF–KNN 0.15, LOF–K-Means 0.07. K-Means dhe Isolation Forest shënojnë të 152 regjistrimet e matricës para vitit 1990, LOF 28. Vetëm 84 rreshta i shënojnë të katra.
 - **Metodat multivariante nuk e zëvendësojnë IQR-në.** Nga 2,129 rreshtat e matricës me flamur univariat te `individualCount`, K-Means shënon 396, Isolation Forest 333, KNN 274 dhe LOF 157. Ato gjejnë kryesisht kombinime të rralla vendi dhe kohe, jo numra ekstremë.
 - **Euklidiane apo Manhattan:** 1,335 nga 1,436 anomali janë të përbashkëta, dhe korrelacioni Spearman i distancave është 0.995. Rezultati është pothuajse i njëjtë, prandaj u mbajt metrika euklidiane.
 - **Pikat e izoluara hapësinore** janë të gjitha brenda Kosovës. 15 nga 42 janë *Gyps fulvus* me transmetues GPS (FWFF); të tjerat janë kryesisht vëzhgime të vetme në zona pak të vizituara. Flamuri do të thotë „i izoluar”, jo „gabim”.
-- **Komunat mbi pragun e Mahalanobis-it:** Graçanica (D² 19.44) dhe Fushë Kosova (13.22) kanë shumë regjistrime për numrin e specieve, të dyja me 97% të regjistrimeve nga eBird (CLO): anshmëri e mbledhjes, jo gabim. Mamusha (1 regjistrim) dhe Kllokoti (13) kanë raporte të paqëndrueshme. Zubin Potok (D² 12.28) është rast kufitar. Mahalanobis përdor Σ⁻¹, prandaj D² nuk varet nga njësitë e vetive dhe e merr parasysh lidhjen regjistrime–specie (r = 0.92): me distancën Euklidiane pas standardizimit, Fushë Kosovë nuk del mes 4 komunave më të largëta.
+- **Komunat mbi pragun e Mahalanobis-it (Figura 1.3):** Graçanica (D² 19.44) dhe Fushë Kosova (13.22) kanë shumë regjistrime për numrin e specieve, të dyja me 97% të regjistrimeve nga eBird (CLO): anshmëri e mbledhjes, jo gabim. Mamusha (1 regjistrim) dhe Kllokoti (13) kanë raporte të paqëndrueshme. Zubin Potok (D² 12.28) është rast kufitar. Mahalanobis përdor Σ⁻¹, prandaj D² nuk varet nga njësitë e vetive dhe e merr parasysh lidhjen regjistrime–specie (r = 0.92): me distancën Euklidiane pas standardizimit, Fushë Kosovë nuk del mes 4 komunave më të largëta.
 - **Kontrollet me Grubbs dhe likelihood:** Testi i Grubbs-it (α = 0.05) shënon Mamushë dhe Kllokot, të dyja edhe te Mahalanobis. Shapiro-Wilk e refuzon normalitetin te 4 nga 5 vetitë, prandaj testi mbetet kontroll. Qasja likelihood (λ = 0.05, c = 0) nxjerr të katër komunat e Mahalanobis-it dhe Vitin, që hyn vetëm pasi katër të parat dalin nga M (D² 6.61, p = 0.25), prandaj nuk shënohet. Asnjëri kontroll nuk shton flamur. Në një mostër me N vlera |Z| ≤ (N − 1)/√N: me 38 komuna kufiri është 6.00, dhe me N ≤ 10 rregulla |Z| > 3 nuk shënon kurrë asgjë.
 - **One-class SVM (kontroll):** me nu = 0.05 shënon 1,437 rreshta. Mbivendosja është më e madhe me Isolation Forest (922 nga 1,336) dhe K-Means (854 nga 1,398) se me KNN (558 nga 1,436) dhe LOF (200 nga 498), dhe shënohen të 152 regjistrimet para vitit 1990: sillet si metodë globale. 82% e rreshtave të saj kanë tashmë një flamur multivariant, prandaj nuk shton flamur te v2.
 - **Pikat e reja (novelty):** modelet e trajnuara mbi 13,258 regjistrimet deri më 2020, pa `year`, shënojnë 9.7% (LOF), 6.1% (Isolation Forest) dhe 8.2% (one-class SVM) të 15,447 regjistrimeve nga 2021. 49% e regjistrimeve të reja janë në koordinata që nuk shfaqen në trajnim, dhe te anomalitë e LOF-it 94%: janë vende të reja vëzhgimi, jo gabime. Me `year` në matricë one-class SVM do të shënonte 60.0% të tyre, vetëm sepse viti është jashtë diapazonit të trajnimit.
-- **Periudhat kohore:** të 11 periudhat e shënuara shpjegohen me burimin, jo me ndryshim në biodiversitet: 1987 është artefakt i datës (HabiProt vendos 30 nëntor kur dihet vetëm viti), 1999 ka gjasë lidhet me luftën, dhe 9 të tjerat me rritje ose rënie të regjistrimeve të një burimi (6 prej tyre eBird).
+- **Periudhat kohore (Figura 1.4):** të 11 periudhat e shënuara shpjegohen me burimin, jo me ndryshim në biodiversitet: 1987 është artefakt i datës (HabiProt vendos 30 nëntor kur dihet vetëm viti), 1999 ka gjasë lidhet me luftën, dhe 9 të tjerat me rritje ose rënie të regjistrimeve të një burimi (6 prej tyre eBird).
 - **Flamujt v2:** 5,463 rreshta (11.76%) kanë së paku një nga 16 flamujt, dhe `n_metoda` arrin deri në 8. Të 20 rastet me `n_metoda` më të lartë kanë 50–10,000 individë (mediana 559), dhe 17 prej tyre janë zogj. `n_metoda` i lartë do të thotë që shumë metoda pajtohen se rasti është i veçuar, jo që gabimi është më i sigurt.
+
+![Isolation Forest dhe LOF](figures/04_if_lof.png)
+
+*Figura 1.1. Anomalitë e Isolation Forest (contamination 0.05) dhe të LOF (n = 35, LOF > 1.5) mbi 28,705 rreshtat e matricës: viti × `individualCount` në shkallë logaritmike (majtas) dhe vendndodhja në gradë (djathtas). Rrathët janë rreshtat që i shënon vetëm Isolation Forest (1,190), katrorët vetëm LOF (352) dhe pikat e mbushura të dyja (146). Isolation Forest shënon vitet e hershme dhe skajet e hartës, kurse LOF pika të rralla brenda zonave me shumë regjistrime.*
+
+![Anomalitë e pesë metodave multivariante](figures/04_anomalite_scatter.png)
+
+*Figura 1.2. Anomalitë e pesë metodave multivariante mbi të dhënat origjinale (28,705 rreshta): gjatësia × gjerësia gjeografike në gradë (majtas) dhe viti × `individualCount` në shkallë logaritmike (djathtas). Secila metodë ka simbolin dhe ngjyrën e vet; numri i rreshtave që shënon është në legjendë.*
+
+![Distanca Mahalanobis e komunave](figures/04_mahalanobis.png)
+
+*Figura 1.3. Distanca Mahalanobis D² e 38 komunave, mbi 5 veti pas `log1p` dhe standardizimit. Vija e ndërprerë është pragu χ² (12.83, p = 0.975) dhe vija me pika pragu Beta për n = 38 (11.49). 4 komuna janë mbi pragun χ² (blu e errët); Zubin Potok (gri, D² 12.28) është rast kufitar.*
+
+![Regjistrimet sipas kohës](figures/04_kohore.png)
+
+*Figura 1.4. Regjistrimet sipas vitit nga 1970 (lart) dhe sipas muajit nga 2012 (në mes), në shkallë logaritmike, me medianën lëvizëse. Brezi i hijezuar është mediana ± 3·1.4826·MAD. Rrathët janë 3 vitet dhe 8 muajt e shënuar. Poshtë: regjistrimet sipas burimit; rritja pas 2018 vjen nga eBird (CLO).*
 
 Burimi: seksionet 6–15; `reports/perjashtuesit_flamujt_v1.md`, `perjashtuesit_knn_metrika.md`, `perjashtuesit_flamujt_v2.md`, `perjashtuesit_kovarianca.md`, `perjashtuesit_novelty.md`; figurat `04_hapesinor.png`, `04_mahalanobis.png`, `04_kovarianca_korrelacioni.png`, `04_if_lof.png`, `04_kohore.png`.
 
