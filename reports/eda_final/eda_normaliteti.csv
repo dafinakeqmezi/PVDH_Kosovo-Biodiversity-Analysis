@@ -1,0 +1,48 @@
+kolona,n,binare,skewness,shapiro_p,dagostino_p,ks_p,refuzohet_normaliteti,shenim
+year,44188,False,-3.768659885953236,1.6893536170411803e-78,0.0,0.0,True,
+month,43589,False,0.13292825509764022,7.768219067297734e-33,0.0,0.0,True,
+day,43237,False,-0.10682324112551851,1.1686891015865813e-41,0.0,4.970239912390294e-306,True,
+decimalLatitude,46456,False,-0.12160590746068252,1.5054188064571492e-54,0.0,0.0,True,
+decimalLongitude,46456,False,-0.754923570443439,2.1809712283324568e-49,0.0,0.0,True,
+coordinateUncertaintyInMeters,14643,False,101.73237817986632,9.87179320464069e-93,0.0,0.0,True,
+elevation,6163,False,1.3849081243001868,1.0856832006193505e-62,3.904860603688305e-271,3.992691745522797e-202,True,
+individualCount,28869,False,26.62962256157869,4.1033486351769866e-95,0.0,0.0,True,
+decade,44188,False,-3.367385691355237,1.0797713074374076e-78,0.0,0.0,True,
+is_threatened,29630,True,,,,,False,"kolone 0/1, pa test normaliteti"
+in_protected_area,46456,True,,,,,False,"kolone 0/1, pa test normaliteti"
+is_citizen_science,46456,True,,,,,False,"kolone 0/1, pa test normaliteti"
+n_issues,46456,False,6.183854119382778,3.6409970530625615e-91,0.0,0.0,True,
+taxon_group_Bimë,46456,True,,,,,False,"kolone 0/1, pa test normaliteti"
+taxon_group_E panjohur,46456,True,,,,,False,"kolone 0/1, pa test normaliteti"
+taxon_group_Insekte,46456,True,,,,,False,"kolone 0/1, pa test normaliteti"
+taxon_group_Kërpudha,46456,True,,,,,False,"kolone 0/1, pa test normaliteti"
+taxon_group_Tjera,46456,True,,,,,False,"kolone 0/1, pa test normaliteti"
+taxon_group_Zogj,46456,True,,,,,False,"kolone 0/1, pa test normaliteti"
+district_Ferizaj / Uroševac,46456,True,,,,,False,"kolone 0/1, pa test normaliteti"
+district_Gjakovë / Đakovica,46456,True,,,,,False,"kolone 0/1, pa test normaliteti"
+district_Gjilan / Gnjilane,46456,True,,,,,False,"kolone 0/1, pa test normaliteti"
+district_Mitrovicë / Kosovska Mitrovica,46456,True,,,,,False,"kolone 0/1, pa test normaliteti"
+district_Pejë / Peć,46456,True,,,,,False,"kolone 0/1, pa test normaliteti"
+district_Prishtinë / Priština,46456,True,,,,,False,"kolone 0/1, pa test normaliteti"
+district_Prizren,46456,True,,,,,False,"kolone 0/1, pa test normaliteti"
+basisOfRecord_HUMAN_OBSERVATION,46456,True,,,,,False,"kolone 0/1, pa test normaliteti"
+basisOfRecord_MACHINE_OBSERVATION,46456,True,,,,,False,"kolone 0/1, pa test normaliteti"
+basisOfRecord_MATERIAL_CITATION,46456,True,,,,,False,"kolone 0/1, pa test normaliteti"
+basisOfRecord_MATERIAL_SAMPLE,46456,True,,,,,False,"kolone 0/1, pa test normaliteti"
+basisOfRecord_OCCURRENCE,46456,True,,,,,False,"kolone 0/1, pa test normaliteti"
+basisOfRecord_PRESERVED_SPECIMEN,46456,True,,,,,False,"kolone 0/1, pa test normaliteti"
+basisOfRecord_Tjera,46456,True,,,,,False,"kolone 0/1, pa test normaliteti"
+iucn_rank,29631,False,5.190084609970609,1.6612840930105358e-90,0.0,0.0,True,
+iucn_evaluated,46456,True,,,,,False,"kolone 0/1, pa test normaliteti"
+flag_TAXON_MATCH_HIGHERRANK,46456,True,,,,,False,"kolone 0/1, pa test normaliteti"
+flag_RECORDED_DATE_INVALID,46456,True,,,,,False,"kolone 0/1, pa test normaliteti"
+flag_INDIVIDUAL_COUNT_INVALID,46456,True,,,,,False,"kolone 0/1, pa test normaliteti"
+flag_TAXON_MATCH_FUZZY,46456,True,,,,,False,"kolone 0/1, pa test normaliteti"
+flag_BASIS_OF_RECORD_INVALID,46456,True,,,,,False,"kolone 0/1, pa test normaliteti"
+flag_RECORDED_DATE_MISMATCH,46456,True,,,,,False,"kolone 0/1, pa test normaliteti"
+flag_TAXON_MATCH_NONE,46456,True,,,,,False,"kolone 0/1, pa test normaliteti"
+flag_COORDINATE_UNCERTAINTY_METERS_INVALID,46456,True,,,,,False,"kolone 0/1, pa test normaliteti"
+flag_TAXON_MATCH_NAME_AND_ID_AMBIGUOUS,46456,True,,,,,False,"kolone 0/1, pa test normaliteti"
+flag_SCIENTIFIC_NAME_AND_ID_INCONSISTENT,46456,True,,,,,False,"kolone 0/1, pa test normaliteti"
+individualCount_log1p,28869,False,2.0710200913444403,3.564103624920525e-64,0.0,0.0,True,
+coordinateUncertaintyInMeters_log1p,14643,False,-1.001457076899721,1.1727414316654563e-67,0.0,0.0,True,

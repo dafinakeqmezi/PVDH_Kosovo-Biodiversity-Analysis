@@ -1,0 +1,145 @@
+skedari,rreshti,kolona,para,pas,diferenca
+eda_boxcox.csv,elevation,n,6168.0,6163.0,-5.0
+eda_boxcox.csv,elevation,origjinale,1.3894010030805926,1.3849081243001868,-0.004492878780405718
+eda_boxcox.csv,elevation,log1p,0.7446548006729741,0.7439136612159133,-0.0007411394570607799
+eda_boxcox.csv,elevation,boxcox,0.0688600102626638,0.0681042414648664,-0.0007557687977974015
+eda_boxcox.csv,elevation,lambda_boxcox,-0.7601013894634678,-0.760248484240473,-0.00014709477700514118
+eda_boxcox.csv,elevation,yeojohnson,0.0701993345852553,0.0694440641859943,-0.0007552703992610016
+eda_boxcox.csv,elevation,lambda_yeojohnson,-0.7629643873569237,-0.7631185165775499,-0.00015412922062618684
+eda_boxcox_normaliteti.csv,elevation | origjinale | True,n,6168.0,6163.0,-5.0
+eda_boxcox_normaliteti.csv,elevation | log1p | True,n,6168.0,6163.0,-5.0
+eda_boxcox_normaliteti.csv,elevation | boxcox | True,n,6168.0,6163.0,-5.0
+eda_boxcox_normaliteti.csv,elevation | yeojohnson | True,n,6168.0,6163.0,-5.0
+eda_boxcox_normaliteti.csv,elevation | origjinale | True,skewness,1.3894010030805926,1.3849081243001868,-0.004492878780405718
+eda_boxcox_normaliteti.csv,elevation | log1p | True,skewness,0.7446548006729741,0.7439136612159133,-0.0007411394570607799
+eda_boxcox_normaliteti.csv,elevation | boxcox | True,skewness,0.0688600102626638,0.0681042414648664,-0.0007557687977974015
+eda_boxcox_normaliteti.csv,elevation | yeojohnson | True,skewness,0.0701993345852553,0.0694440641859943,-0.0007552703992610016
+eda_diferencat.csv,"Kruskal-Wallis | Insekte, Bimë, Kërpudha | e fortë",n,6148.0,6143.0,-5.0
+eda_diferencat.csv,Mann-Whitney | brenda / jashtë | e fortë,n,6168.0,6163.0,-5.0
+eda_diferencat.csv,"Mann-Whitney | brenda / jashtë, Bimë | e fortë",n,894.0,889.0,-5.0
+eda_diferencat.csv,"Kruskal-Wallis | Insekte, Bimë, Kërpudha | e fortë",statistika,1622.6195238391083,1626.393079318383,3.7735554792745916
+eda_diferencat.csv,Mann-Whitney | brenda / jashtë | e fortë,statistika,5993494.0,5969089.0,-24405.0
+eda_diferencat.csv,"Mann-Whitney | brenda / jashtë, Bimë | e fortë",statistika,141119.0,137754.0,-3365.0
+eda_diferencat.csv,"Kruskal-Wallis | Insekte, Bimë, Kërpudha | e fortë",efekti,0.2639693385129508,0.2647986127187207,0.0008292742057698921
+eda_diferencat.csv,Mann-Whitney | brenda / jashtë | e fortë,efekti,0.9081948350540852,0.9078367805886176,-0.00035805446546754993
+eda_diferencat.csv,"Mann-Whitney | brenda / jashtë, Bimë | e fortë",efekti,0.8976151896351179,0.8952451708766715,-0.002370018758446335
+eda_dunn.csv,Insekte | Bimë,z,-3.8450777169166304,-3.5639633487619045,0.2811143681547259
+eda_dunn.csv,Insekte | Kërpudha,z,-40.236175226560086,-40.26902020649258,-0.03284497993249147
+eda_dunn.csv,Bimë | Kërpudha,z,-29.922748558416984,-30.10756487997855,-0.18481632156156635
+eda_dunn.csv,Insekte | Bimë,p,0.0001205142370134,0.0003652969837511,0.00024478274673769997
+eda_dunn.csv,Insekte | Bimë,r,-0.0796271179677048,-0.0744506675625737,0.005176450405131108
+eda_dunn.csv,Bimë | Kërpudha,r,-0.8768434242829757,-0.887399349053971,-0.010555924770995317
+eda_dunn.csv,Bimë | Kërpudha,mediana_a,639.5799999999999,639.37,-0.2099999999999227
+eda_dunn.csv,Insekte | Bimë,mediana_b,639.5799999999999,639.37,-0.2099999999999227
+eda_dunn.csv,Insekte | Bimë,p_holm,0.0001205142370134,0.0003652969837511,0.00024478274673769997
+eda_korrelacioni.csv,regjistrime | pearson | year | elevation,n,5892.0,5887.0,-5.0
+eda_korrelacioni.csv,regjistrime | spearman | year | elevation,n,5892.0,5887.0,-5.0
+eda_korrelacioni.csv,regjistrime | kendall | year | elevation,n,5892.0,5887.0,-5.0
+eda_korrelacioni.csv,regjistrime | pearson | month | elevation,n,5837.0,5832.0,-5.0
+eda_korrelacioni.csv,regjistrime | spearman | month | elevation,n,5837.0,5832.0,-5.0
+eda_korrelacioni.csv,regjistrime | kendall | month | elevation,n,5837.0,5832.0,-5.0
+eda_korrelacioni.csv,regjistrime | pearson | day | elevation,n,5813.0,5808.0,-5.0
+eda_korrelacioni.csv,regjistrime | spearman | day | elevation,n,5813.0,5808.0,-5.0
+eda_korrelacioni.csv,regjistrime | kendall | day | elevation,n,5813.0,5808.0,-5.0
+eda_korrelacioni.csv,regjistrime | pearson | decimalLatitude | elevation,n,6168.0,6163.0,-5.0
+eda_korrelacioni.csv,regjistrime | spearman | decimalLatitude | elevation,n,6168.0,6163.0,-5.0
+eda_korrelacioni.csv,regjistrime | kendall | decimalLatitude | elevation,n,6168.0,6163.0,-5.0
+eda_korrelacioni.csv,regjistrime | pearson | decimalLongitude | elevation,n,6168.0,6163.0,-5.0
+eda_korrelacioni.csv,regjistrime | spearman | decimalLongitude | elevation,n,6168.0,6163.0,-5.0
+eda_korrelacioni.csv,regjistrime | kendall | decimalLongitude | elevation,n,6168.0,6163.0,-5.0
+eda_korrelacioni.csv,regjistrime | pearson | coordinateUncertaintyInMeters | elevation,n,4979.0,4974.0,-5.0
+eda_korrelacioni.csv,regjistrime | spearman | coordinateUncertaintyInMeters | elevation,n,4979.0,4974.0,-5.0
+eda_korrelacioni.csv,regjistrime | kendall | coordinateUncertaintyInMeters | elevation,n,4979.0,4974.0,-5.0
+eda_korrelacioni.csv,regjistrime | pearson | elevation | decade,n,5892.0,5887.0,-5.0
+eda_korrelacioni.csv,regjistrime | spearman | elevation | decade,n,5892.0,5887.0,-5.0
+eda_korrelacioni.csv,regjistrime | kendall | elevation | decade,n,5892.0,5887.0,-5.0
+eda_korrelacioni.csv,regjistrime | pearson | elevation | n_issues,n,6168.0,6163.0,-5.0
+eda_korrelacioni.csv,regjistrime | spearman | elevation | n_issues,n,6168.0,6163.0,-5.0
+eda_korrelacioni.csv,regjistrime | kendall | elevation | n_issues,n,6168.0,6163.0,-5.0
+eda_korrelacioni.csv,regjistrime | pearson | elevation | coordinateUncertaintyInMeters_log1p,n,4979.0,4974.0,-5.0
+eda_korrelacioni.csv,regjistrime | spearman | elevation | coordinateUncertaintyInMeters_log1p,n,4979.0,4974.0,-5.0
+eda_korrelacioni.csv,regjistrime | kendall | elevation | coordinateUncertaintyInMeters_log1p,n,4979.0,4974.0,-5.0
+eda_korrelacioni.csv,regjistrime | pearson | year | elevation,koeficienti,-0.1685314868648842,-0.1535184105821982,0.015013076282686
+eda_korrelacioni.csv,regjistrime | spearman | year | elevation,koeficienti,-0.0607862013750034,-0.0583741836514362,0.0024120177235672016
+eda_korrelacioni.csv,regjistrime | kendall | year | elevation,koeficienti,-0.0261218329774731,-0.0243743362035765,0.0017474967738966007
+eda_korrelacioni.csv,regjistrime | pearson | month | elevation,koeficienti,0.296614852134808,0.2981725639313407,0.0015577117965326903
+eda_korrelacioni.csv,regjistrime | spearman | month | elevation,koeficienti,0.3050428837066076,0.305356998232991,0.0003141145263834133
+eda_korrelacioni.csv,regjistrime | kendall | month | elevation,koeficienti,0.2302648967387482,0.2306508382144224,0.00038594147567419523
+eda_korrelacioni.csv,regjistrime | pearson | day | elevation,koeficienti,-0.0257054771702206,-0.0253736965853076,0.00033178058491300025
+eda_korrelacioni.csv,regjistrime | spearman | day | elevation,koeficienti,-0.076535584962802,-0.0763797884157651,0.00015579654703688772
+eda_korrelacioni.csv,regjistrime | kendall | day | elevation,koeficienti,-0.0566583387817169,-0.0565359304372063,0.000122408344510605
+eda_korrelacioni.csv,regjistrime | pearson | decimalLatitude | elevation,koeficienti,-0.2486816710163533,-0.2467188033591485,0.0019628676572047976
+eda_korrelacioni.csv,regjistrime | spearman | decimalLatitude | elevation,koeficienti,-0.1272181793083211,-0.1253799010002349,0.0018382783080861942
+eda_korrelacioni.csv,regjistrime | kendall | decimalLatitude | elevation,koeficienti,-0.0697101092274392,-0.0684369180518829,0.0012731911755562986
+eda_korrelacioni.csv,regjistrime | pearson | decimalLongitude | elevation,koeficienti,-0.6142490004506023,-0.6176647892956034,-0.0034157888450011553
+eda_korrelacioni.csv,regjistrime | spearman | decimalLongitude | elevation,koeficienti,-0.5817515778401529,-0.5826478229683436,-0.0008962451281907535
+eda_korrelacioni.csv,regjistrime | kendall | decimalLongitude | elevation,koeficienti,-0.4312167369510911,-0.4321355460821594,-0.0009188091310683433
+eda_korrelacioni.csv,regjistrime | pearson | coordinateUncertaintyInMeters | elevation,koeficienti,-0.0292978601242266,-0.0142895364593146,0.015008323664912
+eda_korrelacioni.csv,regjistrime | spearman | coordinateUncertaintyInMeters | elevation,koeficienti,0.0179997157806272,0.0230635472549529,0.005063831474325698
+eda_korrelacioni.csv,regjistrime | kendall | coordinateUncertaintyInMeters | elevation,koeficienti,0.0147638295714267,0.0188661029162878,0.004102273344861098
+eda_korrelacioni.csv,regjistrime | pearson | elevation | decade,koeficienti,-0.150706326684532,-0.1361249825994992,0.014581344085032782
+eda_korrelacioni.csv,regjistrime | spearman | elevation | decade,koeficienti,-0.0630046848151094,-0.0604763955142503,0.0025282893008591045
+eda_korrelacioni.csv,regjistrime | kendall | elevation | decade,koeficienti,-0.0392223932095252,-0.0372587977227617,0.001963595486763496
+eda_korrelacioni.csv,regjistrime | pearson | elevation | n_issues,koeficienti,-0.0267287076782336,-0.026337120776101,0.0003915869021325971
+eda_korrelacioni.csv,regjistrime | spearman | elevation | n_issues,koeficienti,-0.0463581575929905,-0.0461505263967649,0.00020763119622559806
+eda_korrelacioni.csv,regjistrime | kendall | elevation | n_issues,koeficienti,-0.038225503053589,-0.0380548756194196,0.0001706274341694014
+eda_korrelacioni.csv,regjistrime | pearson | elevation | coordinateUncertaintyInMeters_log1p,koeficienti,0.001724442943152,0.0066238001115012,0.0048993571683492
+eda_korrelacioni.csv,regjistrime | spearman | elevation | coordinateUncertaintyInMeters_log1p,koeficienti,0.0179997157806272,0.0230635472549529,0.005063831474325698
+eda_korrelacioni.csv,regjistrime | kendall | elevation | coordinateUncertaintyInMeters_log1p,koeficienti,0.0147638295714267,0.0188661029162878,0.004102273344861098
+eda_korrelacioni_pearson_spearman.csv,regjistrime | year | elevation | False | nan | nan | nan | nan | nan,n,5892.0,5887.0,-5.0
+eda_korrelacioni_pearson_spearman.csv,regjistrime | month | elevation | False | nan | nan | nan | nan | nan,n,5837.0,5832.0,-5.0
+eda_korrelacioni_pearson_spearman.csv,regjistrime | day | elevation | False | nan | nan | nan | nan | nan,n,5813.0,5808.0,-5.0
+eda_korrelacioni_pearson_spearman.csv,regjistrime | decimalLatitude | elevation | False | nan | nan | nan | nan | nan,n,6168.0,6163.0,-5.0
+eda_korrelacioni_pearson_spearman.csv,regjistrime | decimalLongitude | elevation | False | nan | nan | nan | nan | nan,n,6168.0,6163.0,-5.0
+eda_korrelacioni_pearson_spearman.csv,regjistrime | coordinateUncertaintyInMeters | elevation | False | nan | nan | nan | nan | nan,n,4979.0,4974.0,-5.0
+eda_korrelacioni_pearson_spearman.csv,regjistrime | elevation | decade | False | nan | nan | nan | nan | nan,n,5892.0,5887.0,-5.0
+eda_korrelacioni_pearson_spearman.csv,regjistrime | elevation | n_issues | False | nan | nan | nan | nan | nan,n,6168.0,6163.0,-5.0
+eda_korrelacioni_pearson_spearman.csv,regjistrime | elevation | coordinateUncertaintyInMeters_log1p | False | nan | nan | nan | nan | nan,n,4979.0,4974.0,-5.0
+eda_korrelacioni_pearson_spearman.csv,regjistrime | year | elevation | False | nan | nan | nan | nan | nan,pearson,-0.1685314868648842,-0.1535184105821982,0.015013076282686
+eda_korrelacioni_pearson_spearman.csv,regjistrime | month | elevation | False | nan | nan | nan | nan | nan,pearson,0.296614852134808,0.2981725639313407,0.0015577117965326903
+eda_korrelacioni_pearson_spearman.csv,regjistrime | day | elevation | False | nan | nan | nan | nan | nan,pearson,-0.0257054771702206,-0.0253736965853076,0.00033178058491300025
+eda_korrelacioni_pearson_spearman.csv,regjistrime | decimalLatitude | elevation | False | nan | nan | nan | nan | nan,pearson,-0.2486816710163533,-0.2467188033591485,0.0019628676572047976
+eda_korrelacioni_pearson_spearman.csv,regjistrime | decimalLongitude | elevation | False | nan | nan | nan | nan | nan,pearson,-0.6142490004506023,-0.6176647892956034,-0.0034157888450011553
+eda_korrelacioni_pearson_spearman.csv,regjistrime | coordinateUncertaintyInMeters | elevation | False | nan | nan | nan | nan | nan,pearson,-0.0292978601242266,-0.0142895364593146,0.015008323664912
+eda_korrelacioni_pearson_spearman.csv,regjistrime | elevation | decade | False | nan | nan | nan | nan | nan,pearson,-0.150706326684532,-0.1361249825994992,0.014581344085032782
+eda_korrelacioni_pearson_spearman.csv,regjistrime | elevation | n_issues | False | nan | nan | nan | nan | nan,pearson,-0.0267287076782336,-0.026337120776101,0.0003915869021325971
+eda_korrelacioni_pearson_spearman.csv,regjistrime | elevation | coordinateUncertaintyInMeters_log1p | False | nan | nan | nan | nan | nan,pearson,0.001724442943152,0.0066238001115012,0.0048993571683492
+eda_korrelacioni_pearson_spearman.csv,regjistrime | year | elevation | False | nan | nan | nan | nan | nan,spearman,-0.0607862013750034,-0.0583741836514362,0.0024120177235672016
+eda_korrelacioni_pearson_spearman.csv,regjistrime | month | elevation | False | nan | nan | nan | nan | nan,spearman,0.3050428837066076,0.305356998232991,0.0003141145263834133
+eda_korrelacioni_pearson_spearman.csv,regjistrime | day | elevation | False | nan | nan | nan | nan | nan,spearman,-0.076535584962802,-0.0763797884157651,0.00015579654703688772
+eda_korrelacioni_pearson_spearman.csv,regjistrime | decimalLatitude | elevation | False | nan | nan | nan | nan | nan,spearman,-0.1272181793083211,-0.1253799010002349,0.0018382783080861942
+eda_korrelacioni_pearson_spearman.csv,regjistrime | decimalLongitude | elevation | False | nan | nan | nan | nan | nan,spearman,-0.5817515778401529,-0.5826478229683436,-0.0008962451281907535
+eda_korrelacioni_pearson_spearman.csv,regjistrime | coordinateUncertaintyInMeters | elevation | False | nan | nan | nan | nan | nan,spearman,0.0179997157806272,0.0230635472549529,0.005063831474325698
+eda_korrelacioni_pearson_spearman.csv,regjistrime | elevation | decade | False | nan | nan | nan | nan | nan,spearman,-0.0630046848151094,-0.0604763955142503,0.0025282893008591045
+eda_korrelacioni_pearson_spearman.csv,regjistrime | elevation | n_issues | False | nan | nan | nan | nan | nan,spearman,-0.0463581575929905,-0.0461505263967649,0.00020763119622559806
+eda_korrelacioni_pearson_spearman.csv,regjistrime | elevation | coordinateUncertaintyInMeters_log1p | False | nan | nan | nan | nan | nan,spearman,0.0179997157806272,0.0230635472549529,0.005063831474325698
+eda_korrelacioni_pearson_spearman.csv,regjistrime | year | elevation | False | nan | nan | nan | nan | nan,kendall,-0.0261218329774731,-0.0243743362035765,0.0017474967738966007
+eda_korrelacioni_pearson_spearman.csv,regjistrime | month | elevation | False | nan | nan | nan | nan | nan,kendall,0.2302648967387482,0.2306508382144224,0.00038594147567419523
+eda_korrelacioni_pearson_spearman.csv,regjistrime | day | elevation | False | nan | nan | nan | nan | nan,kendall,-0.0566583387817169,-0.0565359304372063,0.000122408344510605
+eda_korrelacioni_pearson_spearman.csv,regjistrime | decimalLatitude | elevation | False | nan | nan | nan | nan | nan,kendall,-0.0697101092274392,-0.0684369180518829,0.0012731911755562986
+eda_korrelacioni_pearson_spearman.csv,regjistrime | decimalLongitude | elevation | False | nan | nan | nan | nan | nan,kendall,-0.4312167369510911,-0.4321355460821594,-0.0009188091310683433
+eda_korrelacioni_pearson_spearman.csv,regjistrime | coordinateUncertaintyInMeters | elevation | False | nan | nan | nan | nan | nan,kendall,0.0147638295714267,0.0188661029162878,0.004102273344861098
+eda_korrelacioni_pearson_spearman.csv,regjistrime | elevation | decade | False | nan | nan | nan | nan | nan,kendall,-0.0392223932095252,-0.0372587977227617,0.001963595486763496
+eda_korrelacioni_pearson_spearman.csv,regjistrime | elevation | n_issues | False | nan | nan | nan | nan | nan,kendall,-0.038225503053589,-0.0380548756194196,0.0001706274341694014
+eda_korrelacioni_pearson_spearman.csv,regjistrime | elevation | coordinateUncertaintyInMeters_log1p | False | nan | nan | nan | nan | nan,kendall,0.0147638295714267,0.0188661029162878,0.004102273344861098
+eda_korrelacioni_pearson_spearman.csv,regjistrime | year | elevation | False | nan | nan | nan | nan | nan,diferenca,0.1077452854898808,0.095144226930762,-0.012601058559118805
+eda_korrelacioni_pearson_spearman.csv,regjistrime | month | elevation | False | nan | nan | nan | nan | nan,diferenca,0.0084280315717996,0.0071844343016503,-0.0012435972701492996
+eda_korrelacioni_pearson_spearman.csv,regjistrime | day | elevation | False | nan | nan | nan | nan | nan,diferenca,0.0508301077925813,0.0510060918304575,0.00017598403787619926
+eda_korrelacioni_pearson_spearman.csv,regjistrime | decimalLatitude | elevation | False | nan | nan | nan | nan | nan,diferenca,0.1214634917080322,0.1213389023589135,-0.00012458934911870057
+eda_korrelacioni_pearson_spearman.csv,regjistrime | decimalLongitude | elevation | False | nan | nan | nan | nan | nan,diferenca,0.0324974226104494,0.0350169663272598,0.002519543716810402
+eda_korrelacioni_pearson_spearman.csv,regjistrime | coordinateUncertaintyInMeters | elevation | False | nan | nan | nan | nan | nan,diferenca,0.0472975759048538,0.0373530837142675,-0.009944492190586296
+eda_korrelacioni_pearson_spearman.csv,regjistrime | elevation | decade | False | nan | nan | nan | nan | nan,diferenca,0.0877016418694225,0.0756485870852489,-0.012053054784173609
+eda_korrelacioni_pearson_spearman.csv,regjistrime | elevation | n_issues | False | nan | nan | nan | nan | nan,diferenca,0.0196294499147569,0.0198134056206639,0.00018395570590700253
+eda_korrelacioni_pearson_spearman.csv,regjistrime | elevation | coordinateUncertaintyInMeters_log1p | False | nan | nan | nan | nan | nan,diferenca,0.0162752728374752,0.0164397471434517,0.00016447430597649887
+eda_normaliteti.csv,elevation | False | True | nan,n,6168.0,6163.0,-5.0
+eda_normaliteti.csv,elevation | False | True | nan,skewness,1.3894010030805926,1.3849081243001868,-0.004492878780405718
+eda_numerike.csv,elevation,count,6168.0,6163.0,-5.0
+eda_numerike.csv,elevation,mean,924.2518352788588,922.6976018172968,-1.5542334615620348
+eda_numerike.csv,elevation,median,665.135,665.0,-0.1349999999999909
+eda_numerike.csv,elevation,std,569.7909548604946,567.3936036445599,-2.397351215934691
+eda_numerike.csv,elevation,max,3050.0,2650.0,-400.0
+eda_numerike.csv,elevation,q3,1064.6375,1055.0,-9.637500000000045
+eda_numerike.csv,elevation,iqr,566.6375,557.0,-9.637500000000045
+eda_numerike.csv,elevation,skewness,1.3894010030805926,1.3849081243001868,-0.004492878780405718
+eda_numerike.csv,elevation,kurtosis,0.8161351456533783,0.7917294821203225,-0.024405663533055844
+eda_numerike.csv,elevation,cv,0.6164888541320357,0.6149290976014798,-0.0015597565305558447

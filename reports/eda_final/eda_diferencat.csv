@@ -1,0 +1,5 @@
+testi,grupet,n,statistika,p,efekti,forca
+Kruskal-Wallis,"Insekte, Bimë, Kërpudha",6143,1626.393079318383,0.0,0.26479861271872074,e fortë
+Mann-Whitney,brenda / jashtë,6163,5969089.0,0.0,0.9078367805886176,e fortë
+Mann-Whitney,"brenda / jashtë, Insekte",4597,1564386.0,4.4821419009835813e-159,0.7949881243330694,e fortë
+Mann-Whitney,"brenda / jashtë, Bimë",889,137754.0,2.104953467328962e-87,0.8952451708766715,e fortë
