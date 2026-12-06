@@ -33,5 +33,6 @@ SK1 = (mesatarja − moda) / s. SK2 = 3 × (mesatarja − mediana) / s. Bowley =
 - **Çka u bë** — u llogaritën SK1, SK2, Bowley dhe skewness-i i pandas. U krahasua edhe pozicioni i medianës brenda kutisë.
 - **Rreshta para / pas** — 46 456 / 46 456 në hyrje. Numri i vlerave të njohura raportohet për çdo kolonë.
 - **Pse u bë** — për të dalluar asimetrinë e qendrës nga ndikimi i vlerave ekstreme.
-- **Output** — tabela, interpretimi dhe skripti `python scripts/compare_eda_skewness.py`.
+- **Output** — tabela `Kolona | Skewness | SK1 | SK2 | Bowley | Rregulli i boxplot-it` dhe paragrafi te `reports/eda_numerike.md`, ky tekst me kolonën shtesë të interpretimit, `reports/eda_asimetria.csv` dhe skripti `python scripts/compare_eda_skewness.py`.
 - **Commit** — `Compare Pearson and Bowley skewness measures`.
+- **Decision + Rationale** — asnjë koeficient i vetëm nuk përdoret për të gjitha kolonat. Skewness-i përshkruan bishtin, Bowley dhe rregulli i boxplot-it përshkruajnë 50% qendrore, dhe SK2 jep drejtimin kur IQR është zero. SK1 raportohet, por nuk përdoret si masë kryesore, sepse varet nga një vlerë e vetme, moda. Arsyeja: skewness-i mbështetet te momenti i tretë dhe e përcaktojnë vlerat më të largëta, ndërsa kuartilet nuk preken prej tyre, prandaj dy masat u përgjigjen pyetjeve të ndryshme.

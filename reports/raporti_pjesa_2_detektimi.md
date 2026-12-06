@@ -12,7 +12,9 @@ Kjo pjesë përshkruan si u gjetën vlerat ekstreme dhe kombinimet e rralla në 
 
 ### 1.2 Metodat dhe parametrat
 
-Te kolonat univariate numrat janë për `individualCount` / `elevation` / `coordinateUncertaintyInMeters`.
+Tabela 1.1 jep metodat, parametrat dhe numrin e vlerave të shënuara. Te kolonat univariate numrat janë për `individualCount` / `elevation` / `coordinateUncertaintyInMeters`.
+
+*Tabela 1.1. Metodat e detektimit, parametrat dhe numri i vlerave të shënuara.*
 
 | Metoda | Të dhënat | Parametrat dhe pragu | Të shënuara |
 |---|---|---|---|
@@ -74,7 +76,9 @@ Burimi: seksionet 6–15; `reports/perjashtuesit_flamujt_v1.md`, `perjashtuesit_
 
 ### 1.4 Vlerësimi me Precision, Recall dhe F1
 
-Të dhënat nuk kanë etiketa të vërteta, prandaj u përdorën dy referenca. **(a)** Në një kopje të matricës u futën 200 gabime të njohura: 67 koordinata të zhvendosura 65–130 km, 67 vlera `individualCount` × 100 dhe 66 vite 100–200 vjet më herët. Këtu Precision, Recall dhe F1 masin saktësinë e vërtetë. **(b)** Flamuri IQR i `individualCount`: këtu masin vetëm pajtimin me metodën univariate. AP (Average Precision) mat renditjen pa varësi nga pragu.
+Të dhënat nuk kanë etiketa të vërteta, prandaj u përdorën dy referenca. **(a)** Në një kopje të matricës u futën 200 gabime të njohura: 67 koordinata të zhvendosura 65–130 km, 67 vlera `individualCount` × 100 dhe 66 vite 100–200 vjet më herët. Këtu Precision, Recall dhe F1 masin saktësinë e vërtetë. **(b)** Flamuri IQR i `individualCount`: këtu masin vetëm pajtimin me metodën univariate. AP (Average Precision) mat renditjen pa varësi nga pragu. Rezultatet janë te Tabela 1.2.
+
+*Tabela 1.2. Precision, Recall, F1 dhe AP sipas metodës, me gabimet e futura (a) dhe kundrejt IQR (b).*
 
 | Metoda | Precision | Recall | F1 | AP | Recall: koordinata / numri / viti | Recall kundrejt IQR (b) |
 |---|---|---|---|---|---|---|
@@ -97,7 +101,9 @@ Burimi: seksioni 16; `reports/perjashtuesit_vleresimi.md`; figura `04_anomalite_
 
 ### 1.5 Ndjeshmëria e statistikave
 
-Statistikat u llogaritën me të gjitha vlerat dhe pa vlerat që i shënon IQR te secila kolonë (180 te `individualCount`, 54 te `coordinateUncertaintyInMeters`).
+Statistikat u llogaritën me të gjitha vlerat dhe pa vlerat që i shënon IQR te secila kolonë (180 te `individualCount`, 54 te `coordinateUncertaintyInMeters`). Tabela 1.3 i krahason.
+
+*Tabela 1.3. Statistikat me të gjitha vlerat dhe pa vlerat që i shënon IQR.*
 
 | Statistika | Të gjitha | Pa vlerat IQR | Ndryshimi |
 |---|---|---|---|
@@ -140,7 +146,9 @@ Burimi: seksioni 18; `reports/perjashtuesit_final.md`, `reports/04_para_pas.csv`
 - **SMOTE dhe ADASYN** krijojnë rreshta sintetikë për klasën e vogël para trajnimit të një klasifikuesi. Ky projekt nuk ka klasifikues: detektimi është i pambikëqyrur dhe të dhënat nuk kanë etiketa. Rreshtat sintetikë do të ishin regjistrime të shpikura, kundër rregullës që asnjë vlerë nuk shtohet pa burim. Pabalancimi ekziston: zogjtë janë 61.4% e regjistrimeve, kurse speciet e kërcënuara 2.2% e regjistrimeve me kategori IUCN (649). Ai raportohet me përqindje dhe trajtohet me pragje brenda grupit (metoda kontekstuale, 1.2), jo me rreshta të rinj.
 - **Teorema qendrore e limitit (CLT)** thotë që mesataret e mostrave afrohen te shpërndarja normale edhe kur vlerat janë shumë të anuara. Kjo nuk e zgjidh anshmërinë në detektim: Z-score dhe Grubbs gjykojnë vlera individuale, jo mesatare, dhe `individualCount` mbetet me skewness 26.63 sado e madhe të jetë mostra. Edhe mesataret afrohen ngadalë. Te 1,000 mostra me zëvendësim, skewness-i i mesatareve është 15.27 me n = 5, 5.01 me n = 30 dhe 1.16 me n = 500, dhe Shapiro-Wilk e refuzon normalitetin në të tria (p < 0.001). Prandaj u përdorën `log1p`, IQR dhe statistikat robuste, jo supozimi i normalitetit.
 
-Mesataret e mostrave sipas madhësisë n; rreshti i parë janë vlerat vetë:
+Tabela 1.4 jep mesataret e mostrave sipas madhësisë n; rreshti i parë janë vlerat vetë.
+
+*Tabela 1.4. Mesataret e 1,000 mostrave të `individualCount` sipas madhësisë n.*
 
 | n | Mesatarja | Mediana | Devijimi standard | σ/√n | Skewness |
 |---|---|---|---|---|---|

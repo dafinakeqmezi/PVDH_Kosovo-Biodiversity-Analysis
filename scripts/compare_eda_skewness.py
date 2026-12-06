@@ -9,6 +9,7 @@ import pandas as pd
 ROOT = Path(__file__).resolve().parents[1]
 REPORTS = ROOT / "reports"
 ATOL = 1e-12
+NUMERIC_SECTION = "## Koeficientët e asimetrisë: SK1, SK2 dhe Bowley"
 
 INTERPRETATION = {
     "year": "Skewness për bishtin historik. Bowley për qendrën simetrike.",
@@ -124,16 +125,71 @@ SK1 = (mesatarja − moda) / s. SK2 = 3 × (mesatarja − mediana) / s. Bowley =
 - **Çka u bë** — u llogaritën SK1, SK2, Bowley dhe skewness-i i pandas. U krahasua edhe pozicioni i medianës brenda kutisë.
 - **Rreshta para / pas** — 46 456 / 46 456 në hyrje. Numri i vlerave të njohura raportohet për çdo kolonë.
 - **Pse u bë** — për të dalluar asimetrinë e qendrës nga ndikimi i vlerave ekstreme.
-- **Output** — tabela, interpretimi dhe skripti `python scripts/compare_eda_skewness.py`.
+- **Output** — tabela `Kolona | Skewness | SK1 | SK2 | Bowley | Rregulli i boxplot-it` dhe paragrafi te `reports/eda_numerike.md`, ky tekst me kolonën shtesë të interpretimit, `reports/eda_asimetria.csv` dhe skripti `python scripts/compare_eda_skewness.py`.
 - **Commit** — `Compare Pearson and Bowley skewness measures`.
+- **Decision + Rationale** — {DECISION}
 """
     (REPORTS / "eda_asimetria.md").write_text(report, encoding="utf-8")
+
+
+DECISION = (
+    "asnjë koeficient i vetëm nuk përdoret për të gjitha kolonat. Skewness-i përshkruan bishtin, "
+    "Bowley dhe rregulli i boxplot-it përshkruajnë 50% qendrore, dhe SK2 jep drejtimin kur IQR është zero. "
+    "SK1 raportohet, por nuk përdoret si masë kryesore, sepse varet nga një vlerë e vetme, moda. "
+    "Arsyeja: skewness-i mbështetet te momenti i tretë dhe e përcaktojnë vlerat më të largëta, "
+    "ndërsa kuartilet nuk preken prej tyre, prandaj dy masat u përgjigjen pyetjeve të ndryshme."
+)
+
+
+def numeric_report_section(results):
+    """Tabela e planit dhe paragrafi për reports/eda_numerike.md."""
+    row_lines = []
+    for column, row in results.iterrows():
+        coefficients = " | ".join(number(row[key]) for key in ["skewness", "sk1", "sk2", "bowley"])
+        row_lines.append(f"| `{column}` | {coefficients} | {row.rregulli_boxplot} |")
+
+    with_bowley = results.loc[results["bowley"].notna()]
+    different = with_bowley.loc[np.sign(with_bowley["skewness"]) != np.sign(with_bowley["bowley"])]
+    zero_iqr = results.loc[results["bowley"].isna()]
+    uncertainty = results.loc["coordinateUncertaintyInMeters"]
+    year = results.loc["year"]
+    elevation = results.loc["elevation"]
+    day = results.loc["day"]
+    listed = lambda index: ", ".join(f"`{column}`" for column in index)
+    return f"""{NUMERIC_SECTION}
+
+Tri masa pa momente u krahasuan me skewness-in e pandas për {len(results)} kolonat e matjes. Kolonat 0/1 nuk hyjnë, si te tabela e mësipërme. SK1 = (mesatarja − moda) / s. SK2 = 3 × (mesatarja − mediana) / s. Bowley = (Q3 + Q1 − 2 × Q2) / (Q3 − Q1). Rregulli i boxplot-it: kur mediana është më afër Q1 se Q3, gjysma e sipërme e kutisë është më e gjatë dhe bishti është në të djathtë. SK1 lihet bosh kur ka disa moda, dhe Bowley kur Q3 = Q1. [Tabela me kuartile dhe modë](eda_asimetria.csv) · [Masa e zgjedhur për secilën kolonë](eda_asimetria.md)
+
+| Kolona | Skewness | SK1 | SK2 | Bowley | Rregulli i boxplot-it |
+| --- | ---: | ---: | ---: | ---: | --- |
+{chr(10).join(row_lines)}
+
+Masat japin shenja të ndryshme sepse shohin pjesë të ndryshme të shpërndarjes. Skewness-i mbështetet te momenti i tretë, prandaj e përcaktojnë vlerat më të largëta. SK1 dhe SK2 krahasojnë mesataren me modën dhe me medianën. Bowley dhe rregulli i boxplot-it shohin vetëm 50% qendrore. Te `elevation` të katër masat janë pozitive: skewness {number(elevation.skewness)}, SK1 {number(elevation.sk1)}, SK2 {number(elevation.sk2)} dhe Bowley {number(elevation.bowley)}. Te `coordinateUncertaintyInMeters` skewness është {number(uncertainty.skewness)}, ndërsa SK1 është {number(uncertainty.sk1)}, SK2 {number(uncertainty.sk2)} dhe Bowley {number(uncertainty.bowley)}, sepse mediana dhe Q3 janë të dyja {uncertainty.mediana:,.0f} m: skewness-in e përcakton bishti ekstrem, kurse kuartilet përshkruajnë trupin e shpërndarjes. Te `year` skewness është {number(year.skewness)} dhe Bowley {number(year.bowley)}, me Q1 = {year.q1:.0f}, medianë {year.mediana:.0f} dhe Q3 = {year.q3:.0f}. Te {len(different)} nga {len(with_bowley)} kolonat ku Bowley llogaritet, skewness-i dhe Bowley nuk kanë të njëjtën shenjë: {listed(different.index)}. Te {len(zero_iqr)} kolona ({listed(zero_iqr.index)}) IQR është zero dhe Bowley nuk llogaritet. Te `day` moda është dita {day.moda:.0f} dhe SK1 del {number(day.sk1)}, kundrejt skewness-it {number(day.skewness)}.
+
+**Decision + Rationale.** Vendimi: {DECISION}
+"""
+
+
+def update_numeric_report(results):
+    """Vendos seksionin te eda_numerike.md. Notebook-u 06 e ruan gjithçka pas seksionit të skewness-it."""
+    path = REPORTS / "eda_numerike.md"
+    text = path.read_text(encoding="utf-8")
+    section = numeric_report_section(results)
+    if NUMERIC_SECTION in text:
+        start = text.index(NUMERIC_SECTION)
+        following = text.find("\n## ", start + len(NUMERIC_SECTION))
+        rest = "" if following == -1 else text[following:].lstrip("\n")
+        text = text[:start] + section + ("\n" + rest if rest else "")
+    else:
+        text = text.rstrip("\n") + "\n\n" + section
+    path.write_text(text, encoding="utf-8")
 
 
 def main():
     results, excluded_binary = measurement_skewness()
     results.to_csv(REPORTS / "eda_asimetria.csv", index_label="kolona")
     write_report(results, excluded_binary)
+    update_numeric_report(results)
 
 
 if __name__ == "__main__":

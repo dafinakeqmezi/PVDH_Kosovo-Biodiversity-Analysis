@@ -1,13 +1,20 @@
 {
   "status": "PASS",
-  "source_commit": "b867a4b1b5e174db7677a98ed2869392b85b4dd5",
+  "date": "2026-12-06",
+  "source_commit": "a79ecdd3a5869046c7771959f82df4a388c73260",
   "uncommitted_overlay": [
-    "scripts/verify_processed.py",
-    "reports/lista_e_dorezimit.md"
+    "notebooks/02_pastrimi.ipynb",
+    "notebooks/04_perjashtuesit.ipynb",
+    "notebooks/05_menjanimi.ipynb",
+    "notebooks/06_eksplorimi.ipynb",
+    "scripts/compare_eda_skewness.py"
   ],
+  "command": "python scripts/run_pipeline.py",
   "environment": {
-    "python": "3.13.5",
-    "lockfile": "requirements-lock.txt",
+    "python": "3.14.2",
+    "platform": "Windows 11 AMD64",
+    "requirements": "requirements.txt",
+    "virtual_environment": "new venv with only requirements.txt installed",
     "packages": {
       "pandas": "3.0.6",
       "numpy": "2.5.4",
@@ -22,62 +29,62 @@
     {
       "stage": "01b_analiza_burimeve.ipynb",
       "status": "PASS",
-      "seconds": 1.22
+      "seconds": 1.84
     },
     {
       "stage": "01_mbledhja_kualiteti.ipynb (bootstrap.ipynb)",
       "status": "PASS",
-      "seconds": 6.22
+      "seconds": 15.56
     },
     {
       "stage": "02_pastrimi.ipynb",
       "status": "PASS",
-      "seconds": 14.03
+      "seconds": 34.28
     },
     {
       "stage": "01_mbledhja_kualiteti.ipynb",
       "status": "PASS",
-      "seconds": 6.89
+      "seconds": 18.47
     },
     {
       "stage": "03_vetite.ipynb",
       "status": "PASS",
-      "seconds": 16.6
+      "seconds": 8.23
     },
     {
       "stage": "frozen feature checkpoint",
       "status": "PASS",
-      "seconds": 1.06
+      "seconds": 2.62
     },
     {
       "stage": "04_perjashtuesit.ipynb (04_bootstrap.ipynb)",
       "status": "PASS",
-      "seconds": 31.37
+      "seconds": 79.14
     },
     {
       "stage": "05_menjanimi.ipynb",
       "status": "PASS",
-      "seconds": 14.38
+      "seconds": 29.97
     },
     {
       "stage": "04_perjashtuesit.ipynb",
       "status": "PASS",
-      "seconds": 27.71
+      "seconds": 89.71
     },
     {
       "stage": "06_eksplorimi.ipynb",
       "status": "PASS",
-      "seconds": 6.2
+      "seconds": 16.78
     },
     {
       "stage": "saved-output audit",
       "status": "PASS",
-      "seconds": 6.91
+      "seconds": 13.36
     },
     {
       "stage": "pytest",
       "status": "PASS",
-      "seconds": 6.85
+      "seconds": 10.87
     }
   ],
   "verification": {
@@ -89,7 +96,7 @@
     "failed": 0
   },
   "pytest": {
-    "passed": 18,
+    "passed": 19,
     "failed": 0
   },
   "saved_notebook": {
@@ -98,10 +105,45 @@
     "code_cells_with_visible_output": 19,
     "errors": 0
   },
+  "source_data_unchanged": true,
   "verified_sha256": {
     "processed/biodiversity_features.csv": "3007f0830a84408d6ac8b77dc6ec8760f059f622291daef842fc3d6bc86595a7",
     "processed/biodiversity_final.csv": "4694902dcfe4fea5b326c81515ba1d92fd2df92ced292751518c1f711539a177",
     "processed/menjanimi_log.csv": "ebe42ff4ad24fcd5d081df947f5dd38efe0b11266721dc6fe47aa93f7c6a7dd6",
     "reports/05_anomalite_kolektive.csv": "38e436b56114b7c552825ee1f21ec5bfbf76f00a58d212e0edf4a173d32a9233"
+  },
+  "fixes": [
+    "The first run on Windows stopped in notebook 02: the rebuilt manifest contained 'dataset\\kosovo_overall_biodiversity.csv' and the frozen manifest 'dataset/kosovo_overall_biodiversity.csv'. The data, schema and cleaning-log hashes matched. The three manifest paths now use as_posix(), which gives the same text on macOS and Linux, so the frozen manifest and the saved outputs of notebook 02 do not change."
+  ],
+  "notes": [
+    "uncommitted_overlay lists the working-tree files that run_pipeline.py copied over the clone of source_commit. They are part of the commit that records this run.",
+    "Rebuilt files differ from the committed ones only in line endings (CRLF on Windows), except processed/pca_municipalities.csv and reports/eda_klasteret_k.csv, with largest differences of 8e-15 and 6e-14. The verifier compares them with a tolerance.",
+    "processed/menjanimi_log.csv was rebuilt with the same SHA-256; reports/05_anomalite_kolektive.csv has the same SHA-256 after conversion to LF. The detection section of the report, written by notebook 04, was identical.",
+    "The figures of notebook 06 and 05_anomalite_kolektive.png were byte-identical. The figures of notebook 04 and the two runtime figures of notebook 05 were not; runtime measurements depend on the machine."
+  ],
+  "previous_run": {
+    "source_commit": "b867a4b1b5e174db7677a98ed2869392b85b4dd5",
+    "uncommitted_overlay": [
+      "scripts/verify_processed.py",
+      "reports/lista_e_dorezimit.md"
+    ],
+    "environment": {
+      "python": "3.13.5",
+      "lockfile": "requirements-lock.txt"
+    },
+    "status": "PASS",
+    "verification": {
+      "passed": 31,
+      "failed": 0
+    },
+    "part_two_notebook_validation": {
+      "passed": 10,
+      "failed": 0
+    },
+    "pytest": {
+      "passed": 18,
+      "failed": 0
+    },
+    "recorded_in_commit": "6d23892"
   }
 }

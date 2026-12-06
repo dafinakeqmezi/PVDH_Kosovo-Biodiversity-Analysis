@@ -8,7 +8,9 @@ Përmbledhja numerike ka 47 kolona dhe 12 statistika për secilën (numri, mesat
 
 Mesatarja dhe mediana ndahen aty ku pak vlera ekstreme e tërheqin mesataren. Te `individualCount` mesatarja është 23.14 dhe mediana 2, me maksimum 10,200. Te `coordinateUncertaintyInMeters` mediana është 7,071 m dhe mesatarja 4,905 m: 8,225 nga 14,643 vlerat e njohura janë pikërisht 7,071 m. Te `elevation` mesatarja është 924 m dhe mediana 665 m, por lartësia njihet vetëm në 6,168 rreshta. Te `year` mesatarja është 2016 dhe mediana 2020, sepse pak rreshta historikë, që nga viti 1826, e tërheqin mesataren prapa.
 
-Kolonat kategorike tregojnë një skedar që mbështetet te një grup, një rajon dhe një mënyrë regjistrimi. Përqindjet janë ndaj 46,456 rreshtave. [Statistikat kategorike](eda_kategorike.md)
+Kolonat kategorike tregojnë një skedar që mbështetet te një grup, një rajon dhe një mënyrë regjistrimi. Përqindjet janë ndaj 46,456 rreshtave. Tabela 3.1 jep modën e secilës kolonë. [Statistikat kategorike](eda_kategorike.md)
+
+*Tabela 3.1. Moda e kolonave kategorike.*
 
 | Kolona | Moda | Rreshta | Përqindja |
 | --- | --- | ---: | ---: |
@@ -22,7 +24,9 @@ Kolonat kategorike tregojnë një skedar që mbështetet te një grup, një rajo
 
 Specia më e regjistruar është *Pica pica* me 946 rreshta (2.0%), pastaj *Columba livia* me 931. Familja më e shpeshtë është Corvidae me 3,590 rreshta (7.7%).
 
-Sipas grupit biologjik, zogjtë kanë më së shumti rreshta, kurse insektet më së shumti specie. `% e kërcënuara` është përqindja e specieve unike të grupit me `is_threatened = 1`. `% në zonë të mbrojtur` është përqindja e regjistrimeve me `in_protected_area = 1`. [Statistikat sipas grupeve](eda_sipas_grupeve.csv)
+Sipas grupit biologjik (Tabela 3.2), zogjtë kanë më së shumti rreshta, kurse insektet më së shumti specie. `% e kërcënuara` është përqindja e specieve unike të grupit me `is_threatened = 1`. `% në zonë të mbrojtur` është përqindja e regjistrimeve me `in_protected_area = 1`. [Statistikat sipas grupeve](eda_sipas_grupeve.csv)
+
+*Tabela 3.2. Regjistrimet, speciet dhe përqindjet sipas grupit biologjik.*
 
 | Grupi | Regjistrime | Specie unike | % e kërcënuara | % në zonë të mbrojtur |
 | --- | ---: | ---: | ---: | ---: |
@@ -37,7 +41,9 @@ Sipas rajonit, Prishtina ka 25,581 rreshta dhe 1,491 specie, ndërsa Prizreni ka
 
 ### 3.2 Shpërndarjet dhe normaliteti
 
-Histogrami, KDE dhe QQ-plot u bënë për kolonat e matjes. Kolonat 0/1 janë kode dhe nuk hyjnë në testin e normalitetit. Shapiro përdor një mostër prej 5,000 rreshtash me `random_state = 42`. D'Agostino përdor të gjitha vlerat e njohura. KS krahason me normalen që ka mesataren dhe devijimin e vetë kolonës. Të 13 kolonat e matjes e refuzojnë normalitetin: së paku dy teste japin p < 0.05, ose |skewness| > 1. [Normaliteti](eda_normaliteti.md) · [Tabela](eda_normaliteti.csv)
+Histogrami, KDE dhe QQ-plot u bënë për kolonat e matjes. Kolonat 0/1 janë kode dhe nuk hyjnë në testin e normalitetit. Shapiro përdor një mostër prej 5,000 rreshtash me `random_state = 42`. D'Agostino përdor të gjitha vlerat e njohura. KS krahason me normalen që ka mesataren dhe devijimin e vetë kolonës. Të 13 kolonat e matjes e refuzojnë normalitetin: së paku dy teste japin p < 0.05, ose |skewness| > 1. Tabela 3.3 jep formën e shpërndarjes për shtatë prej tyre. [Normaliteti](eda_normaliteti.md) · [Tabela](eda_normaliteti.csv)
+
+*Tabela 3.3. Skewness dhe kurtosis e tepërt për shtatë kolona të matjes.*
 
 | Kolona | n | Skewness | Kurtosis e tepërt |
 | --- | ---: | ---: | ---: |
@@ -49,7 +55,7 @@ Histogrami, KDE dhe QQ-plot u bënë për kolonat e matjes. Kolonat 0/1 janë ko
 | `decimalLatitude` | 46,456 | −0.122 | 1.858 |
 | `month` | 43,589 | 0.133 | −0.792 |
 
-Pas `log1p`, skewness i `individualCount` bie nga 26.630 në 2.071 dhe ai i pasigurisë bëhet −1.001. Box-Cox e afron skewness më shumë: 0.273 për `individualCount`, 0.069 për `elevation` dhe −0.190 për pasigurinë. Asnjë transformim nuk e bën shpërndarjen normale: të 12 versionet e krahasuara refuzohen nga të tria testet. Vendimi është që `log1p` mbetet, sepse notebook-u 04 e përdor për `individualCount` dhe `coordinateUncertaintyInMeters`. Testet në vazhdim janë joparametrike dhe koeficienti i vendimit për korrelacionin është Spearman. [Box-Cox dhe Yeo-Johnson kundrejt log1p](eda_boxcox.md)
+Pas `log1p`, skewness i `individualCount` bie nga 26.630 në 2.071 (Figura 3.1) dhe ai i pasigurisë bëhet −1.001. Box-Cox e afron skewness më shumë (Figura 3.2): 0.273 për `individualCount`, 0.069 për `elevation` dhe −0.190 për pasigurinë. Asnjë transformim nuk e bën shpërndarjen normale: të 12 versionet e krahasuara refuzohen nga të tria testet. Vendimi është që `log1p` mbetet, sepse notebook-u 04 e përdor për `individualCount` dhe `coordinateUncertaintyInMeters`. Testet në vazhdim janë joparametrike dhe koeficienti i vendimit për korrelacionin është Spearman. [Box-Cox dhe Yeo-Johnson kundrejt log1p](eda_boxcox.md)
 
 ![individualCount pas log1p](figures/06_normaliteti_individualCount_log1p.png)
 
@@ -61,7 +67,7 @@ Pas `log1p`, skewness i `individualCount` bie nga 26.630 në 2.071 dhe ai i pasi
 
 ### 3.3 Korrelacioni
 
-Pearson, Spearman dhe Kendall u llogaritën për regjistrimet dhe për agregatet e 38 komunave. U lanë jashtë 4 çifte që janë e njëjta madhësi në dy forma, si `individualCount` me `individualCount_log1p`. Mbetën 110 çifte, 75 te regjistrimet dhe 35 te komunat. Për 87 çifte |Pearson − Spearman| ≤ 0.2, dhe aty lidhja monotone mund të përshkruhet edhe si lineare. Për 23 çifte diferenca është mbi 0.2, 19 te komunat dhe 4 te regjistrimet. [Korrelacioni](eda_korrelacioni.md)
+Pearson, Spearman dhe Kendall u llogaritën për regjistrimet (Figura 3.3) dhe për agregatet e 38 komunave (Figura 3.4). U lanë jashtë 4 çifte që janë e njëjta madhësi në dy forma, si `individualCount` me `individualCount_log1p`. Mbetën 110 çifte, 75 te regjistrimet dhe 35 te komunat. Për 87 çifte |Pearson − Spearman| ≤ 0.2, dhe aty lidhja monotone mund të përshkruhet edhe si lineare. Për 23 çifte diferenca është mbi 0.2, 19 te komunat dhe 4 te regjistrimet. [Korrelacioni](eda_korrelacioni.md)
 
 ![Korrelacioni mes kolonave të matjes, regjistrime](figures/06_korrelacioni_regjistrime.png)
 
@@ -79,7 +85,7 @@ Për çdo çift me diferencë mbi 0.2 u provuan dy shpjegime: shkalla (`log1p`) 
 
 ### 3.4 Testet
 
-Testet janë joparametrike. Për madhësinë e efektit përdoren ε² = H / (n − 1) për Kruskal-Wallis, me pragjet 0.01, 0.06 dhe 0.14, dhe r = 2U / (n1 n2) − 1 për Mann-Whitney, me pragjet 0.10, 0.30 dhe 0.50. [Testet e diferencave](eda_diferencat.md)
+Testet janë joparametrike. Për madhësinë e efektit përdoren ε² = H / (n − 1) për Kruskal-Wallis, me pragjet 0.01, 0.06 dhe 0.14, dhe r = 2U / (n1 n2) − 1 për Mann-Whitney, me pragjet 0.10, 0.30 dhe 0.50. Figura 3.5 tregon lartësinë sipas grupit biologjik dhe sipas zonës së mbrojtur. [Testet e diferencave](eda_diferencat.md)
 
 ![Lartësia sipas grupit biologjik dhe zonës së mbrojtur](figures/06_diferencat.png)
 
@@ -89,11 +95,13 @@ Testet janë joparametrike. Për madhësinë e efektit përdoren ε² = H / (n �
 
 **Lartësia brenda dhe jashtë zonës së mbrojtur.** Mann-Whitney mbi 6,168 rreshta jep r = 0.908, e fortë, me mediana 1,856 m brenda dhe 588 m jashtë. Ky krahasim përzien grupet, sepse 643 nga 657 kërpudha me lartësi janë brenda zonës. Brenda grupeve diferenca mbetet: te insektet r = 0.795 (mediana 1,221 m brenda dhe 588 m jashtë), te bimët r = 0.898 (1,768 m brenda dhe 586 m jashtë). Kërpudhat kanë më pak se 20 rreshta jashtë zonës dhe nuk kanë test të veçantë.
 
-**Tabelat e kryqëzuara.** Testi është χ² i Pearson-it pa korrigjimin e Yates-it. Vendimi mbështetet te V me pragjet e Cohen-it për df* = min(r − 1, c − 1). [Tabelat e kryqëzuara dhe χ²](eda_chi2.md)
+**Tabelat e kryqëzuara.** Testi është χ² i Pearson-it pa korrigjimin e Yates-it. Vendimi mbështetet te V me pragjet e Cohen-it për df* = min(r − 1, c − 1). Përbërja e tabelave është te Figura 3.6 dhe rezultati i testit te Tabela 3.4. [Tabelat e kryqëzuara dhe χ²](eda_chi2.md)
 
 ![Tabelat e kryqëzuara: përbërja e çdo kolone](figures/06_chi2.png)
 
 *Figura 3.6. Tri tabela të kryqëzuara. Numri në çdo qelizë është numri i regjistrimeve, ndërsa ngjyra është përqindja brenda kolonës. Brenda rajonit Prishtinë / Priština zogjtë janë 87.9% e regjistrimeve, kundrejt 61.4% në të gjithë tabelën (V = 0.318, e fortë). Për `is_threatened` × `in_protected_area` V është 0.035, e papërfillshme.*
+
+*Tabela 3.4. Testi χ² dhe Cramér's V për tri tabelat e kryqëzuara.*
 
 | Çifti | χ² | V | Interpretimi |
 | --- | ---: | ---: | --- |
@@ -107,11 +115,13 @@ Nga 28,532 regjistrimet e zogjve, 22,475 janë në Prishtinë / Priština. Brend
 
 #### Distancat L1, L2 dhe L∞
 
-Profilet janë 38 komuna me 11 veti të standardizuara, të njëjtat si te PCA. Ka 703 çifte. Distancat u llogaritën me NumPy dhe u verifikuan me SciPy, me diferencë më të madhe 7.1e-15. [Distancat](eda_distancat.md)
+Profilet janë 38 komuna me 11 veti të standardizuara, të njëjtat si te PCA. Ka 703 çifte. Distancat u llogaritën me NumPy dhe u verifikuan me SciPy, me diferencë më të madhe 7.1e-15. Matricat janë te Figura 3.7 dhe çiftet e skajshme te Tabela 3.5. [Distancat](eda_distancat.md)
 
 ![Distancat L1, L2 dhe L∞ mes komunave](figures/06_distancat.png)
 
 *Figura 3.7. Matricat e distancave L1, L2 dhe L∞ mes 38 komunave, mbi 11 veti të standardizuara. Ngjyra e errët është distancë më e madhe dhe çdo panel ka shkallën e vet. Çifti më i afërt është Rahovec – Gllogoc dhe më i largët Graçanicë – Mamushë, te të tri metrikat.*
+
+*Tabela 3.5. Çifti më i afërt dhe më i largët i komunave sipas metrikës.*
 
 | Metrika | Çifti më i afërt | Çifti më i largët |
 | --- | --- | --- |
@@ -121,7 +131,7 @@ Profilet janë 38 komuna me 11 veti të standardizuara, të njëjtat si te PCA. 
 
 Të tria metrikat japin të njëjtin çift më të afërt dhe më të largët. Renditja e çifteve të tjera ndryshon: Spearman është 0.962 mes L1 dhe L2, 0.865 mes L2 dhe L∞, dhe 0.724 mes L1 dhe L∞. Lipjan – Istog është çifti i 58-të te L1 dhe i 584-ti te L∞. L∞ sheh vetëm diferencën më të madhe, te «Tjera» (3.611), që mban 62% të shumës L1.
 
-Raporti L1/L2 rritet me numrin e dimensioneve. Te matrica komunë × specie (38 × 4,095, `log1p` i numrit të regjistrimeve) ai është 1.006 për d = 2 dhe 19.402 për d = 4,095, ndërsa kufiri i sipërm √d është 63.992. Mbi 11 vetitë e standardizuara kufiri √11 është 3.32 dhe L1 me L2 nuk e ndërrojnë skajin. [Raporti L1/L2](eda_l1_l2_dimensionet.md)
+Raporti L1/L2 rritet me numrin e dimensioneve (Figura 3.8). Te matrica komunë × specie (38 × 4,095, `log1p` i numrit të regjistrimeve) ai është 1.006 për d = 2 dhe 19.402 për d = 4,095, ndërsa kufiri i sipërm √d është 63.992. Mbi 11 vetitë e standardizuara kufiri √11 është 3.32 dhe L1 me L2 nuk e ndërrojnë skajin. [Raporti L1/L2](eda_l1_l2_dimensionet.md)
 
 ![L1/L2 sipas numrit të dimensioneve](figures/06_l1_l2_dimensionet.png)
 
@@ -131,7 +141,7 @@ Pesë masa plotësojnë simetrinë, diagonalen 0, pozitivitetin dhe mosbarazimin
 
 #### Jaccard, SMC dhe cosine
 
-Matrica binare e pranisë është 38 × 4,095, ku 4,095 është numri i specieve jo-bosh që kanë komunë. 7.3% e qelizave janë 1. Distanca e llogaritur me dorë dhe `pdist(metric="jaccard")` ndryshojnë më së shumti 1.11e-16. 35 çifte komunash kanë ngjashmëri 0. [Jaccard](eda_jaccard.md)
+Matrica binare e pranisë është 38 × 4,095, ku 4,095 është numri i specieve jo-bosh që kanë komunë. 7.3% e qelizave janë 1. Distanca e llogaritur me dorë dhe `pdist(metric="jaccard")` ndryshojnë më së shumti 1.11e-16. 35 çifte komunash kanë ngjashmëri 0 (Figura 3.9). [Jaccard](eda_jaccard.md)
 
 ![Ngjashmëria Jaccard mes komunave](figures/06_jaccard.png)
 
@@ -139,7 +149,7 @@ Matrica binare e pranisë është 38 × 4,095, ku 4,095 është numri i specieve
 
 Çifti më i ngjashëm është Graçanicë – Fushë Kosovë me ngjashmëri 0.378, pastaj Fushë Kosovë – Skenderaj (0.307) dhe Fushë Kosovë – Obiliq (0.301). Çiftet më të ndryshme janë të gjitha me Mamushën, e cila ka 1 specie dhe 1 regjistrim, dhe kanë ngjashmëri 0.000. Kjo është pasojë e përpjekjes, jo vetëm e përbërjes së specieve. Bashkimi me një komunë të madhe mbetet i madh, prandaj Jaccard bie edhe kur specia e vetme është e pranishme te tjetra.
 
-SMC kundrejt Jaccard: mediana e SMC është 0.918 dhe ajo e Jaccard 0.087. SMC e numëron mungesën e përbashkët (`f00`) si ngjashmëri. Në një matricë ku shumica e qelizave janë 0, ajo është gjendja e zakonshme dhe jo një ngjashmëri biologjike. Për praninë e specieve mbahet Jaccard. 702 çifte nuk e kanë të njëjtën renditje me të dyja masat. [SMC kundrejt Jaccard](eda_smc_jaccard.md)
+SMC kundrejt Jaccard (Figura 3.10): mediana e SMC është 0.918 dhe ajo e Jaccard 0.087. SMC e numëron mungesën e përbashkët (`f00`) si ngjashmëri. Në një matricë ku shumica e qelizave janë 0, ajo është gjendja e zakonshme dhe jo një ngjashmëri biologjike. Për praninë e specieve mbahet Jaccard. 702 çifte nuk e kanë të njëjtën renditje me të dyja masat. [SMC kundrejt Jaccard](eda_smc_jaccard.md)
 
 ![SMC kundrejt Jaccard](figures/06_smc_jaccard.png)
 
@@ -149,7 +159,7 @@ Cosine me prani binare ka Spearman 0.966 me Jaccard. Me `log1p` bie në 0.881 dh
 
 #### Ngjashmëria për atributet e thjeshta
 
-Tabela është në nivel specie dhe ka tri atribute: `taxon_group` (nominal), `iucnRedListCategory` (ordinal, LC < NT < VU < EN < CR) dhe mediana e `elevation` (raport). Nga 4,095 speciet, 176 i kanë të tria atributet (93 insekte, 78 bimë, 3 kërpudha dhe 2 të tjera). Speciet NE (3,308), DD (11) dhe EX (1) nuk hyjnë në renditje. Zogjtë nuk kanë asnjë lartësi të njohur dhe nuk hyjnë. Ka 18 çifte me s = 1 sipas të treve nga 15,400. Hendeku i medianave të lartësisë është 2,086.32 m. Pa normalizim, s = 1 / (1 + d) ka medianë 0.0029, dhe 81.1% e çifteve kanë s < 0.01. Me normalizim mediana është 0.859. [Ngjashmëria](eda_ngjashmeria.md)
+Tabela është në nivel specie dhe ka tri atribute: `taxon_group` (nominal), `iucnRedListCategory` (ordinal, LC < NT < VU < EN < CR) dhe mediana e `elevation` (raport). Nga 4,095 speciet, 176 i kanë të tria atributet (93 insekte, 78 bimë, 3 kërpudha dhe 2 të tjera). Speciet NE (3,308), DD (11) dhe EX (1) nuk hyjnë në renditje. Zogjtë nuk kanë asnjë lartësi të njohur dhe nuk hyjnë. Ka 18 çifte me s = 1 sipas të treve nga 15,400. Hendeku i medianave të lartësisë është 2,086.32 m. Pa normalizim, s = 1 / (1 + d) ka medianë 0.0029, dhe 81.1% e çifteve kanë s < 0.01. Me normalizim mediana është 0.859 (Figura 3.11). [Ngjashmëria](eda_ngjashmeria.md)
 
 ![Ngjashmëria e specieve sipas lartësisë](figures/06_ngjashmeria.png)
 
@@ -157,7 +167,7 @@ Tabela është në nivel specie dhe ka tri atribute: `taxon_group` (nominal), `i
 
 ### 3.6 PCA
 
-PCA eksploruese përdor 38 komuna dhe 11 veti: regjistrimet, speciet unike, speciet/km², regjistrimet për 1,000 banorë, përqindjen e specieve të kërcënuara dhe gjashtë përpjesëtimet e grupeve. Pesë të parat kalojnë në `log1p`, pastaj të gjitha në Z-score. Dy komponentët e parë shpjegojnë 53.6% të variancës, PC1 33.0% dhe PC2 20.7%. Katër komponentë kanë variancë mbi 1 dhe bashkë shpjegojnë 77.0%. [PCA eksploruese](eda_pca.md)
+PCA eksploruese përdor 38 komuna dhe 11 veti: regjistrimet, speciet unike, speciet/km², regjistrimet për 1,000 banorë, përqindjen e specieve të kërcënuara dhe gjashtë përpjesëtimet e grupeve. Pesë të parat kalojnë në `log1p`, pastaj të gjitha në Z-score. Dy komponentët e parë shpjegojnë 53.6% të variancës, PC1 33.0% dhe PC2 20.7% (Figura 3.12). Katër komponentë kanë variancë mbi 1 dhe bashkë shpjegojnë 77.0%. [PCA eksploruese](eda_pca.md)
 
 ![Profilet e komunave: përpjekja dhe përqindja e grupeve](figures/06_pca_biplot.png)
 
@@ -169,11 +179,11 @@ PC2 i ri lidhet me PC1 të PCA-së së Pjesës I me korrelacion +0.859. Pra bosh
 
 ### 3.7 Klasterët
 
-K-means dhe Ward u provuan për k nga 2 deri në 8 mbi të njëjtat 11 veti. K-means përdor `random_state = 42` dhe `n_init = 10`. Silhouette është më e larta te k = 2, 0.235, dhe bie në 0.209 te k = 3. Kjo është ndarje e dobët. Elbow nuk ka qoshe: inertia zbret nga 311.4 te k = 2 në 128.5 te k = 8. Hapi i fundit i dendrogramit është 5.69, kundrejt 0.08 për hapin para tij. [Klasterët](eda_klasteret.md)
+K-Means dhe Ward u provuan për k nga 2 deri në 8 mbi të njëjtat 11 veti. K-Means përdor `random_state = 42` dhe `n_init = 10`. Silhouette është më e larta te k = 2, 0.235, dhe bie në 0.209 te k = 3 (Figura 3.13). Kjo është ndarje e dobët. Elbow nuk ka qoshe: inertia zbret nga 311.4 te k = 2 në 128.5 te k = 8. Hapi i fundit i dendrogramit është 5.69, kundrejt 0.08 për hapin para tij (Figura 3.14). Figura 3.15 i tregon dy klasterët mbi komponentët e PCA-së. [Klasterët](eda_klasteret.md)
 
 ![Elbow dhe silhouette për k nga 2 deri në 8](figures/06_klasteret_k.png)
 
-*Figura 3.13. Zgjedhja e k për klasterët e komunave. Majtas: inertia e K-means, që zbret nga 311.4 te k = 2 në 128.5 te k = 8 pa qoshe të qartë. Djathtas: silhouette e K-means dhe Ward. Më e larta për K-means është te k = 2, 0.235. Vija vertikale shënon k = 2, të zgjedhurin.*
+*Figura 3.13. Zgjedhja e k për klasterët e komunave. Majtas: inertia e K-Means, që zbret nga 311.4 te k = 2 në 128.5 te k = 8 pa qoshe të qartë. Djathtas: silhouette e K-Means dhe Ward. Më e larta për K-Means është te k = 2, 0.235. Vija vertikale shënon k = 2, të zgjedhurin.*
 
 ![Dendrogrami Ward i 38 komunave](figures/06_klasteret_dendrogram.png)
 
@@ -181,9 +191,11 @@ K-means dhe Ward u provuan për k nga 2 deri në 8 mbi të njëjtat 11 veti. K-m
 
 ![Klasterët mbi dy komponentët e PCA-së](figures/06_klasteret_pca.png)
 
-*Figura 3.15. Klasterët e K-means (k = 2) mbi dy komponentët e parë të PCA-së. Klasteri 1 (blu e errët) ka 16 komuna me përpjekje më të lartë dhe klasteri 2 (blu) ka 22. Silhouette është 0.235, pra ndarja është e dobët.*
+*Figura 3.15. Klasterët e K-Means (k = 2) mbi dy komponentët e parë të PCA-së. Klasteri 1 (blu e errët) ka 16 komuna me përpjekje më të lartë dhe klasteri 2 (blu) ka 22. Silhouette është 0.235, pra ndarja është e dobët.*
 
-Ward ka silhouette 0.232 te k = 2 dhe përputhet me K-means në 37 nga 38 komuna. I vetmi ndryshim është Kaçaniku. Ward ka silhouette 0.236 te k = 3, por me një klaster prej 1 komune, prandaj vendimi mbetet k = 2.
+Ward ka silhouette 0.232 te k = 2 dhe përputhet me K-Means në 37 nga 38 komuna. I vetmi ndryshim është Kaçaniku. Ward ka silhouette 0.236 te k = 3, por me një klaster prej 1 komune, prandaj vendimi mbetet k = 2. Tabela 3.6 jep profilin e dy klasterëve.
+
+*Tabela 3.6. Profili i dy klasterëve të K-Means (k = 2).*
 
 | Klasteri | Komuna | Mediana e regjistrimeve | Mediana e specieve | % zogj | % insekte | % bimë |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -194,7 +206,7 @@ Zogjtë janë pothuaj të njëjtë në të dy grupet. Ndryshimi i përbërjes ë
 
 ### 3.8 Analiza e korrespondencës
 
-Tabela është `district` × `taxon_group`: 7 rajone, 6 grupe dhe 46,456 regjistrime. Mbetja e standardizuar është `(P − rcᵀ) / √(rcᵀ)`, dhe analiza bëhet me SVD. Inercia e plotë është 0.5042 dhe χ² = 23,424.88, i njëjtë me χ² te 3.4. Dy dimensionet e para mbajnë 92.9% të inercisë: 74.8% dhe 18.1%. [Analiza e korrespondencës](eda_ca.md)
+Tabela është `district` × `taxon_group`: 7 rajone, 6 grupe dhe 46,456 regjistrime. Mbetja e standardizuar është `(P − rcᵀ) / √(rcᵀ)`, dhe analiza bëhet me SVD. Inercia e plotë është 0.5042 dhe χ² = 23,424.88, i njëjtë me χ² te 3.4. Dy dimensionet e para mbajnë 92.9% të inercisë: 74.8% dhe 18.1% (Figura 3.16). [Analiza e korrespondencës](eda_ca.md)
 
 ![Korrespondenca: rajoni dhe grupi biologjik](figures/06_ca.png)
 
@@ -214,5 +226,5 @@ Notebook-u 06 u ri-ekzekutua mbi `biodiversity_final.csv` me `EDA_SOURCE=final`.
 4. **Pearson e fsheh një lidhje që Spearman e tregon.** `year` × `coordinateUncertaintyInMeters` ka Pearson −0.033 dhe Spearman −0.583 (n = 13,795): regjistrimet e reja kanë pasiguri më të vogël. 23 nga 110 çifte kanë diferencë mbi 0.2, dhe 19 prej tyre janë te komunat.
 5. **Lartësia ndan kërpudhat nga të tjerat.** Kruskal-Wallis ka ε² = 0.264. Mediana e kërpudhave është 2,173 m, e insekteve 605 m dhe e bimëve 639.6 m. Brenda zonës së mbrojtur lartësia është më e lartë: mediana 1,856 m kundrejt 588 m jashtë, r = 0.908. Brenda grupeve diferenca mbetet, me r = 0.795 te insektet dhe 0.898 te bimët.
 6. **Grupi biologjik lidhet fort me rajonin, kurse statusi i kërcënimit lidhet shumë pak me zonën e mbrojtur.** `taxon_group` × `district` ka V = 0.318 (e fortë), ndërsa `is_threatened` × `in_protected_area` ka V = 0.035 (e papërfillshme), edhe pse p < 0.001. Prishtina ka 87.9% zogj kundrejt 61.4% në total.
-7. **Komunat ndahen në dy grupe sipas përpjekjes së mbledhjes, por ndarja është e dobët.** K-means jep k = 2 me silhouette 0.235, ndarje të dobët: 16 komuna me mediana 1,277 regjistrime dhe 22 me 239.5. Zogjtë janë 33.0% dhe 35.1%, kurse ndryshojnë insektet (42.7% kundrejt 27.5%) dhe bimët (10.3% kundrejt 20.7%). Graçanicë – Mamushë është çifti më i largët te L1, L2 dhe L∞ (26.383, 10.418, 5.288).
+7. **Komunat ndahen në dy grupe sipas përpjekjes së mbledhjes, por ndarja është e dobët.** K-Means jep k = 2 me silhouette 0.235, ndarje të dobët: 16 komuna me mediana 1,277 regjistrime dhe 22 me 239.5. Zogjtë janë 33.0% dhe 35.1%, kurse ndryshojnë insektet (42.7% kundrejt 27.5%) dhe bimët (10.3% kundrejt 20.7%). Graçanicë – Mamushë është çifti më i largët te L1, L2 dhe L∞ (26.383, 10.418, 5.288).
 8. **Zgjedhja e masës ndryshon përgjigjen.** Mediana e SMC është 0.918 dhe e Jaccard 0.087, sepse matrica 38 × 4,095 ka vetëm 7.3% njësha. Cosine me numrat origjinalë ka Spearman vetëm 0.619 me Jaccard. L1/L2 rritet nga 1.006 në 19.402 kur dimensionet shkojnë nga 2 në 4,095. Pesë masa janë metrika në këto matrica dhe tri nuk janë.

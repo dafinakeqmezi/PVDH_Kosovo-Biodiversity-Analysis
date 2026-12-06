@@ -3,6 +3,8 @@
 **Data:** 31.10.2026  
 **Rezultati:** 22 PASS / 0 FAIL në kontrollin e rezultateve; 14 teste ekzistuese kalojnë.
 
+Pjesa II është në seksionin [Pjesa II](#pjesa-ii), më poshtë: 31 PASS / 0 FAIL dhe 19 teste.
+
 Ky është kontroll vetëm për lexim. Nuk u ndryshua asnjë skedar në `dataset/` ose `processed/`. Hash-et e të gjithë skedarëve ekzistues në këto dy dosje u krahasuan para dhe pas kontrollit.
 
 ## Metoda dhe rezultatet
@@ -64,3 +66,38 @@ python -m unittest discover -s tests -v
 6. **Commit:** `Consolidate Part I report and verify processed outputs` (mesazh i propozuar).
 
 **Decision + Rationale:** Nuk u gjet mospërputhje numerike në kontrollet e listuara, prandaj nuk u ndryshuan të dhënat. Mostrat etiketohen sipas burimit të tyre real; kufizimet e riprodhueshmërisë nuk fshihen nga rezultati PASS.
+
+## Pjesa II
+
+**Data:** 04.12.2026, ekzekutuar përsëri më 06.12.2026
+**Rezultati:** 31 PASS / 0 FAIL, nga 22 kontrollet e Pjesës I dhe 9 të Pjesës II. Kaluan 19 nga 19 testet.
+
+[Skripti i verifikimit](../scripts/verify_processed.py) u zgjerua me nëntë kontrolle për checkpoint-in final dhe për daljet e notebook-ëve 04 dhe 05. Si te Pjesa I, kontrolli është vetëm për lexim.
+
+| Kontrolli | Rezultati | Evidenca |
+| --- | --- | --- |
+| Skedarët e detyrueshëm | PASS | 21 skedarë të Pjesës II ekzistojnë dhe nuk janë bosh; figurat janë PNG të vlefshme. |
+| Dimensionet dhe schema e checkpoint-it | PASS | 46,456 rreshta; 128 kolonat e dataset-it me veti, në të njëjtin rend, dhe 10 flamujt e Pjesës II. |
+| Hash-et e ngrira | PASS | SHA-256 i `biodiversity_features.csv`, `biodiversity_final.csv` dhe `menjanimi_log.csv` përputhet me [regjistrin e pipeline-it](ekzekutimi_pipeline_pjesa2.json). |
+| Rreshtat në log | PASS | 0 rreshta të larguar; ID-të dhe dimensionet pajtohen me log-un. |
+| Vlerat e korrigjuara | PASS | 5 vlera të maskuara, secila me vlerën origjinale dhe arsyen në log. |
+| Vlerat e vlefshme dhe intervalet | PASS | Koordinatat, numërimet, pasiguria dhe datat kalojnë rregullat e vlefshmërisë. |
+| Flamujt dhe vendimet | PASS | 10 flamuj me vetëm 0 dhe 1, numrat e pritur të vlerave ekstreme dhe 5 lartësi të korrigjuara. |
+| Skedarët e flamujve të detektimit | PASS | ID-të e v1 dhe v2, flamujt 0/1 të metodave dhe totalet për metodë pajtohen. |
+| Harta e tipeve dhe tabelat e analizës | PASS | Rileximi me tipet e optimizuara, 21 rreshtat e matjeve të kohës dhe 85 grupet kolektive. |
+
+Lista e dorëzimit mori seksionin "Pjesa II": [lista_e_dorezimit.md](lista_e_dorezimit.md). Më 6 dhjetor verifikimi u përsërit në klonin e ri të pipeline-it në Windows, me të njëjtin rezultat; shih [riprodhueshmërinë](riprodhueshmeria.md#pjesa-ii).
+
+### Kufijtë e verifikimit të Pjesës II
+
+- Hash-et krahasohen byte për byte. Në Windows, një kopje pune e krijuar para `.gitattributes` (rregullimi `91352dd`) mund t'i ketë `processed/biodiversity_clean.csv`, `processed/biodiversity_features.csv` dhe dy JSON-at e checkpoint-it me CRLF. Atëherë verifikuesi jep 29 PASS / 2 FAIL ("Checkpoint integrity" dhe "Part II frozen checksums"), edhe pse përmbajtja pa `\r` ka të njëjtin SHA-256. Në një klon të ri skedarët vijnë me LF dhe rezultati është 31 PASS / 0 FAIL.
+- Kontrollet konfirmojnë që skedarët përputhen me kodin dhe me vendimet e dokumentuara. Ato nuk vërtetojnë që vendimet për vlerat ekstreme janë të sakta biologjikisht.
+
+### Dokumentimi i detyrës: verifikimi dhe lista e dorëzimit (4 dhjetor)
+
+1. **Input:** `scripts/verify_processed.py` me 22 kontrollet e Pjesës I, `processed/biodiversity_final.csv`, `processed/menjanimi_log.csv`, `processed/outlier_flags_v1.csv`, `processed/outlier_flags_v2.csv`, `processed/dtypes_optimized.json`, tabelat `reports/05_*.csv`, figurat e 05 dhe `reports/ekzekutimi_pipeline_pjesa2.json`.
+2. **Çka u bë:** u shtuan nëntë kontrollet e tabelës më sipër dhe skripti u ekzekutua. Lista e dorëzimit mori seksionin "Pjesa II". Më 6 dhjetor verifikimi u përsërit në klonin e ri të pipeline-it në Windows.
+3. **Rreshta para / pas:** 46,456 / 46,456. Kontroll vetëm për lexim; asnjë skedar te `dataset/` ose `processed/` nuk ndryshoi.
+4. **Pse u bë:** që dorëzimi të mbështetet në një kontroll automatik të skedarëve, jo vetëm në rezultatet e ruajtura të notebook-ëve.
+5. **Output:** verifikimi PASS, 31 PASS / 0 FAIL, dhe [lista e dorëzimit](lista_e_dorezimit.md).
+6. **Commit:** `Verify Part II outputs and update the submission checklist`.
