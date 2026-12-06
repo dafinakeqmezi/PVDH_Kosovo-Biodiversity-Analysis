@@ -5,6 +5,7 @@ executed notebooks remain available for inspection at the printed path.
 """
 import hashlib
 import json
+import os
 from pathlib import Path
 import shutil
 import subprocess
@@ -17,6 +18,7 @@ import pandas as pd
 from nbclient import NotebookClient
 from jupyter_client import KernelManager
 from jupyter_client.kernelspec import KernelSpecManager
+from checkpoint_validation import assert_checkpoint_values
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -29,7 +31,7 @@ def restore_verified_feature_checkpoint(rebuilt, frozen):
         def read(path):
             return pd.read_csv(path, low_memory=False, float_precision="round_trip")
 
-        pd.testing.assert_frame_equal(read(rebuilt), read(frozen), check_exact=True)
+        assert_checkpoint_values(read(rebuilt), read(frozen))
         shutil.copyfile(frozen, rebuilt)
 
 
@@ -48,10 +50,11 @@ def main():
     feature_path = workspace / "processed" / "biodiversity_features.csv"
     frozen_features = folder / feature_path.name
     shutil.copyfile(feature_path, frozen_features)
-    # Keep the GBIF metadata cache and frozen Part I checkpoint. Rebuild the
-    # other processed outputs, including the final Part II CSV and audit log.
+    # 02 and 05 rebuild their checkpoints and compare with the frozen copies.
+    # Retain those references and the cache, then regenerate the audit logs.
     retained = {"gbif_datasets_cache.csv", "biodiversity_clean.csv",
-                "biodiversity_clean_schema.json", "biodiversity_clean_manifest.json"}
+                "biodiversity_clean_schema.json", "biodiversity_clean_manifest.json",
+                "biodiversity_final.csv"}
     for path in (workspace / "processed").iterdir():
         if path.is_file() and path.name not in retained:
             path.unlink()
@@ -122,7 +125,10 @@ def main():
         ]
         for label, log_name, command in check_commands:
             started = time.monotonic()
-            completed = subprocess.run(command, cwd=workspace, text=True, capture_output=True)
+            completed = subprocess.run(
+                command, cwd=workspace, encoding="utf-8", capture_output=True,
+                env={**os.environ, "PYTHONIOENCODING": "utf-8"},
+            )
             print(completed.stdout, flush=True)
             print(completed.stderr, flush=True)
             (folder / log_name).write_text(completed.stdout + completed.stderr, encoding="utf-8")

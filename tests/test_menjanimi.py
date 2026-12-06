@@ -11,12 +11,15 @@ import numpy as np
 import pandas as pd
 import pytest
 
+from scripts.checkpoint_validation import assert_checkpoint_values
+
 
 ROOT = Path(__file__).resolve().parents[1]
 NOTEBOOK = ROOT / "notebooks/05_menjanimi.ipynb"
 FEATURES_SHA256 = "3007f0830a84408d6ac8b77dc6ec8760f059f622291daef842fc3d6bc86595a7"
 INPUTS = (
     "notebooks/03_vetite.ipynb",
+    "scripts/checkpoint_validation.py",
     "processed/biodiversity_features.csv",
     "processed/biodiversity_clean.csv",
     "processed/municipalities.csv",
@@ -119,7 +122,7 @@ def test_every_masked_value_is_logged(cleaning_run):
 
 def test_part_one_csvs_match_frozen_checksums(cleaning_run):
     workspace, _, _ = cleaning_run
-    manifest = json.loads((ROOT / "processed/biodiversity_clean_manifest.json").read_text())
+    manifest = json.loads((ROOT / "processed/biodiversity_clean_manifest.json").read_text(encoding="utf-8"))
     original_hashes = {
         manifest["dataset"]: manifest["dataset_sha256"],
         "processed/biodiversity_features.csv": FEATURES_SHA256,
@@ -127,3 +130,23 @@ def test_part_one_csvs_match_frozen_checksums(cleaning_run):
     for relative_path, expected in original_hashes.items():
         assert sha256(ROOT / relative_path) == expected
         assert sha256(workspace / relative_path) == expected
+
+
+def test_checkpoint_allows_only_tiny_log1p_rounding():
+    frozen = pd.DataFrame({
+        "gbifID": [6_500_474_327, 6_500_474_328],
+        "decimalLatitude": [42.5, 43.0],
+        "individualCount_log1p": [9.2, np.nan],
+        "coordinateUncertaintyInMeters_log1p": [15.3, 7.0],
+    })
+    rebuilt = frozen.copy()
+    rebuilt.loc[0, "individualCount_log1p"] += 2e-15
+    rebuilt.loc[0, "coordinateUncertaintyInMeters_log1p"] -= 2e-15
+    assert_checkpoint_values(rebuilt, frozen)
+
+    changed_location = rebuilt.assign(decimalLatitude=[42.5 + 1e-13, 43.0])
+    with pytest.raises(AssertionError):
+        assert_checkpoint_values(changed_location, frozen)
+    rebuilt.loc[0, "individualCount_log1p"] += 1e-9
+    with pytest.raises(AssertionError):
+        assert_checkpoint_values(rebuilt, frozen)

@@ -48,7 +48,7 @@ PART_TWO_FILES = (
 
 
 def cells(name):
-    notebook = json.loads((ROOT / "notebooks" / name).read_text())
+    notebook = json.loads((ROOT / "notebooks" / name).read_text(encoding="utf-8"))
     return ["".join(c["source"]) for c in notebook["cells"]
             if c["cell_type"] == "code" and c.get("id") != "execute-feature-pipeline"]
 
@@ -258,7 +258,7 @@ def main():
         exec(compile(tree, "<feature definitions>", "exec"), ns)
 
     def integrity():
-        manifest = json.loads((PROCESSED / "biodiversity_clean_manifest.json").read_text())
+        manifest = json.loads((PROCESSED / "biodiversity_clean_manifest.json").read_text(encoding="utf-8"))
         for key in ("source", "dataset", "schema"):
             assert hashlib.sha256((ROOT / manifest[key]).read_bytes()).hexdigest() == manifest[key + "_sha256"]
         path = "dataset/kosovo_overall_biodiversity.csv"
