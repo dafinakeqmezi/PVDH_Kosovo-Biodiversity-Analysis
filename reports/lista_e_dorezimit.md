@@ -10,3 +10,15 @@
 - [x] Notebook-u 03 ka qelizë ekzekutimi dhe eksportimi.
 - [x] Prova e pipeline-it në mjedis virtual të ri: [riprodhueshmeria.md](riprodhueshmeria.md).
 - [x] Varësitë e drejtpërdrejta dhe ato transitore janë regjistruar.
+
+## Pjesa II
+
+- [x] Notebook-ët [04](../notebooks/04_perjashtuesit.ipynb), [05](../notebooks/05_menjanimi.ipynb) dhe [06](../notebooks/06_eksplorimi.ipynb) janë në repo.
+- [x] CSV-ja finale ka 46 456 regjistrime dhe 138 kolona. Pesë korrigjimet e lartësisë janë dokumentuar në [log](../processed/menjanimi_log.csv). Nuk u largua asnjë rresht.
+- [x] Flamujt dhe shqyrtimet [v1](05_shqyrtimi_v1.csv), [v2](05_shqyrtimi_v2.csv) dhe tabela e [anomalive kolektive](05_anomalite_kolektive.csv) janë ruajtur.
+- [x] [Harta e tipeve](../processed/dtypes_optimized.json), [matjet e kohës](05_koha_ekzekutimit.csv) dhe figurat [lineare](figures/05_koha_lineare.png) e [log-log](figures/05_koha_loglog.png) janë ruajtur.
+- [x] [Pipeline-i](../scripts/run_pipeline.py) rindërton rezultatet në një klon të përkohshëm me [varësi të fiksuara](../requirements-lock.txt). [Rezultati i integrimit](ekzekutimi_pipeline_pjesa2.json)
+- [x] [Verifikuesi](../scripts/verify_processed.py) dha **31 PASS dhe 0 FAIL**, prej tyre 9 kontrolle për Pjesën II. [Validimi i checkpoint-it](validimi_pjesa2.md)
+- [x] Seksionet për [detektimin](raporti_pjesa_2_detektimi.md) dhe [mënjanimin](raporti_pjesa_2_menjanimi.md) janë gati për bashkim.
+- [x] Prova e fundit nga një klon i pastër. Notebook-u 05 ka 20 qeliza të ekzekutuara, 19 me rezultate të dukshme.
+- [ ] Kontrolli i materialeve finale dhe publikimi i tag-ut `faza1-pjesa2`.
