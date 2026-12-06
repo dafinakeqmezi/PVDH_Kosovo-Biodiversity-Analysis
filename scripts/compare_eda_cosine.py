@@ -110,7 +110,7 @@ def plot_comparisons(pairs, correlations):
                 xytext=offset, textcoords="offset points", fontsize=8,
                 ha="right" if offset[0] < 0 else "left", color=NAVY,
             )
-        axes[-1].legend(frameon=False, loc="lower right")
+        axes[-1].legend(frameon=False, loc="upper center")
         fig.savefig(REPORTS / "figures/06_cosine.png", dpi=160)
         plt.close(fig)
 
