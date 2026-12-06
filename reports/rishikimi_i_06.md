@@ -4,6 +4,7 @@
 **Data:** 06.12.2026
 **Versioni i rishikuar:** commit `a7d3db6` (ndryshimi i fundit i 06, 05.12.2026)
 **Statusi:** Notebook-u ekzekutohet nga fillimi në fund pa gabime, dhe numrat në raportet `eda_*.md` përputhen me notebook-un. Mbeten 2 probleme të rëndësishme dhe 5 vërejtje më të vogla, të listuara më poshtë. Asnjë skedar i 06 nuk u ndryshua gjatë rishikimit.
+**Rishikimi i dytë:** 06.12.2026, commit `f4a3175`. Të 7 vërejtjet janë mbyllur dhe mbeten 3 vërejtje të ulëta. Shih seksionin "Rishikimi i dytë" në fund.
 
 ## Si u kontrollua
 
@@ -78,3 +79,67 @@ Seksioni i raportit të Jetës (1 dhjetor, "Dokumentimi: eksplorimi + gjetjet") 
 4. **Pse u bë:** Sipas planit, çdo notebook rishikohet nga një anëtare tjetër para bashkimit të raportit final (4 dhjetor). Rishikimi kontrollon që notebook-u ekzekutohet nga zero dhe që numrat në raporte përputhen me të.
 5. **Output:** lista e gabimeve në 06: `reports/rishikimi_i_06.md`.
 6. **Commit:** `Dafina: rishikimi i 06`.
+
+## Rishikimi i dytë (06.12.2026)
+
+**Versioni i rishikuar:** commit `f4a3175` (ndryshimi i fundit i 06 është `aa82cd1`, 06.12.2026)
+**Statusi:** Të 7 vërejtjet e rishikimit të parë janë mbyllur. 06 ekzekutohet nga zero pa gabime, edhe mbi të dhënat finale. Seksioni i raportit të Jetës u kontrollua dhe nuk ka mospërputhje. Mbeten 3 vërejtje të ulëta, dhe asnjëra nuk i ndryshon rezultatet. Asnjë skedar i 06 nuk u ndryshua.
+
+### Si u kontrollua
+
+- Klon i ri i repo-s, në të njëjtin mjedis si herën e parë: Python 3.14.2, pandas 3.0.1, numpy 2.4.0, scipy 1.16.3, scikit-learn 1.8.0, matplotlib 3.10.8.
+- 06 u ekzekutua nga zero në të dy mënyrat: parazgjedhja (`biodiversity_features.csv`) dhe `EDA_SOURCE=final` (`biodiversity_final.csv`). Pastaj u ekzekutua `scripts/compare_eda_final.py`.
+- U ekzekutuan edhe katër skriptat e tjera: `describe_eda_distributions.py`, `compare_eda_skewness.py`, `check_eda_distance_metrics.py`, `compare_eda_cosine.py`.
+- Numrat e `reports/raporti_pjesa_2_eksplorimi.md` u krahasuan me daljet e notebook-ut dhe me raportet `eda_*`.
+
+### Rezultati i ekzekutimit
+
+| Kontrolli | Rezultati |
+|---|---|
+| Ekzekutimi nga zero | 21 qeliza kodi, 0 gabime, 0 paralajmërime, 43 sekonda. `execution_count` i commit-uar është 1–21 me radhë. |
+| Raportet `.md` | Identike me commit-in. |
+| CSV-të | 33 skedarë `eda_*.csv`. 25 janë numerikisht identikë. 8 ndryshojnë vetëm në shifrat e fundit: `eda_boxcox_normaliteti` deri në 1.9e-05, `eda_boxcox` 6.2e-07, `eda_normaliteti` 4.3e-07, të tjerët nën 1e-13. Asnjë vendim nuk ndryshon. |
+| Figurat | Ndryshojnë në piksel, si herën e parë, sepse këtu matplotlib është 3.10.8 dhe jo 3.11.2. |
+| Ekzekutimi me `EDA_SOURCE=final` | 21 qeliza kodi, 0 gabime, 52 sekonda. `reports/eda_final.md` del identik me commit-in, dhe numrat e tij përputhen me tabelën "Prova mbi të dhënat finale" më lart: Kruskal-Wallis n = 6,143, H = 1,626.4, ε² = 0.265; Dunn −0.887 dhe −0.074; Mann-Whitney te bimët 0.895; 6,163 rreshta me lartësi; Pearson `year` × `elevation` −0.154. |
+| Skriptat | `describe_eda_distributions.py`, `compare_eda_skewness.py` dhe `check_eda_distance_metrics.py` përfundojnë pa gabime, dhe daljet përputhen me commit-in (diferenca më e madhe 4.6e-15). `compare_eda_final.py` përfundon pa gabime: te `eda_final_diferencat.csv` 3 nga 144 rreshtat ndryshojnë në shifrën e tetë (Yeo-Johnson i `elevation`). `compare_eda_cosine.py` ndalet pa `MPLBACKEND=Agg`: vërejtja 8. |
+| Seksioni i raportit | `reports/raporti_pjesa_2_eksplorimi.md`: 378 numra të kontrolluar, 0 mospërputhje. Të 16 figurat e tij ekzistojnë. |
+
+### Statusi i vërejtjeve të rishikimit të parë
+
+| # | Vërejtja | Statusi | Si u verifikua |
+|---|---|---|---|
+| 1 | `eda_numerike.csv` nuk prodhohej nga asnjë qelizë | Mbyllur | Seksioni 1A e llogarit dhe e shkruan CSV-në, dhe e krahason me versionin e commit-uar. |
+| 2 | 06 nuk ishte ekzekutuar mbi `biodiversity_final.csv` | Mbyllur | Mënyra `EDA_SOURCE=final` shkruan te `reports/eda_final/`, dhe `reports/eda_final.md` jep tabelën para/pas. |
+| 3 | Fushat e dokumentimit vetëm te seksioni 1 | Mbyllur | 19 qeliza dokumentimi, një për çdo seksion (1, 1A, 2–18). |
+| 4 | `matplotlib` mungonte te `requirements.txt` | Mbyllur | `matplotlib==3.11.2` është te `requirements.txt`. |
+| 5 | Versioni dhe data te qeliza 0 | Mbyllur | Qeliza 0 shkruan versionin 1.1 dhe datën 06.12.2026. |
+| 6 | Data vetëm te dy tituj seksionesh | Mbyllur | Asnjë titull seksioni nuk ka datë. |
+| 7 | Heatmap-et nuk përmendeshin te `eda_korrelacioni.md` | Mbyllur | Të dyja përmenden te rreshti 12 i raportit. |
+
+Pika te "Çka nuk u kontrollua" është mbyllur po ashtu: seksioni i raportit të Jetës është në repo dhe u kontrollua (rreshti i fundit i tabelës së rezultateve).
+
+### Vërejtje të reja
+
+| # | Rëndësia | Ku | Problemi | Sugjerimi |
+|---|---|---|---|---|
+| 8 | E ulët | `scripts/compare_eda_cosine.py`, rreshti 94 | Skripta përdor backend-in e parazgjedhur të matplotlib. Në këtë kompjuter Tk nuk funksionon, prandaj ajo ndalet me `TclError` te `plt.subplots`. Me `MPLBACKEND=Agg` përfundon pa gabime dhe daljet përputhen me commit-in. | Shto `matplotlib.use("Agg")` para importit të `pyplot`. |
+| 9 | E ulët | `scripts/compare_eda_final.py` | Skripta i krahason figurat bajt për bajt me ato te `reports/figures/`. Docstring-u thotë të ekzekutohet vetëm 06 me `EDA_SOURCE=final` para saj. Në një mjedis me version tjetër të matplotlib kjo jep 0 nga 29 figura identike: `eda_final.md` shkruan "Ndryshojnë 29, të gjitha të lidhura me lartësinë" dhe 147 vlera në vend të 144, dhe 25 figura të panevojshme mbeten te `reports/eda_final/figures/`. Kur 06 ekzekutohet së pari në mënyrën e parazgjedhur në të njëjtin mjedis, `eda_final.md` del identik me commit-in. | Shkruaj radhën te docstring-u dhe te README: 06 në mënyrën e parazgjedhur, 06 me `EDA_SOURCE=final`, pastaj skripta. |
+| 10 | E ulët | Thirrjet `to_csv` të 06 dhe të skriptave | Në Windows CSV-të shkruhen me fund rreshti CRLF. `.gitattributes` i kthen në LF në commit, prandaj përmbajtja nuk ndryshon. Megjithatë, pas çdo ekzekutimi `git status` i tregon të 33 CSV-të si të ndryshuara. | Shto `lineterminator="\n"` te `to_csv`, si te 05. |
+
+### Çka nuk u kontrollua
+
+- Ekzekutimi me versionet e `requirements.txt` (Python 3.13.5, pandas 3.0.6, numpy 2.5.4, scipy 1.18.1, matplotlib 3.11.2) ose në macOS. Prandaj nuk u vërtetua që figurat dalin bajt për bajt si ato të commit-uara.
+
+### Dokumentimi i detyrës (rishikimi i dytë i 06)
+
+1. **Input:** `notebooks/06_eksplorimi.ipynb` (commit `f4a3175`), `scripts/*eda*.py`, raportet `reports/eda_*.md` dhe `eda_*.csv`, `reports/eda_final.md`, `reports/eda_final/`, `reports/raporti_pjesa_2_eksplorimi.md`, `processed/biodiversity_features.csv` dhe `processed/biodiversity_final.csv`.
+2. **Çka u bë:**
+   - Restart & Run All në një klon të ri, në të dy mënyrat.
+   - Krahasimi i çdo outputi me versionin e commit-uar.
+   - Ekzekutimi i pesë skriptave të eksplorimit.
+   - Kontrolli i 7 vërejtjeve të rishikimit të parë.
+   - Kontrolli i numrave dhe i figurave të seksionit të raportit.
+3. **Rreshta para / pas:** 46,456 / 46,456. Asnjë skedar i 06, i `processed/` ose i `reports/` nuk u ndryshua, përveç këtij rishikimi. Të gjitha provat u bënë në klon.
+4. **Pse u bë:** rishikimi i parë la 7 vërejtje dhe një pjesë të pakontrolluar. Para dorëzimit duhej vërtetuar që janë mbyllur dhe që seksioni i raportit përputhet me notebook-un.
+5. **Output:** seksioni "Rishikimi i dytë" te `reports/rishikimi_i_06.md`.
+6. **Commit:** `Re-check the reviews of notebooks 05 and 06 after the fixes`.
