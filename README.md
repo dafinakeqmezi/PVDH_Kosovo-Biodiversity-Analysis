@@ -66,8 +66,9 @@ PVDH/
 │   ├── 05_*.csv                             review of the flags and impact on aggregates (05)
 │   ├── eda_*.csv, eda_*.md                  exploratory analysis (06)
 │   ├── raporti_pjesa_2_detektimi.md         Part II report: detection section
-│   └── figures/                             04_*.png and 06_*.png
-├── scripts/                                 run_pipeline.py, verify_processed.py
+│   ├── raporti_pjesa_2_menjanimi.md         Part II report: removal section
+│   └── figures/                             04_*.png, 05_*.png and 06_*.png
+├── scripts/                                 run_pipeline.py, verify_processed.py, EDA checks (*_eda_*.py)
 ├── tests/                                   test_cleaning_decisions.py, test_menjanimi.py
 ├── requirements.txt
 └── README.md

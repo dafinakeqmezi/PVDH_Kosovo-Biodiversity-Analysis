@@ -75,6 +75,44 @@ Të gjitha vlerat janë edhe te `reports/04_ndjeshmeria_korrelacioni.csv`.
 
 **Përfundimi.** Mesatarja, devijimi standard dhe Pearson varen nga pak vlera ekstreme: heqja e 180 numrave të mëdhenj e ul std-në e `individualCount` me 94%, dhe heqja e 54 pasigurive ekstreme e ndryshon Pearson-in e `coordinateUncertaintyInMeters × year` me 0.43. Mediana, MAD, IQR dhe Spearman nuk lëvizin më shumë se 0.8% (Spearman 0.010) në të njëjtin skenar. Shumica e përjashtuesve janë vlera reale (tufa zogjsh, vende malore, regjistrime historike) dhe mbeten në të dhëna, prandaj në raport dhe në EDA rekomandohet të jepen mediana me IQR (MAD nuk vlen te `coordinateUncertaintyInMeters`) dhe Spearman. Kur jepen mesatarja ose std, duhet të shënohet që varen nga skajet. Heqja e të gjithë rreshtave me flamur nuk është zgjidhje: ndryshon edhe statistikat robuste, sepse heq nëngrupe të tëra reale si lartësitë mbi 1,626 m.
 
+## Mesatarja e prerë dhe AAD (Ligjërata IX)
+
+Mesatarja e prerë (`scipy.stats.trim_mean`) heq 5% ose 10% të vlerave nga secili skaj. AAD është mesatarja e |x − x̄|, kurse MeanAD mesatarja e |x − mediana|. Këtu MAD jepet pa faktorin 1.4826.
+
+| Kolona | Skenari | Mesatarja | Mesatarja e prerë 5% | Mesatarja e prerë 10% | Mediana | Devijimi standard | AAD | MeanAD | MAD | IQR |
+|---|---|---|---|---|---|---|---|---|---|---|
+| `individualCount` | Të gjitha | 23.14 | 4.59 | 3.63 | 2.00 | 323.95 | 35.82 | 21.90 | 1.00 | 5.00 |
+| `individualCount` | Pa IQR e kolonës | 7.59 | 4.41 | 3.54 | 2.00 | 18.95 | 8.50 | 6.36 | 1.00 | 5.00 |
+| `individualCount` | Pa asnjë flamur | 3.77 | 3.15 | 2.76 | 2.00 | 4.31 | 3.05 | 2.58 | 1.00 | 4.00 |
+| `elevation` | Të gjitha | 924.3 | 870.3 | 818.6 | 665.1 | 569.8 | 447.3 | 400.2 | 184.1 | 566.6 |
+| `elevation` | Pa IQR e kolonës | 923.0 | 869.3 | 817.8 | 665.0 | 567.8 | 445.9 | 399.0 | 184.0 | 562.0 |
+| `elevation` | Pa asnjë flamur | 689.0 | 661.0 | 641.0 | 588.0 | 268.2 | 207.3 | 187.8 | 107.0 | 295.0 |
+| `coordinateUncertaintyInMeters` | Të gjitha | 4,905 | 4,405 | 4,513 | 7,071 | 37,305 | 3,683 | 3,340 | 0 | 6,821 |
+| `coordinateUncertaintyInMeters` | Pa IQR e kolonës | 4,340 | 4,394 | 4,500 | 7,071 | 3,368 | 3,231 | 2,795 | 0 | 6,821 |
+| `coordinateUncertaintyInMeters` | Pa asnjë flamur | 4,330 | 4,389 | 4,495 | 7,071 | 3,342 | 3,220 | 2,793 | 0 | 6,821 |
+| `year` | Të gjitha | 2,015.8 | 2,017.9 | 2,019.2 | 2,020.0 | 14.2 | 8.4 | 6.5 | 2.0 | 4.0 |
+| `year` | Pa asnjë flamur | 2,015.8 | 2,017.9 | 2,019.3 | 2,020.0 | 14.1 | 8.4 | 6.5 | 2.0 | 4.0 |
+
+Ndryshimi kur hiqen vlerat IQR të kolonës:
+
+| Statistika | `individualCount` | `elevation` | `coordinateUncertaintyInMeters` |
+|---|---|---|---|
+| Mesatarja | -67.2% | -0.1% | -11.5% |
+| Mesatarja e prerë 5% | -3.9% | -0.1% | -0.3% |
+| Mesatarja e prerë 10% | -2.5% | -0.1% | -0.3% |
+| Mediana | +0.0% | -0.0% | +0.0% |
+| Devijimi standard | -94.1% | -0.3% | -91.0% |
+| AAD | -76.3% | -0.3% | -12.3% |
+| MeanAD | -71.0% | -0.3% | -16.3% |
+| MAD | +0.0% | -0.1% | — (vlera 0) |
+| IQR | +0.0% | -0.8% | +0.0% |
+
+- **Mesatarja e prerë bie mes medianës dhe mesatares te shpërndarjet e anuara nga një anë.** Te `individualCount` (skewness 26.63): mediana 2.00, mesatarja e prerë 10% 3.63, 5% 4.59 dhe mesatarja 23.14. Prerja 5% heq 1,443 vlera nga secili skaj, pra edhe tufat e mëdha që e tërheqin mesataren lart; nga skaji i poshtëm hiqen vetëm vlera 1, afër medianës. Sa më e madhe prerja, aq më afër medianës: mediana është mesatarja e prerë 50%. E njëjta renditje del te `elevation` (665.1 < 818.6 < 870.3 < 924.3) dhe, në anën tjetër, te `year`, që është i anuar majtas (2,015.8 < 2,017.9 < 2,019.2 < 2,020.0).
+- **Te `coordinateUncertaintyInMeters` rregulla nuk vlen.** Mesatarja (4,905 m) është nën medianë (7,071 m), edhe pse maksimumi është 4,226,661 m: 56% e vlerave janë 7,071 m dhe 42% janë më të vogla. Prerja heq vlerat shumë të mëdha që e ngrinin mesataren, prandaj mesatarja e prerë (4,405 dhe 4,513 m) bie edhe më larg medianës. Shpërndarja ka dy grupe vlerash, dhe asnjë mesatare nuk e përshkruan mirë.
+- **AAD ≤ devijimi standard gjithmonë.** Mesatarja e katrorëve nuk është kurrë më e vogël se katrori i mesatares (pabarazia e Jensen-it), prandaj mesatarja e |x − x̄| ≤ rrënja e mesatares së (x − x̄)². Std i ngre devijimet në katror dhe u jep më shumë peshë vlerave të largëta; AAD i mbledh ashtu siç janë. Te shpërndarja normale AAD / std = 0.80; këtu del 0.11 te `individualCount`, 0.79 te `elevation`, 0.10 te `coordinateUncertaintyInMeters`, 0.59 te `year`. Sa më i vogël raporti, aq më shumë std vjen nga pak vlera ekstreme. MeanAD ≤ AAD, sepse mediana e minimizon shumën e devijimeve absolute.
+- **AAD nuk është robuste.** Pa 180 vlerat IQR të `individualCount`, AAD ndryshon -76.3% dhe std -94.1%, kurse mesatarja e prerë 5% -3.9%, 10% -2.5% dhe MAD +0.0%. Te `coordinateUncertaintyInMeters` MAD është 0, kurse AAD (3,683 m) dhe MeanAD (3,340 m) nuk janë: përdorin të gjitha vlerat, jo vetëm renditjen. Prandaj seksioni 4 e përdor MeanAD kur MAD = 0.
+- **Përfundimi:** mesatarja e prerë është masë e qendrës mes mesatares dhe medianës: mbrohet nga pak vlera ekstreme, por i përdor më shumë vlera se mediana. AAD është më pak e ndjeshme se std, por jo robuste. Rekomandimi i seksionit mbetet: mediana me IQR; mesatarja e prerë 10% mund të jepet krahas saj te `individualCount`.
+
 ## Dokumentimi i detyrës
 
 - **Input:** `processed/biodiversity_features.csv` (46,456 rreshta), kolonat `individualCount`, `elevation`, `coordinateUncertaintyInMeters` dhe `year`; flamujt nga `processed/outlier_flags_v2.csv`.
@@ -83,3 +121,12 @@ Të gjitha vlerat janë edhe te `reports/04_ndjeshmeria_korrelacioni.csv`.
 - **Pse u bë:** Për të treguar sa varen statistikat përmbledhëse nga përjashtuesit, dhe cilat statistika duhen raportuar kur përjashtuesit mbahen si vlera reale.
 - **Output:** tabela e ndjeshmërisë dhe paragrafi te `reports/perjashtuesit_ndjeshmeria.md`; `reports/04_ndjeshmeria.csv`, `reports/04_ndjeshmeria_korrelacioni.csv`; seksioni 17 i `notebooks/04_perjashtuesit.ipynb`.
 - **Commit:** `Dafina: ndikimi i përjashtuesve në statistika`.
+
+## Dokumentimi i detyrës (mesatarja e prerë dhe AAD)
+
+- **Input:** të njëjtat kolona dhe skenarë si më lart.
+- **Çka u bë:** `scipy.stats.trim_mean` me 0.05 dhe 0.10; AAD dhe MeanAD me NumPy; krahasimi me mesataren, medianën, std, MAD dhe IQR në tre skenarët.
+- **Rreshta para / pas:** 46,456 / 46,456. Asnjë vlerë nuk u fshi ose u ndryshua.
+- **Pse u bë:** Mesatarja e prerë dhe AAD janë statistikat përmbledhëse të Ligjëratës IX që mungonin te krahasimi i statistikave klasike me ato robuste.
+- **Output:** kolonat e reja Mesatarja e prerë 5% | 10% | AAD | MeanAD te tabela e këtij raporti dhe paragrafi; nënseksioni 17.4 i `notebooks/04_perjashtuesit.ipynb`.
+- **Commit:** `Dafina: mesatarja e prerë dhe AAD`.

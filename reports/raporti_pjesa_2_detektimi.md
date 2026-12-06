@@ -28,6 +28,7 @@ Te kolonat univariate numrat janë për `individualCount` / `elevation` / `coord
 | K-Means | matrica | K = 5, distanca nga centroidi; P95 = 2.261 | 1,398 |
 | Isolation Forest | matrica | 200 pemë, contamination = 0.05 | 1,336 |
 | LOF | 6,105 kombinimet unike të matricës | n_neighbors = 35, LOF > 1.5 | 498 |
+| One-class SVM (kontroll) | matrica | kernel RBF, gamma = 'scale', nu = 0.05 | 1,437 |
 | Hampel (kohore) | regjistrimet sipas vitit dhe muajit | mediana ± 3·1.4826·MAD mbi log1p; vitet nga 1970, dritare 7 vjet; muajt nga 2012, krahasuar me të njëjtin muaj ±2 vjet | 3 vite, 8 muaj |
 
 - **k = 3 te kolonat në nivel rreshti.** Te `individualCount` mbi `log1p`, k = 1.5 shënon 1,093 vlera mbi 44.8 individë, që është tufë e zakonshme. Me k = 3 kufiri është 299.1 individë.
@@ -37,7 +38,7 @@ Te kolonat univariate numrat janë për `individualCount` / `elevation` / `coord
 - **LOF llogaritet mbi kombinimet unike.** Mbi rreshtat, kombinimet e përsëritura (deri në 1,588 rreshta identikë) e çojnë LOF-in deri në 9.7 × 10⁹. n = 35 është vlera më e vogël ku asnjë kombinim nuk ka k-distancë < 0.01; nga aty rezultati stabilizohet.
 - **Isolation Forest me contamination = 0.05**, që të krahasohet me pragjet P95; 'auto' do të shënonte 17.9% të rreshtave.
 
-Burimi: seksionet 3–15 të `notebooks/04_perjashtuesit.ipynb`; `reports/perjashtuesit_iqr.md`, `perjashtuesit_zscore.md`, `perjashtuesit_kontekstual.md`, `perjashtuesit_knn.md`, `perjashtuesit_hapesinor.md`, `perjashtuesit_mahalanobis.md`, `perjashtuesit_grubbs.md`, `perjashtuesit_likelihood.md`, `perjashtuesit_kmeans.md`, `perjashtuesit_lof.md`, `perjashtuesit_if_lof.md`, `perjashtuesit_kohore.md`.
+Burimi: seksionet 3–15 të `notebooks/04_perjashtuesit.ipynb`; `reports/perjashtuesit_iqr.md`, `perjashtuesit_zscore.md`, `perjashtuesit_kontekstual.md`, `perjashtuesit_knn.md`, `perjashtuesit_hapesinor.md`, `perjashtuesit_mahalanobis.md`, `perjashtuesit_grubbs.md`, `perjashtuesit_likelihood.md`, `perjashtuesit_kmeans.md`, `perjashtuesit_lof.md`, `perjashtuesit_if_lof.md`, `perjashtuesit_ocsvm.md`, `perjashtuesit_kohore.md`.
 
 ### 1.3 Krahasimi i metodave
 
@@ -48,10 +49,12 @@ Burimi: seksionet 3–15 të `notebooks/04_perjashtuesit.ipynb`; `reports/perjas
 - **Pikat e izoluara hapësinore** janë të gjitha brenda Kosovës. 15 nga 42 janë *Gyps fulvus* me transmetues GPS (FWFF); të tjerat janë kryesisht vëzhgime të vetme në zona pak të vizituara. Flamuri do të thotë „i izoluar”, jo „gabim”.
 - **Komunat mbi pragun e Mahalanobis-it:** Graçanica (D² 19.44) dhe Fushë Kosova (13.22) kanë shumë regjistrime për numrin e specieve, të dyja me 97% të regjistrimeve nga eBird (CLO): anshmëri e mbledhjes, jo gabim. Mamusha (1 regjistrim) dhe Kllokoti (13) kanë raporte të paqëndrueshme. Zubin Potok (D² 12.28) është rast kufitar. Mahalanobis përdor Σ⁻¹, prandaj D² nuk varet nga njësitë e vetive dhe e merr parasysh lidhjen regjistrime–specie (r = 0.92): me distancën Euklidiane pas standardizimit, Fushë Kosovë nuk del mes 4 komunave më të largëta.
 - **Kontrollet me Grubbs dhe likelihood:** Testi i Grubbs-it (α = 0.05) shënon Mamushë dhe Kllokot, të dyja edhe te Mahalanobis. Shapiro-Wilk e refuzon normalitetin te 4 nga 5 vetitë, prandaj testi mbetet kontroll. Qasja likelihood (λ = 0.05, c = 0) nxjerr të katër komunat e Mahalanobis-it dhe Vitin, që hyn vetëm pasi katër të parat dalin nga M (D² 6.61, p = 0.25), prandaj nuk shënohet. Asnjëri kontroll nuk shton flamur. Në një mostër me N vlera |Z| ≤ (N − 1)/√N: me 38 komuna kufiri është 6.00, dhe me N ≤ 10 rregulla |Z| > 3 nuk shënon kurrë asgjë.
+- **One-class SVM (kontroll):** me nu = 0.05 shënon 1,437 rreshta. Mbivendosja është më e madhe me Isolation Forest (922 nga 1,336) dhe K-Means (854 nga 1,398) se me KNN (558 nga 1,436) dhe LOF (200 nga 498), dhe shënohen të 152 regjistrimet para vitit 1990: sillet si metodë globale. 82% e rreshtave të saj kanë tashmë një flamur multivariant, prandaj nuk shton flamur te v2.
+- **Pikat e reja (novelty):** modelet e trajnuara mbi 13,258 regjistrimet deri më 2020, pa `year`, shënojnë 9.7% (LOF), 6.1% (Isolation Forest) dhe 8.2% (one-class SVM) të 15,447 regjistrimeve nga 2021. 49% e regjistrimeve të reja janë në koordinata që nuk shfaqen në trajnim, dhe te anomalitë e LOF-it 94%: janë vende të reja vëzhgimi, jo gabime. Me `year` në matricë one-class SVM do të shënonte 60.0% të tyre, vetëm sepse viti është jashtë diapazonit të trajnimit.
 - **Periudhat kohore:** të 11 periudhat e shënuara shpjegohen me burimin, jo me ndryshim në biodiversitet: 1987 është artefakt i datës (HabiProt vendos 30 nëntor kur dihet vetëm viti), 1999 ka gjasë lidhet me luftën, dhe 9 të tjerat me rritje ose rënie të regjistrimeve të një burimi (6 prej tyre eBird).
 - **Flamujt v2:** 5,463 rreshta (11.76%) kanë së paku një nga 16 flamujt, dhe `n_metoda` arrin deri në 8. Të 20 rastet me `n_metoda` më të lartë kanë 50–10,000 individë (mediana 559), dhe 17 prej tyre janë zogj. `n_metoda` i lartë do të thotë që shumë metoda pajtohen se rasti është i veçuar, jo që gabimi është më i sigurt.
 
-Burimi: seksionet 6–15; `reports/perjashtuesit_flamujt_v1.md`, `perjashtuesit_knn_metrika.md`, `perjashtuesit_flamujt_v2.md`, `perjashtuesit_kovarianca.md`; figurat `04_hapesinor.png`, `04_mahalanobis.png`, `04_kovarianca_korrelacioni.png`, `04_if_lof.png`, `04_kohore.png`.
+Burimi: seksionet 6–15; `reports/perjashtuesit_flamujt_v1.md`, `perjashtuesit_knn_metrika.md`, `perjashtuesit_flamujt_v2.md`, `perjashtuesit_kovarianca.md`, `perjashtuesit_novelty.md`; figurat `04_hapesinor.png`, `04_mahalanobis.png`, `04_kovarianca_korrelacioni.png`, `04_if_lof.png`, `04_kohore.png`.
 
 ### 1.4 Vlerësimi me Precision, Recall dhe F1
 
@@ -64,12 +67,14 @@ Të dhënat nuk kanë etiketa të vërteta, prandaj u përdorën dy referenca. *
 | LOF | 0.128 | 0.410 | 0.195 | 0.141 | 0.91 / 0.31 / 0.00 | 0.18 |
 | K-Means | 0.114 | 0.790 | 0.199 | 0.309 | 0.97 / 0.60 / 0.80 | 1.00 |
 | Isolation Forest | 0.107 | 0.765 | 0.187 | 0.296 | 0.87 / 0.43 / 1.00 | 0.47 |
+| One-class SVM (kontroll) | 0.116 | 0.840 | 0.204 | 0.563 | 1.00 / 0.52 / 1.00 | 0.62 |
 
 - **Precision e ulët vjen nga pragu.** Me P95 shënohen 1,384–1,436 rreshta për 200 gabime, prandaj Precision nuk mund të kalojë 0.139–0.145, edhe për një metodë të përsosur. Te LOF, që shënon më pak rreshta, kufiri është 0.311.
 - **KNN i rendit më mirë gabimet:** AP 0.562 (Manhattan 0.573), K-Means 0.309, Isolation Forest 0.296, LOF 0.141. KNN i gjen të gjitha gabimet e koordinatave dhe të vitit; te numri Recall i metodave është 0.31–0.60.
-- **23 gabime nuk i gjen asnjë metodë,** të gjitha te numri: vlera origjinale 1–2 pas × 100 mbetet brenda vlerave reale.
+- **23 gabime nuk i gjen asnjë nga pesë metodat,** të gjitha te numri: vlera origjinale 1–2 pas × 100 mbetet brenda vlerave reale.
 - **LOF nuk gjen asnjë gabim të vitit.** 66 rreshtat me vit të zhvendosur janë më shumë se n = 35, dhe 84% e fqinjëve të tyre janë gabime të tjera të vitit. Grupi e maskon vetveten: LOF maksimal është 1.20, nën pragun 1.5.
 - **Kundrejt IQR (b),** K-Means i kap 100% e flamujve, sepse distanca nga centroidi rritet me numrin. KNN dhe LOF kapin vetëm 14%–18%, sepse numrat e mëdhenj kanë fqinjë të ngjashëm.
+- **One-class SVM (kontroll)** del e krahasueshme me KNN: F1 0.204, më i larti nga 6 metodat, dhe AP 0.563, i dyti pas KNN (Manhattan) (0.573). Nga 23 gabimet që nuk i gjejnë pesë metodat gjen 2. Nuk shton flamur, sepse `outlier_flags_v2.csv` nuk ndryshon pas checkpoint-it.
 - **Përfundimi:** asnjë metodë nuk mjafton vetëm. KNN e rendit më mirë, IQR mbetet e nevojshme për numrin, dhe rregulla e konsensusit në mënjanim i kombinon.
 
 Burimi: seksioni 16; `reports/perjashtuesit_vleresimi.md`; figura `04_anomalite_scatter.png`.
@@ -93,6 +98,7 @@ Statistikat u llogaritën me të gjitha vlerat dhe pa vlerat që i shënon IQR t
 - **Pearson e fsheh lidhjen që Spearman e tregon:** regjistrimet e reja kanë pasiguri më të vogël (Spearman -0.583). Pearson del -0.033 derisa të hiqen vlerat ekstreme të pasigurisë.
 - **MAD e `coordinateUncertaintyInMeters` është 0,** sepse 56% e vlerave janë 7,071 m. Për këtë kolonë përdoret IQR.
 - **Heqja e të gjithë rreshtave me flamur nuk është zgjidhje.** Te `elevation` do të hiqeshin edhe 948 vlerat që shënon Mz, mbi 1,626 m (15% e lartësive), një nëngrup real i vendeve malore. Mediana e lartësisë do të ndryshonte -11.6% dhe IQR -47.9%.
+- **Mesatarja e prerë dhe AAD:** te `individualCount` mesatarja e prerë 10% është 3.63 dhe 5% 4.59, mes medianës (2.00) dhe mesatares (23.14). AAD (35.82) është gjithmonë nën devijimin standard (323.95), por nuk është robuste: pa vlerat IQR ndryshon -76.3%, kurse mesatarja e prerë 5% -3.9%.
 - **Rekomandimi:** në raport dhe në eksplorim jepen mediana me IQR dhe Spearman. Mesatarja dhe devijimi standard, kur jepen, shoqërohen me shënimin që varen nga skajet.
 
 Burimi: seksioni 17; `reports/perjashtuesit_ndjeshmeria.md`.
@@ -112,3 +118,19 @@ Burimi: seksioni 18; `reports/perjashtuesit_final.md`, `reports/04_para_pas.csv`
 - Pragjet P95 dhe contamination = 0.05 shënojnë rreth 5% me ndërtim.
 - Pika e Ligatinave të Henc-it ka 27.9% të rreshtave dhe 71.9% e rreshtave të matricës kanë së paku 5 regjistrime identike. Kjo e bën LOF-in të paqëndrueshëm mbi rreshta, prandaj ai llogaritet mbi kombinimet unike.
 - Numri i regjistrimeve sipas kohës dhe komunës mat përpjekjen e mbledhjes, jo biodiversitetin.
+
+### 1.8 Teknikat e ligjëratave që nuk aplikohen
+
+- **SMOTE dhe ADASYN** krijojnë rreshta sintetikë për klasën e vogël para trajnimit të një klasifikuesi. Ky projekt nuk ka klasifikues: detektimi është i pambikëqyrur dhe të dhënat nuk kanë etiketa. Rreshtat sintetikë do të ishin regjistrime të shpikura, kundër rregullës që asnjë vlerë nuk shtohet pa burim. Pabalancimi ekziston: zogjtë janë 61.4% e regjistrimeve, kurse speciet e kërcënuara 2.2% e regjistrimeve me kategori IUCN (649). Ai raportohet me përqindje dhe trajtohet me pragje brenda grupit (metoda kontekstuale, 1.2), jo me rreshta të rinj.
+- **Teorema qendrore e limitit (CLT)** thotë që mesataret e mostrave afrohen te shpërndarja normale edhe kur vlerat janë shumë të anuara. Kjo nuk e zgjidh anshmërinë në detektim: Z-score dhe Grubbs gjykojnë vlera individuale, jo mesatare, dhe `individualCount` mbetet me skewness 26.63 sado e madhe të jetë mostra. Edhe mesataret afrohen ngadalë. Te 1,000 mostra me zëvendësim, skewness-i i mesatareve është 15.27 me n = 5, 5.01 me n = 30 dhe 1.16 me n = 500, dhe Shapiro-Wilk e refuzon normalitetin në të tria (p < 0.001). Prandaj u përdorën `log1p`, IQR dhe statistikat robuste, jo supozimi i normalitetit.
+
+Mesataret e mostrave sipas madhësisë n; rreshti i parë janë vlerat vetë:
+
+| n | Mesatarja | Mediana | Devijimi standard | σ/√n | Skewness |
+|---|---|---|---|---|---|
+| 1 (vlerat vetë) | 23.14 | 2.00 | 323.95 | 323.95 | 26.63 |
+| 5 | 18.06 | 4.60 | 105.92 | 144.87 | 15.27 |
+| 30 | 21.78 | 7.73 | 53.87 | 59.14 | 5.01 |
+| 500 | 23.64 | 19.53 | 14.81 | 14.49 | 1.16 |
+
+Burimi: nënseksioni 19.2 i `notebooks/04_perjashtuesit.ipynb`.
