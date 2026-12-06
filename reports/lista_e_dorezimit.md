@@ -21,4 +21,5 @@
 - [x] [Verifikuesi](../scripts/verify_processed.py) dha **31 PASS dhe 0 FAIL**, prej tyre 9 kontrolle për Pjesën II. [Validimi i checkpoint-it](validimi_pjesa2.md)
 - [x] Seksionet për [detektimin](raporti_pjesa_2_detektimi.md) dhe [mënjanimin](raporti_pjesa_2_menjanimi.md) janë gati për bashkim.
 - [x] Prova e fundit nga një klon i pastër. Notebook-u 05 ka 20 qeliza të ekzekutuara, 19 me rezultate të dukshme.
-- [ ] Kontrolli i materialeve finale dhe publikimi i tag-ut `faza1-pjesa2`.
+- [x] [Raporti i bashkuar](raporti_pjesa_2.md) me tri seksionet dhe [PDF-ja](raporti_pjesa_2.pdf) janë në repo.
+- [x] Kontrolli i materialeve finale dhe publikimi i tag-ut `faza1-pjesa2`. Në një klon të ri të `main`, notebook-ët 04, 05 dhe 06 janë me rezultate dhe pa gabime, verifikuesi dha 31 PASS dhe 0 FAIL, dhe kaluan 19 nga 19 testet.
