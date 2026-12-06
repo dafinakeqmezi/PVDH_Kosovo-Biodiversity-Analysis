@@ -107,4 +107,4 @@ Në klonin e përkohshëm, skedarët e rindërtuar ndryshojnë nga ata të repo-
 3. **Rreshta para / pas:** 46,456 / 46,456. Hash-et e `dataset/` dhe `processed/` të repo-s ishin të njëjta para dhe pas ekzekutimit.
 4. **Pse u bë:** që të konfirmohet se dikush që ka vetëm repo-n dhe `requirements.txt` merr të njëjtat rezultate, edhe në një sistem tjetër operativ.
 5. **Output:** konfirmimi PASS nga klonimi i ri, [ekzekutimi_nga_zero_pjesa2.json](ekzekutimi_nga_zero_pjesa2.json), dhe ky seksion.
-6. **Commit:** `Record the clean pipeline run and save notebook outputs`, `Fix cross-platform checkpoint reproducibility` dhe `Finalize Part II documentation and rerun the pipeline on Windows` (mesazh i propozuar).
+6. **Commit:** `Record the clean pipeline run and save notebook outputs`, `Fix cross-platform checkpoint reproducibility` dhe `added new changes` (`d1401db`).
