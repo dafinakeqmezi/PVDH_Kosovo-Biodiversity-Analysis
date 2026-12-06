@@ -1,4 +1,4 @@
-"""Execute Part I in a disposable local clone using this Python environment.
+"""Execute Parts I and II in a disposable clone using this Python environment.
 
 The source checkout and its data are never modified. The temporary clone and
 executed notebooks remain available for inspection at the printed path.
@@ -13,12 +13,24 @@ import tempfile
 import time
 
 import nbformat
+import pandas as pd
 from nbclient import NotebookClient
 from jupyter_client import KernelManager
 from jupyter_client.kernelspec import KernelSpecManager
 
 
 ROOT = Path(__file__).resolve().parents[1]
+
+
+def restore_verified_feature_checkpoint(rebuilt, frozen):
+    if rebuilt.read_bytes() != frozen.read_bytes():
+        # The feature authoring notebook can serialize nullable integers as
+        # "2026". Part II checks the frozen file, which can contain "2026.0".
+        def read(path):
+            return pd.read_csv(path, low_memory=False, float_precision="round_trip")
+
+        pd.testing.assert_frame_equal(read(rebuilt), read(frozen), check_exact=True)
+        shutil.copyfile(frozen, rebuilt)
 
 
 def main():
@@ -29,10 +41,15 @@ def main():
     for name in ("notebooks", "scripts", "tests"):
         shutil.copytree(ROOT / name, workspace / name, dirs_exist_ok=True,
                         ignore=shutil.ignore_patterns("__pycache__", ".ipynb_checkpoints"))
-    shutil.copy2(ROOT / "requirements.txt", workspace / "requirements.txt")
+    for name in ("requirements.txt", "requirements-lock.txt"):
+        shutil.copy2(ROOT / name, workspace / name)
     source_hashes = {p: hashlib.sha256(p.read_bytes()).hexdigest()
                      for name in ("dataset", "processed") for p in (ROOT / name).glob("*") if p.is_file()}
-    # Retain external API metadata and the frozen checkpoint as comparison inputs.
+    feature_path = workspace / "processed" / "biodiversity_features.csv"
+    frozen_features = folder / feature_path.name
+    shutil.copyfile(feature_path, frozen_features)
+    # Keep the GBIF metadata cache and frozen Part I checkpoint. Rebuild the
+    # other processed outputs, including the final Part II CSV and audit log.
     retained = {"gbif_datasets_cache.csv", "biodiversity_clean.csv",
                 "biodiversity_clean_schema.json", "biodiversity_clean_manifest.json"}
     for path in (workspace / "processed").iterdir():
@@ -44,24 +61,39 @@ def main():
     (kernel_dir / "kernel.json").write_text(json.dumps({
         "argv": [sys.executable, "-m", "ipykernel_launcher", "-f", "{connection_file}"],
         "display_name": "PVDH isolated environment", "language": "python",
+        "env": {
+            "MPLBACKEND": "Agg",
+            "MPLCONFIGDIR": str(folder / "matplotlib"),
+            "OMP_NUM_THREADS": "2",
+            "OPENBLAS_NUM_THREADS": "2",
+        },
     }))
     kernels = KernelSpecManager(kernel_dirs=[str(kernel_dir.parent)])
+    # Each entry names the notebook, its execution artifact and an optional
+    # cell ID at which to stop before reading a downstream output.
     stages = [
-        ("01b_analiza_burimeve.ipynb", False),
-        ("01_mbledhja_kualiteti.ipynb", True),
-        ("02_pastrimi.ipynb", False),
-        ("01_mbledhja_kualiteti.ipynb", False),
-        ("03_vetite.ipynb", False),
+        ("01b_analiza_burimeve.ipynb", "01b_analiza_burimeve.ipynb", None),
+        ("01_mbledhja_kualiteti.ipynb", "bootstrap.ipynb", "831902ae"),
+        ("02_pastrimi.ipynb", "02_pastrimi.ipynb", None),
+        ("01_mbledhja_kualiteti.ipynb", "01_mbledhja_kualiteti.ipynb", None),
+        ("03_vetite.ipynb", "03_vetite.ipynb", None),
+        # 04 produces the flags consumed by 05. Its section 18 needs the final
+        # CSV produced by 05, so run 04 in full after the checkpoint is built.
+        ("04_perjashtuesit.ipynb", "04_bootstrap.ipynb", "44fbd82c"),
+        ("05_menjanimi.ipynb", "05_menjanimi.ipynb", None),
+        ("04_perjashtuesit.ipynb", "04_perjashtuesit.ipynb", None),
+        ("06_eksplorimi.ipynb", "06_eksplorimi.ipynb", None),
     ]
     results = []
     try:
-        for filename, bootstrap in stages:
+        for filename, artifact, stop_cell in stages:
             notebook = nbformat.read(workspace / "notebooks" / filename, as_version=4)
-            if bootstrap:
-                stop = next(i for i, c in enumerate(notebook.cells)
-                            if c.cell_type == "code" and 'section("8. RIKALKULIMI' in c.source)
+            if stop_cell is not None:
+                stop = next((i for i, cell in enumerate(notebook.cells) if cell.id == stop_cell), None)
+                if stop is None:
+                    raise ValueError(f"Missing pipeline boundary {stop_cell} in {filename}")
                 notebook.cells = notebook.cells[:stop]
-            label = filename + (" (bootstrap before clean aggregates)" if bootstrap else "")
+            label = filename if filename == artifact else f"{filename} ({artifact})"
             print(f"RUN {label}", flush=True)
             started = time.monotonic()
             manager = KernelManager(kernel_name="pvdh", kernel_spec_manager=kernels)
@@ -72,19 +104,34 @@ def main():
             finally:
                 if manager.has_kernel:
                     manager.shutdown_kernel(now=True)
-                output = folder / ("bootstrap.ipynb" if bootstrap else filename)
-                nbformat.write(notebook, output)
+                nbformat.write(notebook, folder / artifact)
             results.append({"stage": label, "status": "PASS", "seconds": round(time.monotonic() - started, 2)})
             print(f"PASS {label}", flush=True)
-        for command in ([sys.executable, "scripts/verify_processed.py"],
-                        [sys.executable, "-m", "unittest", "discover", "-s", "tests", "-v"]):
+            if filename == "03_vetite.ipynb":
+                started = time.monotonic()
+                restore_verified_feature_checkpoint(feature_path, frozen_features)
+                results.append({
+                    "stage": "frozen feature checkpoint",
+                    "status": "PASS",
+                    "seconds": round(time.monotonic() - started, 2),
+                })
+                print("PASS frozen feature checkpoint", flush=True)
+        check_commands = [
+            ("saved-output audit", "audit.txt", [sys.executable, "scripts/verify_processed.py"]),
+            ("pytest", "tests.txt", [sys.executable, "-m", "pytest", "-q", "--tb=short", "tests"]),
+        ]
+        for label, log_name, command in check_commands:
+            started = time.monotonic()
             completed = subprocess.run(command, cwd=workspace, text=True, capture_output=True)
             print(completed.stdout, flush=True)
             print(completed.stderr, flush=True)
-            (folder / ("audit.txt" if "verify_processed.py" in command[1] else "tests.txt")).write_text(
-                completed.stdout + completed.stderr)
+            (folder / log_name).write_text(completed.stdout + completed.stderr, encoding="utf-8")
+            results.append({
+                "stage": label,
+                "status": "PASS" if completed.returncode == 0 else "FAIL",
+                "seconds": round(time.monotonic() - started, 2),
+            })
             completed.check_returncode()
-        results.append({"stage": "saved-output audit and tests", "status": "PASS"})
     except Exception as error:
         results.append({"stage": "pipeline", "status": "FAIL", "detail": str(error)})
         raise

@@ -1,4 +1,4 @@
-# Python 3.13.5; tested direct dependencies for Part I.
+# Python 3.13.5; tested direct dependencies for Parts I and II.
 pandas==3.0.6
 numpy==2.5.4
 scipy==1.18.1
