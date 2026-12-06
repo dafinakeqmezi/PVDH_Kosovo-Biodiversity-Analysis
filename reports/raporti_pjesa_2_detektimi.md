@@ -22,6 +22,8 @@ Te kolonat univariate numrat janë për `individualCount` / `elevation` / `coord
 | Kontekstuale | `individualCount` brenda species, `elevation` brenda klasës | IQR, k = 3 në shkallën e kolonës, vetëm grupet me ≥ 30 vlera dhe Q1 ≠ Q3 | 49 / 46 |
 | Hapësinore | koordinatat e 46,456 rreshtave | haversine deri te 5 fqinjët; IQR k = 3 mbi log1p të distancave > 0: 3.14 km | 42 rreshta (39 pika) |
 | Mahalanobis | 38 komuna, 5 veti (log1p, standardizim) | χ²(5), p = 0.975: D² > 12.83 | 4 komuna |
+| Grubbs (kontroll) | 38 komuna, secila nga 5 vetitë veç (log1p) | me dy anë, i përsëritur, α = 0.05: G > 3.01 | 2 komuna |
+| Likelihood (kontroll) | 38 komuna, 5 veti (log1p, standardizim) | M normale, A uniforme, λ = 0.05; ΔLL > 0 | 5 komuna |
 | KNN | matrica 28,705 × 4 | 5 fqinjë, euklidiane; P95 = 0.243 (Manhattan 0.310) | 1,436 (1,435) |
 | K-Means | matrica | K = 5, distanca nga centroidi; P95 = 2.261 | 1,398 |
 | Isolation Forest | matrica | 200 pemë, contamination = 0.05 | 1,336 |
@@ -35,7 +37,7 @@ Te kolonat univariate numrat janë për `individualCount` / `elevation` / `coord
 - **LOF llogaritet mbi kombinimet unike.** Mbi rreshtat, kombinimet e përsëritura (deri në 1,588 rreshta identikë) e çojnë LOF-in deri në 9.7 × 10⁹. n = 35 është vlera më e vogël ku asnjë kombinim nuk ka k-distancë < 0.01; nga aty rezultati stabilizohet.
 - **Isolation Forest me contamination = 0.05**, që të krahasohet me pragjet P95; 'auto' do të shënonte 17.9% të rreshtave.
 
-Burimi: seksionet 3–15 të `notebooks/04_perjashtuesit.ipynb`; `reports/perjashtuesit_iqr.md`, `perjashtuesit_zscore.md`, `perjashtuesit_kontekstual.md`, `perjashtuesit_knn.md`, `perjashtuesit_hapesinor.md`, `perjashtuesit_mahalanobis.md`, `perjashtuesit_kmeans.md`, `perjashtuesit_lof.md`, `perjashtuesit_if_lof.md`, `perjashtuesit_kohore.md`.
+Burimi: seksionet 3–15 të `notebooks/04_perjashtuesit.ipynb`; `reports/perjashtuesit_iqr.md`, `perjashtuesit_zscore.md`, `perjashtuesit_kontekstual.md`, `perjashtuesit_knn.md`, `perjashtuesit_hapesinor.md`, `perjashtuesit_mahalanobis.md`, `perjashtuesit_grubbs.md`, `perjashtuesit_likelihood.md`, `perjashtuesit_kmeans.md`, `perjashtuesit_lof.md`, `perjashtuesit_if_lof.md`, `perjashtuesit_kohore.md`.
 
 ### 1.3 Krahasimi i metodave
 
@@ -44,11 +46,12 @@ Burimi: seksionet 3–15 të `notebooks/04_perjashtuesit.ipynb`; `reports/perjas
 - **Metodat multivariante nuk e zëvendësojnë IQR-në.** Nga 2,129 rreshtat e matricës me flamur univariat te `individualCount`, K-Means shënon 396, Isolation Forest 333, KNN 274 dhe LOF 157. Ato gjejnë kryesisht kombinime të rralla vendi dhe kohe, jo numra ekstremë.
 - **Euklidiane apo Manhattan:** 1,335 nga 1,436 anomali janë të përbashkëta, dhe korrelacioni Spearman i distancave është 0.995. Rezultati është pothuajse i njëjtë, prandaj u mbajt metrika euklidiane.
 - **Pikat e izoluara hapësinore** janë të gjitha brenda Kosovës. 15 nga 42 janë *Gyps fulvus* me transmetues GPS (FWFF); të tjerat janë kryesisht vëzhgime të vetme në zona pak të vizituara. Flamuri do të thotë „i izoluar”, jo „gabim”.
-- **Komunat mbi pragun e Mahalanobis-it:** Graçanica (D² 19.44) dhe Fushë Kosova (13.22) kanë shumë regjistrime për numrin e specieve, të dyja me 97% të regjistrimeve nga eBird (CLO): anshmëri e mbledhjes, jo gabim. Mamusha (1 regjistrim) dhe Kllokoti (13) kanë raporte të paqëndrueshme. Zubin Potok (D² 12.28) është rast kufitar.
+- **Komunat mbi pragun e Mahalanobis-it:** Graçanica (D² 19.44) dhe Fushë Kosova (13.22) kanë shumë regjistrime për numrin e specieve, të dyja me 97% të regjistrimeve nga eBird (CLO): anshmëri e mbledhjes, jo gabim. Mamusha (1 regjistrim) dhe Kllokoti (13) kanë raporte të paqëndrueshme. Zubin Potok (D² 12.28) është rast kufitar. Mahalanobis përdor Σ⁻¹, prandaj D² nuk varet nga njësitë e vetive dhe e merr parasysh lidhjen regjistrime–specie (r = 0.92): me distancën Euklidiane pas standardizimit, Fushë Kosovë nuk del mes 4 komunave më të largëta.
+- **Kontrollet me Grubbs dhe likelihood:** Testi i Grubbs-it (α = 0.05) shënon Mamushë dhe Kllokot, të dyja edhe te Mahalanobis. Shapiro-Wilk e refuzon normalitetin te 4 nga 5 vetitë, prandaj testi mbetet kontroll. Qasja likelihood (λ = 0.05, c = 0) nxjerr të katër komunat e Mahalanobis-it dhe Vitin, që hyn vetëm pasi katër të parat dalin nga M (D² 6.61, p = 0.25), prandaj nuk shënohet. Asnjëri kontroll nuk shton flamur. Në një mostër me N vlera |Z| ≤ (N − 1)/√N: me 38 komuna kufiri është 6.00, dhe me N ≤ 10 rregulla |Z| > 3 nuk shënon kurrë asgjë.
 - **Periudhat kohore:** të 11 periudhat e shënuara shpjegohen me burimin, jo me ndryshim në biodiversitet: 1987 është artefakt i datës (HabiProt vendos 30 nëntor kur dihet vetëm viti), 1999 ka gjasë lidhet me luftën, dhe 9 të tjerat me rritje ose rënie të regjistrimeve të një burimi (6 prej tyre eBird).
 - **Flamujt v2:** 5,463 rreshta (11.76%) kanë së paku një nga 16 flamujt, dhe `n_metoda` arrin deri në 8. Të 20 rastet me `n_metoda` më të lartë kanë 50–10,000 individë (mediana 559), dhe 17 prej tyre janë zogj. `n_metoda` i lartë do të thotë që shumë metoda pajtohen se rasti është i veçuar, jo që gabimi është më i sigurt.
 
-Burimi: seksionet 6–15; `reports/perjashtuesit_flamujt_v1.md`, `perjashtuesit_knn_metrika.md`, `perjashtuesit_flamujt_v2.md`; figurat `04_hapesinor.png`, `04_mahalanobis.png`, `04_if_lof.png`, `04_kohore.png`.
+Burimi: seksionet 6–15; `reports/perjashtuesit_flamujt_v1.md`, `perjashtuesit_knn_metrika.md`, `perjashtuesit_flamujt_v2.md`, `perjashtuesit_kovarianca.md`; figurat `04_hapesinor.png`, `04_mahalanobis.png`, `04_kovarianca_korrelacioni.png`, `04_if_lof.png`, `04_kohore.png`.
 
 ### 1.4 Vlerësimi me Precision, Recall dhe F1
 
