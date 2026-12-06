@@ -1,0 +1,19 @@
+specie_a,specie_b,taxon_group,iucn,lartesia_m,n_a,n_b
+Lysimachia punctata,Trifolium pratense,Bimë,LC,586.0,1,1
+Medicago prostrata,Pinus mugo,Bimë,LC,1800.0,2,1
+Boloria pales,Erebia epiphron,Insekte,LC,2075.0,1,1
+Erebia gorge,Erebia tyndarus,Insekte,LC,1714.0,1,5
+Erebia oeme,Hipparchia fagi,Insekte,LC,1033.0,6,8
+Gomphus vulgatissimus,Isophya modestior,Insekte,LC,906.5,2,2
+Ischnura elegans,Pyrrhosoma nymphula,Insekte,LC,779.0,2,2
+Isophya speciosa,Pholidoptera aptera,Insekte,LC,966.0,5,1
+Leptophyes punctatissima,Mantis religiosa,Insekte,LC,490.0,1,25
+Leptophyes punctatissima,Pieris balcana,Insekte,LC,490.0,1,7
+Leptophyes punctatissima,Saturnia pavoniella,Insekte,LC,490.0,1,1
+Mantis religiosa,Pieris balcana,Insekte,LC,490.0,25,7
+Mantis religiosa,Saturnia pavoniella,Insekte,LC,490.0,25,1
+Meconema thalassinum,Sympetrum meridionale,Insekte,LC,717.0,5,1
+Pieris balcana,Saturnia pavoniella,Insekte,LC,490.0,7,1
+Parmelia saxatilis,Parmeliopsis ambigua,Kërpudha,LC,2000.0,7,2
+Parmelia saxatilis,Parmeliopsis hyperopta,Kërpudha,LC,2000.0,7,1
+Parmeliopsis ambigua,Parmeliopsis hyperopta,Kërpudha,LC,2000.0,2,1

@@ -1,0 +1,4 @@
+tipi,atributi,distanca,ngjashmeria,shembull
+Nominal,taxon_group,"d = 0 kur vlerat janë të njëjta, përndryshe 1",s = 1 − d,"Lycaena dispar dhe Morimus funereus janë Insekte. d = 0, s = 1"
+Ordinal,"iucnRedListCategory, kodet 0–4",d = |x − y| / 4,s = 1 − d,"NT = 1 dhe VU = 2. d = 0.25, s = 0.75"
+Raport,mediana e elevation,"d = |x − y|, në metra",s = 1 − (d − min d) / (max d − min d),"481 m dhe 449 m. d = 32 m. s = 0.985. Pa normalizim, 1 / (1 + d) = 0.030"
